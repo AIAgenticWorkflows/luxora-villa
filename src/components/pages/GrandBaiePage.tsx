@@ -61,8 +61,8 @@ export default function GrandBaiePage() {
         <h2>{t("Beaches and things to do", "Plages et activités")}</h2>
         <p>
           {t(
-            "Cap Malheureux is about 5 minutes away, Pereybere Beach 6 minutes, and Bain Boeuf and Grand Baie public beach about 8 minutes; La Cuvette is within 15 minutes. Catamaran cruises to Gabriel and Flat Island, the Grand Baie Bazaar, Super U and the Sunset Boulevard shops are all a short drive. For a full list, read our guide to",
-            "Cap Malheureux est à environ 5 minutes, la plage de Pereybère à 6 minutes, Bain Bœuf et la plage publique de Grand Baie à environ 8 minutes ; La Cuvette à moins de 15 minutes. Les croisières en catamaran vers l'île Gabriel et l'île Plate, le Bazar de Grand Baie, Super U et les boutiques de Sunset Boulevard sont à quelques minutes en voiture. Pour la liste complète, lisez notre guide",
+            "Cap Malheureux is about 5 minutes away, Pereybere Beach 6 minutes, Bain Boeuf and Grand Baie public beach about 8 minutes, and La Cuvette about 10 minutes. Catamaran cruises to Gabriel and Flat Island, the Grand Baie Bazaar, Super U and the Sunset Boulevard shops are all a short drive. For a full list, read our guide to",
+            "Cap Malheureux est à environ 5 minutes, la plage de Pereybère à 6 minutes, Bain Bœuf et la plage publique de Grand Baie à environ 8 minutes, et La Cuvette à environ 10 minutes. Les croisières en catamaran vers l'île Gabriel et l'île Plate, le Bazar de Grand Baie, Super U et les boutiques de Sunset Boulevard sont à quelques minutes en voiture. Pour la liste complète, lisez notre guide",
           )}{" "}
           <Link to={localize("/blog/things-to-do-in-grand-baie-mauritius") as any}>
             {t("25 things to do in Grand Baie", "25 choses à faire à Grand Baie")}

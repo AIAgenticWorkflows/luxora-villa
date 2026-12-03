@@ -76,6 +76,16 @@ export default function ExploreNorth() {
           time: min(8),
           q: "Bain Boeuf Public Beach",
         },
+        {
+          name: t("La Cuvette", "La Cuvette"),
+          desc: t(
+            "The prettiest beach in Grand Baie, a small cove with soft sand and shady casuarina trees.",
+            "La plus jolie plage de Grand Baie, une petite crique au sable fin ombragée par les filaos.",
+          ),
+          dist: "4.9 km",
+          time: min(10),
+          q: "La Cuvette Public Beach, Grand Baie",
+        },
       ],
     },
     {
