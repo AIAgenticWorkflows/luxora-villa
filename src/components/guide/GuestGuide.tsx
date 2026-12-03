@@ -320,28 +320,16 @@ export default function GuestGuide() {
                   "à 5 minutes en voiture. Baignade calme et peu profonde à l'intérieur du récif. Le récif pour le snorkeling est à environ 300 m, là où le courant passe dans la passe : prudence.",
                 )}
               </Place>
-              <Place name="Mont Choisy" query="Mont Choisy beach">
+              <Place name="Bain Boeuf" query="Bain Boeuf beach">
                 {t(
-                  "long beach with clear, shallow water and water sports. Busy at weekends.",
-                  "longue plage à l'eau claire et peu profonde, sports nautiques. Animée le week-end.",
-                )}
-              </Place>
-              <Place name="Trou aux Biches" query="Trou aux Biches public beach">
-                {t(
-                  "calm lagoon with good snorkelling from the shore, best at the north end.",
-                  "lagon calme, bon snorkeling depuis la plage, surtout au nord.",
+                  "about 5 minutes by car. Small, quiet beach with a calm lagoon.",
+                  "à environ 5 minutes en voiture. Petite plage tranquille au lagon calme.",
                 )}
               </Place>
               <Place name="Cap Malheureux" query="Cap Malheureux beach">
                 {t(
-                  "sheltered bay by the red-roofed church. Strong currents at Pointe aux Roches, just north.",
-                  "baie abritée près de l'église au toit rouge. Courants forts à la Pointe aux Roches, juste au nord.",
-                )}
-              </Place>
-              <Place name="Bain Boeuf" query="Bain Boeuf beach">
-                {t(
-                  "small, quiet beach with a calm lagoon.",
-                  "petite plage tranquille au lagon calme.",
+                  "about 10 minutes by car. Sheltered bay by the red-roofed church. Strong currents at Pointe aux Roches, just north.",
+                  "à environ 10 minutes en voiture. Baie abritée près de l'église au toit rouge. Courants forts à la Pointe aux Roches, juste au nord.",
                 )}
               </Place>
               <Place

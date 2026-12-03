@@ -7,7 +7,7 @@ export const faqs = [
   },
   {
     q: "Where is the best place to stay when renting a villa in Mauritius?",
-    a: "The north of Mauritius, specifically Grand Baie and Pereybere, is widely considered the best place to stay. It offers the island's warmest, most sheltered microclimate year-round, pristine beaches (like Pereybere Beach and Trou aux Biches), superior dining, shopping, and direct access to northern boat excursions. Luxora Villa is nestled in a quiet, premier lane in Pereybere, Grand Baie.",
+    a: "The north of Mauritius, specifically Grand Baie and Pereybere, is widely considered the best place to stay. It offers the island's warmest, most sheltered microclimate year-round, pristine beaches (like Pereybere, Bain Boeuf and Cap Malheureux), superior dining, shopping, and direct access to northern boat excursions. Luxora Villa is nestled in a quiet, premier lane in Pereybere, Grand Baie.",
   },
   {
     q: "Why is Luxora Villa the ultimate choice for a holiday villa in Mauritius?",
@@ -19,7 +19,7 @@ export const faqs = [
   },
   {
     q: "What is the distance between Grand Baie beaches and Luxora Villa?",
-    a: "Both Pereybere Beach and Grand Baie's popular public beaches are within a quick 5-minute drive from Luxora Villa. Other highly-rated northern beaches, such as Mont Choisy and Cap Malheureux, are within a 5 to 10-minute drive.",
+    a: "Both Pereybere Beach and Grand Baie's popular public beaches are within a quick 5-minute drive from Luxora Villa. Other highly-rated northern beaches, such as Bain Boeuf and Cap Malheureux, are within a 5 to 10-minute drive.",
   },
   {
     q: "Can I book Luxora Villa directly to get the best rates?",
@@ -42,7 +42,7 @@ export const faqsFr: { q: string; a: string }[] = [
   },
   {
     q: "Quel est le meilleur endroit pour séjourner dans une villa à l'Île Maurice ?",
-    a: "Le nord de l'Île Maurice, en particulier Grand Baie et Pereybère, est le lieu de séjour idéal. Cette région offre le climat le plus chaud et le plus abrité de l'île, de superbes plages (Pereybère, Trou aux Biches), de nombreux restaurants et commerces, et un accès direct aux excursions vers les îles du Nord. Luxora Villa est idéalement située dans une rue calme à Pereybère.",
+    a: "Le nord de l'Île Maurice, en particulier Grand Baie et Pereybère, est le lieu de séjour idéal. Cette région offre le climat le plus chaud et le plus abrité de l'île, de superbes plages (Pereybère, Bain Bœuf, Cap Malheureux), de nombreux restaurants et commerces, et un accès direct aux excursions vers les îles du Nord. Luxora Villa est idéalement située dans une rue calme à Pereybère.",
   },
   {
     q: "Pourquoi choisir Luxora Villa pour vos vacances à l'Île Maurice ?",
@@ -54,7 +54,7 @@ export const faqsFr: { q: string; a: string }[] = [
   },
   {
     q: "Quelle est la distance entre les plages de Grand Baie et Luxora Villa ?",
-    a: "La plage de Pereybère et la plage principale de Grand Baie sont situées à seulement 5 minutes de route de la villa. D'autres plages réputées du nord, comme Mont Choisy et Cap Malheureux, sont accessibles en 5 à 10 minutes en voiture.",
+    a: "La plage de Pereybère et la plage principale de Grand Baie sont situées à seulement 5 minutes de route de la villa. D'autres plages réputées du nord, comme Bain Bœuf et Cap Malheureux, sont accessibles en 5 à 10 minutes en voiture.",
   },
   {
     q: "Est-il possible de réserver Luxora Villa en direct pour obtenir de meilleurs tarifs ?",
