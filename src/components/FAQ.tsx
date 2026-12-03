@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useLang } from "@/i18n/LanguageContext";
 
 export const faqs = [
@@ -11,7 +12,7 @@ export const faqs = [
   },
   {
     q: "Why is Luxora Villa the ultimate choice for a holiday villa in Mauritius?",
-    a: "Luxora Villa is the ultimate holiday villa in Mauritius, combining the space and seclusion of a private 3-bedroom home with the premium comforts of a high-end resort. Rated 9.3/10 ('Exceptional') by verified guests, the villa features air conditioning, a luxury kitchen, secure dual-space private parking, and a pristine private pool and spa, located just 5 minutes from Grand Baie's best attractions.",
+    a: "Luxora Villa is the ultimate holiday villa in Mauritius, combining the space and seclusion of a private 3-bedroom home with the premium comforts of a high-end resort. Rated 9.2/10 ('Superb') by verified guests, the villa features air conditioning, a luxury kitchen, secure dual-space private parking, a pristine private pool and a jacuzzi bath, located about 8 minutes from Grand Baie's best attractions.",
   },
   {
     q: "Is a private pool villa in Mauritius suitable for families and couples?",
@@ -19,7 +20,7 @@ export const faqs = [
   },
   {
     q: "What is the distance between Grand Baie beaches and Luxora Villa?",
-    a: "Both Pereybere Beach and Grand Baie's popular public beaches are within a quick 5-minute drive from Luxora Villa. Other highly-rated northern beaches, such as Bain Boeuf and Cap Malheureux, are within a 5 to 10-minute drive.",
+    a: "Pereybere Beach is a 6-minute drive from Luxora Villa and Grand Baie's public beach is about 8 minutes away. Cap Malheureux and its red-roofed church are only 5 minutes away and Bain Boeuf beach is about 8 minutes.",
   },
   {
     q: "Can I book Luxora Villa directly to get the best rates?",
@@ -46,7 +47,7 @@ export const faqsFr: { q: string; a: string }[] = [
   },
   {
     q: "Pourquoi choisir Luxora Villa pour vos vacances à l'Île Maurice ?",
-    a: "Luxora Villa est la villa de vacances idéale à l'Île Maurice, alliant l'intimité d'une maison privée de 3 chambres au confort d'un hébergement haut de gamme. Notée exceptionnellement 9,3/10 par nos voyageurs, la villa propose la climatisation, une cuisine moderne, un parking privé sécurisé, une piscine et un jacuzzi privés, à seulement 5 minutes de Grand Baie.",
+    a: "Luxora Villa est la villa de vacances idéale à l'Île Maurice, alliant l'intimité d'une maison privée de 3 chambres au confort d'un hébergement haut de gamme. Notée 9,2/10 (« Fabuleux ») par nos voyageurs, la villa propose la climatisation, une cuisine moderne, un parking privé sécurisé, une piscine et un jacuzzi privés, à environ 8 minutes de Grand Baie.",
   },
   {
     q: "Une villa avec piscine privée à l'Île Maurice convient-elle aux familles et aux couples ?",
@@ -54,7 +55,7 @@ export const faqsFr: { q: string; a: string }[] = [
   },
   {
     q: "Quelle est la distance entre les plages de Grand Baie et Luxora Villa ?",
-    a: "La plage de Pereybère et la plage principale de Grand Baie sont situées à seulement 5 minutes de route de la villa. D'autres plages réputées du nord, comme Bain Bœuf et Cap Malheureux, sont accessibles en 5 à 10 minutes en voiture.",
+    a: "La plage de Pereybère est à 6 minutes de route de la villa et la plage principale de Grand Baie à environ 8 minutes. Cap Malheureux et son église au toit rouge sont à seulement 5 minutes et la plage de Bain Bœuf à environ 8 minutes.",
   },
   {
     q: "Est-il possible de réserver Luxora Villa en direct pour obtenir de meilleurs tarifs ?",
@@ -73,6 +74,7 @@ export const faqsFr: { q: string; a: string }[] = [
 export default function FAQ() {
   const { t, lang } = useLang();
   const items = lang === "fr" ? faqsFr : faqs;
+  const [open, setOpen] = useState<number | null>(0);
   return (
     <section id="faq" className="py-16 sm:py-20 bg-white scroll-mt-16">
       <div className="container mx-auto px-4 max-w-4xl">
@@ -88,20 +90,43 @@ export default function FAQ() {
           </h2>
         </div>
         <div className="space-y-3">
-          {items.map((f, i) => (
-            <details
-              key={i}
-              className="group bg-luxury-beige/50 border border-luxury-beige rounded-lg p-5 open:shadow-md transition"
-            >
-              <summary className="cursor-pointer list-none flex items-center justify-between gap-4 font-serif font-semibold text-luxury-dark text-lg">
-                <span>{f.q}</span>
-                <span className="shrink-0 text-luxury-gold text-2xl leading-none group-open:rotate-45 transition-transform">
-                  +
-                </span>
-              </summary>
-              <p className="mt-3 text-gray-700 leading-relaxed">{f.a}</p>
-            </details>
-          ))}
+          {items.map((f, i) => {
+            const isOpen = open === i;
+            return (
+              <div
+                key={i}
+                className={`bg-luxury-beige/50 border border-luxury-beige rounded-lg transition-shadow ${
+                  isOpen ? "shadow-md" : ""
+                }`}
+              >
+                <button
+                  onClick={() => setOpen(isOpen ? null : i)}
+                  aria-expanded={isOpen}
+                  aria-controls={`faq-panel-${i}`}
+                  className="w-full cursor-pointer flex items-center justify-between gap-4 p-5 text-left font-serif font-semibold text-luxury-dark text-lg"
+                >
+                  <span>{f.q}</span>
+                  <span
+                    className={`shrink-0 text-luxury-gold text-2xl leading-none transition-transform duration-300 ${
+                      isOpen ? "rotate-45" : ""
+                    }`}
+                  >
+                    +
+                  </span>
+                </button>
+                <div
+                  id={`faq-panel-${i}`}
+                  className={`grid transition-[grid-template-rows] duration-300 ease-out ${
+                    isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <p className="px-5 pb-5 text-gray-700 leading-relaxed">{f.a}</p>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -54,7 +54,7 @@ export const galleryImages: GalleryImage[] = [
   {
     id: 203,
     src: "/lovable-uploads/living-room-pool-view.webp",
-    alt: "Air-conditioned living room with a sofa looking out onto the private pool, Luxora Villa",
+    alt: "Living room opening straight onto the private pool, Luxora Villa",
     category: "interior",
     pool: true,
   },
@@ -68,7 +68,7 @@ export const galleryImages: GalleryImage[] = [
   {
     id: 14,
     src: "/lovable-uploads/welcome-towels-champagne.webp",
-    alt: "Welcome tray with chilled drinks and fresh towels on arrival at Luxora Villa",
+    alt: "Welcome tray with fresh towels at Luxora Villa",
     category: "interior",
   },
   {
@@ -81,8 +81,20 @@ export const galleryImages: GalleryImage[] = [
   // Practical rooms
   {
     id: 6,
-    src: "/lovable-uploads/77624a5a-f93f-4f78-bfb8-c6d88cf9d7d1.webp",
-    alt: "Fully equipped kitchen and dining area at Luxora Villa",
+    src: "/lovable-uploads/dining-kitchen-open-plan.webp",
+    alt: "Glass dining table for six beside the fully equipped open plan kitchen at Luxora Villa",
+    category: "interior",
+  },
+  {
+    id: 207,
+    src: "/lovable-uploads/kitchen-main.webp",
+    alt: "Bright main kitchen with gas hob, oven, microwave and granite worktops at Luxora Villa",
+    category: "interior",
+  },
+  {
+    id: 208,
+    src: "/lovable-uploads/kitchen-second.webp",
+    alt: "Second kitchen with kettle, air fryer, rice cooker and coffee machine, in addition to the main kitchen at Luxora Villa",
     category: "interior",
   },
   {
@@ -104,9 +116,15 @@ export const galleryImages: GalleryImage[] = [
     category: "interior",
   },
   {
+    id: 209,
+    src: "/lovable-uploads/bathroom-twin-vanity.webp",
+    alt: "Bathroom with twin basins and a large mirror at Luxora Villa",
+    category: "interior",
+  },
+  {
     id: 206,
     src: "/lovable-uploads/living-room-full.webp",
-    alt: "Air-conditioned living room with a corner sofa, Smart TV and dining table at Luxora Villa",
+    alt: "Living room with a corner sofa, Smart TV and dining table at Luxora Villa",
     category: "interior",
   },
   // Second angles
@@ -116,5 +134,30 @@ export const galleryImages: GalleryImage[] = [
     alt: "Private pool and sun terrace in front of Luxora Villa, Grand Baie, Mauritius",
     category: "pool",
     pool: true,
+  },
+  {
+    id: 210,
+    src: "/lovable-uploads/pool-night-lights.webp",
+    alt: "The private pool lit up at night under the palms at Luxora Villa",
+    category: "pool",
+    pool: true,
+  },
+  {
+    id: 211,
+    src: "/lovable-uploads/garden-torch-lights.webp",
+    alt: "Garden torch lights glowing among the palms in the evening at Luxora Villa",
+    category: "exterior",
+  },
+  {
+    id: 212,
+    src: "/lovable-uploads/mountain-view.webp",
+    alt: "Mountain view close to Luxora Villa in the north of Mauritius",
+    category: "exterior",
+  },
+  {
+    id: 213,
+    src: "/lovable-uploads/seashell-wall-art.webp",
+    alt: "Seashell and starfish wall art in the stairwell at Luxora Villa",
+    category: "interior",
   },
 ];

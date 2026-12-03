@@ -6,7 +6,7 @@ import { faqs } from "@/components/FAQ";
 const SITE_URL = "https://www.luxoravilla.com";
 const TITLE = "Luxury Private Pool Villa Mauritius | Luxora Villa Grand Baie";
 const DESCRIPTION =
-  "Luxora Villa is the ultimate luxury private pool villa in Mauritius. Book this exceptional 3-bedroom holiday villa in Grand Baie, Pereybere. Top-rated 9.3/10. Save by booking direct!";
+  "Luxora Villa is the ultimate luxury private pool villa in Mauritius. Book this exceptional 3-bedroom holiday villa in Grand Baie, Pereybere. Top-rated 9.2/10. Save by booking direct!";
 const HERO_IMAGE = `${SITE_URL}/lovable-uploads/villa-garden-balcony-og.jpg`;
 const SCHEMA_IMAGES = galleryImages.slice(0, 10).map((g) => `${SITE_URL}${g.src}`);
 
@@ -62,7 +62,7 @@ export const Route = createFileRoute("/")({
           "@id": `${SITE_URL}/#villa`,
           name: "Luxora Villa, Luxury Villa in Grand Baie, Mauritius",
           description:
-            "Luxora Villa is a premium 3-bedroom luxury villa with private pool located in Pereybere, Grand Baie, in the north of Mauritius. Near Grand Baie beaches, restaurants and shops. Features jacuzzi, rooftop terrace, Wi-Fi and air conditioning. Perfect for families and couples seeking a holiday villa rental in Mauritius.",
+            "Luxora Villa is a premium 3-bedroom luxury villa with private pool located in Pereybere, Grand Baie, in the north of Mauritius. Near Grand Baie beaches, restaurants and shops. Features a rooftop terrace, a jacuzzi bath in one bathroom, Wi-Fi and air conditioning. Perfect for families and couples seeking a holiday villa rental in Mauritius.",
           brand: "Luxora Villa",
           address: {
             "@type": "PostalAddress",
@@ -91,12 +91,12 @@ export const Route = createFileRoute("/")({
             numberOfBathroomsTotal: 2,
             occupancy: { "@type": "QuantitativeValue", value: 6 },
             bed: [
-              { "@type": "BedDetails", numberOfBeds: 1, typeOfBed: "King" },
-              { "@type": "BedDetails", numberOfBeds: 2, typeOfBed: "Queen" },
+              { "@type": "BedDetails", numberOfBeds: 2, typeOfBed: "King" },
+              { "@type": "BedDetails", numberOfBeds: 1, typeOfBed: "Queen" },
             ],
             amenityFeature: [
               "Private Pool",
-              "Jacuzzi",
+              "Jacuzzi Bath",
               "Rooftop Terrace",
               "WiFi",
               "Air Conditioning",
@@ -107,7 +107,7 @@ export const Route = createFileRoute("/")({
           },
           amenityFeature: [
             "Private Pool",
-            "Jacuzzi",
+            "Jacuzzi Bath",
             "Rooftop Terrace",
             "WiFi",
             "Air Conditioning",
@@ -124,7 +124,7 @@ export const Route = createFileRoute("/")({
           image: SCHEMA_IMAGES,
           aggregateRating: {
             "@type": "AggregateRating",
-            ratingValue: "9.3",
+            ratingValue: "9.2",
             bestRating: "10",
             worstRating: "1",
             ratingCount: "8",
@@ -132,15 +132,24 @@ export const Route = createFileRoute("/")({
           },
           checkinTime: "15:00",
           checkoutTime: "11:00",
+          // The villa's other public listings, so search engines and AI assistants treat them
+          // and this site as one property.
           sameAs: [
             "https://www.booking.com/hotel/mu/3-bedrooms-villa-in-pereybere.en-gb.html",
+            "https://www.airbnb.com/rooms/743908917622811527",
+            "https://www.google.com/maps?cid=3286655065464673682",
+            "https://www.facebook.com/profile.php?id=61587986774616",
           ],
           containedInPlace: {
             "@type": "Place",
             name: "Pereybere, Grand Baie, North Mauritius",
           },
-          tourBookingPage:
-            "https://www.booking.com/hotel/mu/3-bedrooms-villa-in-pereybere.en-gb.html",
+          // Where to book: direct with the owner, on this site.
+          potentialAction: {
+            "@type": "ReserveAction",
+            name: "Check availability and book direct",
+            target: `${SITE_URL}/availability`,
+          },
         }),
       },
       {

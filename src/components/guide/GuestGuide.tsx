@@ -189,8 +189,8 @@ export default function GuestGuide() {
               </li>
               <li>
                 {t(
-                  "Smart TV with Netflix, and Google Home.",
-                  "Smart TV avec Netflix, et Google Home.",
+                  "Smart TV with streaming apps (sign in with your own account), and Google Home.",
+                  "Smart TV avec applis de streaming (connectez votre propre compte), et Google Home.",
                 )}
               </li>
               <li>
@@ -316,20 +316,20 @@ export default function GuestGuide() {
                 query="Pereybere public beach"
               >
                 {t(
-                  "5 minutes by car. Calm, shallow swimming inside the reef. The snorkelling reef is about 300 m out where currents run through the gap: go with care.",
-                  "à 5 minutes en voiture. Baignade calme et peu profonde à l'intérieur du récif. Le récif pour le snorkeling est à environ 300 m, là où le courant passe dans la passe : prudence.",
-                )}
-              </Place>
-              <Place name="Bain Boeuf" query="Bain Boeuf beach">
-                {t(
-                  "about 5 minutes by car. Small, quiet beach with a calm lagoon.",
-                  "à environ 5 minutes en voiture. Petite plage tranquille au lagon calme.",
+                  "6 minutes by car. Calm, shallow swimming inside the reef. The snorkelling reef is about 300 m out where currents run through the gap: go with care.",
+                  "à 6 minutes en voiture. Baignade calme et peu profonde à l'intérieur du récif. Le récif pour le snorkeling est à environ 300 m, là où le courant passe dans la passe : prudence.",
                 )}
               </Place>
               <Place name="Cap Malheureux" query="Cap Malheureux beach">
                 {t(
-                  "about 10 minutes by car. Sheltered bay by the red-roofed church. Strong currents at Pointe aux Roches, just north.",
-                  "à environ 10 minutes en voiture. Baie abritée près de l'église au toit rouge. Courants forts à la Pointe aux Roches, juste au nord.",
+                  "7 minutes by car. Sheltered bay by the red-roofed church. Strong currents at Pointe aux Roches, just north.",
+                  "à 7 minutes en voiture. Baie abritée près de l'église au toit rouge. Courants forts à la Pointe aux Roches, juste au nord.",
+                )}
+              </Place>
+              <Place name="Bain Boeuf" query="Bain Boeuf beach">
+                {t(
+                  "8 minutes by car. Small, quiet beach with a calm lagoon.",
+                  "à 8 minutes en voiture. Petite plage tranquille au lagon calme.",
                 )}
               </Place>
               <Place

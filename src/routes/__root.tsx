@@ -4,14 +4,16 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
+  type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { LanguageProvider } from "@/i18n/LanguageContext";
+import { LanguageProvider, isFrPath } from "@/i18n/LanguageContext";
 import CookieConsent from "@/components/CookieConsent";
 
 function NotFoundComponent() {
@@ -36,7 +38,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
@@ -81,7 +83,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Luxora Villa is the ultimate luxury private pool villa in Mauritius. Book this exceptional 3-bedroom holiday villa in Grand Baie, Pereybere. Top-rated 9.3/10. Save by booking direct!",
+          "Luxora Villa is the ultimate luxury private pool villa in Mauritius. Book this exceptional 3-bedroom holiday villa in Grand Baie, Pereybere. Top-rated 9.2/10. Save by booking direct!",
       },
       { name: "author", content: "Luxora Villa" },
       { name: "theme-color", content: "#0a6d9a" },
@@ -164,7 +166,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           name: "Luxora Villa",
           alternateName: ["Luxora Villa Mauritius", "Luxora Villa Grand Baie", "Luxora Villa Pereybere"],
           description:
-            "Owner-run 3-bedroom holiday villa with private pool, jacuzzi and rooftop terrace in Pereybere, Grand Baie, North Mauritius. Sleeps 6. Rated 9.3/10 on Booking.com.",
+            "Owner-run 3-bedroom holiday villa with private pool, rooftop terrace and a jacuzzi bath in Pereybere, Grand Baie, North Mauritius. Sleeps 6. Rated 9.2/10 on Booking.com.",
           url: "https://www.luxoravilla.com/",
           areaServed: { "@type": "Place", name: "Grand Baie, Pereybere, North Mauritius" },
           knowsAbout: [
@@ -187,7 +189,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           ],
           sameAs: [
             "https://www.booking.com/hotel/mu/3-bedrooms-villa-in-pereybere.en-gb.html",
+            "https://www.airbnb.com/rooms/743908917622811527",
             "https://wa.me/23059226558",
+            "https://www.google.com/maps?cid=3286655065464673682",
+            "https://www.facebook.com/profile.php?id=61587986774616",
           ],
         }),
       },
@@ -200,10 +205,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 const GA4_ID = (import.meta.env.VITE_GA4_MEASUREMENT_ID as string | undefined) || "";
+// Google Ads conversion action "WhatsApp click" (account Luxora Villa, created 7 Nov 2026)
+const ADS_WHATSAPP_CONVERSION = "AW-18356059301/kAipCNGq7bMdEKX57LBE";
 
 function RootShell({ children }: { children: ReactNode }) {
+  // Set the page language on the server so crawlers (and Google Ads policy checks)
+  // see lang="fr" on /fr pages before any script runs.
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const htmlLang = isFrPath(pathname) ? "fr" : "en";
   return (
-    <html lang="en">
+    <html lang={htmlLang}>
       <head>
         {/* Google Consent Mode Defaults */}
         <script
@@ -256,6 +267,39 @@ function RootShell({ children }: { children: ReactNode }) {
 
               gtag('config', 'AW-18356059301');
               ${GA4_ID ? `gtag('config', '${GA4_ID}', { anonymize_ip: true });` : ""}
+            `,
+          }}
+        />
+        {/* Google Ads conversion: WhatsApp or phone tap anywhere on the site (not the guest guide) */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function () {
+                var fired = false;
+                window.luxoraTrackContact = function (method) {
+                  if (fired) return;
+                  if (window.location.pathname.indexOf('/guide') !== -1) return;
+                  fired = true;
+                  try {
+                    gtag('event', 'conversion', {
+                      'send_to': '${ADS_WHATSAPP_CONVERSION}',
+                      'value': 1.0,
+                      'currency': 'USD'
+                    });
+                    gtag('event', 'contact_click', { method: method });
+                  } catch (e) {}
+                };
+                document.addEventListener('click', function (ev) {
+                  var el = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+                  if (!el) return;
+                  var href = el.getAttribute('href') || '';
+                  if (href.indexOf('wa.me/') !== -1 || href.indexOf('whatsapp') !== -1) {
+                    window.luxoraTrackContact('whatsapp');
+                  } else if (href.indexOf('tel:') === 0) {
+                    window.luxoraTrackContact('phone');
+                  }
+                }, true);
+              })();
             `,
           }}
         />
