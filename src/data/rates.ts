@@ -14,3 +14,23 @@ export function nightlyRate(month: number) {
 export function formatRs(amount: number, lang: string) {
   return `Rs ${amount.toLocaleString(lang === "fr" ? "fr-FR" : "en-GB")}`;
 }
+
+/** formatRs with ordinary spaces, so text matches the hand-written copy ("Rs 8 500"). */
+const plainRs = (amount: number, lang: string) =>
+  formatRs(amount, lang).replace(/[\u202f\u00a0]/g, " ");
+
+/** Seasonal rates as one sentence, for FAQ answers and structured data. */
+export function ratesSentence(lang: string) {
+  const fmt = (m: number) => plainRs(nightlyRate(m), lang);
+  return lang === "fr"
+    ? `${fmt(1)} par nuit de février à juin, ${fmt(6)} de juillet à octobre et ${fmt(10)} de novembre à janvier`
+    : `${fmt(1)} per night from February to June, ${fmt(6)} from July to October and ${fmt(10)} from November to January`;
+}
+
+/** schema.org priceRange for the VacationRental, e.g. "Rs 8,500 to Rs 10,000 per night". */
+export function priceRange(lang: string) {
+  const all = Array.from({ length: 12 }, (_, m) => nightlyRate(m));
+  const lo = plainRs(Math.min(...all), lang);
+  const hi = plainRs(Math.max(...all), lang);
+  return lang === "fr" ? `${lo} à ${hi} par nuit` : `${lo} to ${hi} per night`;
+}

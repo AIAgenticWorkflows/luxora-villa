@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { useLang } from "@/i18n/LanguageContext";
+import { ratesSentence } from "@/data/rates";
+import { MIN_NIGHTS } from "@/data/stay";
 
 export const faqs = [
   {
@@ -25,6 +27,10 @@ export const faqs = [
   {
     q: "Can I book Luxora Villa directly to get the best rates?",
     a: "Yes, you can secure the absolute lowest rates by booking directly. Simply check our live availability calendar and message the host on WhatsApp. We also maintain a verified listing on Booking.com for flexible payment and cancellation options.",
+  },
+  {
+    q: "How much does Luxora Villa cost per night?",
+    a: `Luxora Villa costs ${ratesSentence("en")}, for the whole villa and up to 6 guests. The minimum stay is ${MIN_NIGHTS} nights. Send your dates on WhatsApp or through the quote form and the host confirms the final price for your stay.`,
   },
   {
     q: "Is there a minimum stay at Luxora Villa?",
@@ -64,6 +70,10 @@ export const faqsFr: { q: string; a: string }[] = [
   {
     q: "Est-il possible de réserver Luxora Villa en direct pour obtenir de meilleurs tarifs ?",
     a: "Oui, vous bénéficiez des meilleurs tarifs garantis en réservant directement. Consultez notre calendrier de disponibilité en temps réel et contactez l'hôte par WhatsApp. Notre villa est également disponible sur Booking.com avec de nombreux avis vérifiés.",
+  },
+  {
+    q: "Combien coûte Luxora Villa par nuit ?",
+    a: `Luxora Villa coûte ${ratesSentence("fr")}, pour toute la villa et jusqu'à 6 voyageurs. Le séjour minimum est de ${MIN_NIGHTS} nuits. Envoyez vos dates sur WhatsApp ou via le formulaire de devis et l'hôte vous confirme le prix final de votre séjour.`,
   },
   {
     q: "Y a-t-il une durée minimum de séjour à Luxora Villa ?",

@@ -1,4 +1,5 @@
 import { AGGREGATE_RATING_JSONLD } from "@/data/reviews";
+import { priceRange } from "@/data/rates";
 import { createFileRoute } from "@tanstack/react-router";
 import { galleryImages } from "@/data/galleryData";
 import HomePage from "@/components/HomePage";
@@ -102,6 +103,7 @@ export const Route = createFileRoute("/fr/")({
               "Free Parking",
             ].map((n) => ({ "@type": "LocationFeatureSpecification", name: n, value: true })),
           },
+          priceRange: priceRange("fr"),
           checkinTime: "15:00",
           checkoutTime: "11:00",
           image: SCHEMA_IMAGES,
