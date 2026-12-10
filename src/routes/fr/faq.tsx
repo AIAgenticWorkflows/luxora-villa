@@ -6,7 +6,7 @@ import { landingHead } from "@/components/LandingPage";
 
 const TITLE = "FAQ : louer Luxora Villa à l'Île Maurice | Luxora Villa, Grand Baie";
 const DESCRIPTION =
-  "Réponses aux questions fréquentes sur la location de Luxora Villa à Pereybère, Grand Baie : réservation en direct, emplacement, familles, transferts aéroport et plus.";
+  "Réponses aux questions fréquentes sur la location de Luxora Villa à Pereybère, Grand Baie : horaires d'arrivée, piscine privée, prix, chambres, réservation en direct, familles et plus.";
 
 export const Route = createFileRoute("/fr/faq")({
   component: Page,

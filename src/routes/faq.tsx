@@ -6,7 +6,7 @@ import { landingHead } from "@/components/LandingPage";
 
 const TITLE = "FAQ: Renting Luxora Villa in Mauritius | Luxora Villa, Grand Baie";
 const DESCRIPTION =
-  "Answers to common questions about renting Luxora Villa in Pereybere, Grand Baie: booking direct, location, families, airport transfers and more.";
+  "Answers to common questions about renting Luxora Villa in Pereybere, Grand Baie: check-in times, the private pool, prices, bedrooms, booking direct, families and more.";
 
 export const Route = createFileRoute("/faq")({
   component: Page,
