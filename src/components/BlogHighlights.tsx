@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { blogPosts } from "@/data/blogData";
+import type { BlogCard } from "@/lib/blog-cards";
 import { useLang } from "@/i18n/LanguageContext";
 
-export default function BlogHighlights() {
+export default function BlogHighlights({ posts }: { posts: BlogCard[] }) {
   const { lang, t, localize } = useLang();
 
   return (
@@ -28,7 +28,7 @@ export default function BlogHighlights() {
 
         <ul className="phone-rail sm:grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {/* Phones show the first three; the button below leads to the rest. */}
-          {blogPosts.map((post, i) => {
+          {posts.map((post, i) => {
             const title = lang === "fr" && post.titleFr ? post.titleFr : post.title;
             const excerpt = lang === "fr" && post.excerptFr ? post.excerptFr : post.excerpt;
             const category = lang === "fr" && post.categoryFr ? post.categoryFr : post.category;

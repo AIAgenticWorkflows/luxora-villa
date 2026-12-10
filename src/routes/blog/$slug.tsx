@@ -1,10 +1,11 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import BlogPostPage from "@/components/pages/BlogPostPage";
-import { blogPosts } from "@/data/blogData";
 import { blogPostHead } from "@/lib/blog-seo";
 
 export const Route = createFileRoute("/blog/$slug")({
-  loader: ({ params }) => {
+  // Loaded on demand so the article text isn't in the script every page downloads.
+  loader: async ({ params }) => {
+    const { blogPosts } = await import("@/data/blogData");
     const post = blogPosts.find((p) => p.slug === params.slug);
     if (!post) throw notFound();
     return { post };

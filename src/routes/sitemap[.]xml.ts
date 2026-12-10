@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
-import { blogPosts } from "@/data/blogData";
 
 const BASE_URL = "https://www.luxoravilla.com";
 
@@ -8,6 +7,7 @@ export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async () => {
+        const { blogPosts } = await import("@/data/blogData");
 
         // Each article exists in English (/blog/...) and French (/fr/blog/...).
         const blogAlt = (path: string) => `    <xhtml:link rel="alternate" hreflang="en" href="${BASE_URL}${path}" />

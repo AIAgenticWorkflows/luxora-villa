@@ -2,6 +2,8 @@ import { AGGREGATE_RATING_JSONLD } from "@/data/reviews";
 import { createFileRoute } from "@tanstack/react-router";
 import { galleryImages } from "@/data/galleryData";
 import HomePage from "@/components/HomePage";
+import { heroPreloadLinks } from "@/lib/hero-image";
+import { loadBlogCards } from "@/lib/blog-cards";
 import { faqsFr } from "@/components/FAQ";
 
 const SITE_URL = "https://www.luxoravilla.com";
@@ -12,7 +14,10 @@ const HERO_IMAGE = `${SITE_URL}/lovable-uploads/villa-garden-balcony-og.jpg`;
 const SCHEMA_IMAGES = galleryImages.slice(0, 10).map((g) => `${SITE_URL}${g.src}`);
 
 export const Route = createFileRoute("/fr/")({
-  component: HomePage,
+  loader: loadBlogCards,
+  // The guide list only changes with a new deploy, so never refetch it in the browser.
+  staleTime: Infinity,
+  component: Page,
   head: () => ({
     meta: [
       { title: TITLE },
@@ -46,6 +51,7 @@ export const Route = createFileRoute("/fr/")({
       { rel: "alternate", hrefLang: "en", href: `${SITE_URL}/` },
       { rel: "alternate", hrefLang: "fr", href: `${SITE_URL}/fr` },
       { rel: "alternate", hrefLang: "x-default", href: `${SITE_URL}/` },
+      ...heroPreloadLinks,
     ],
     scripts: [
       {
@@ -132,3 +138,8 @@ export const Route = createFileRoute("/fr/")({
     ],
   }),
 });
+
+function Page() {
+  const { guides } = Route.useLoaderData();
+  return <HomePage guides={guides} />;
+}

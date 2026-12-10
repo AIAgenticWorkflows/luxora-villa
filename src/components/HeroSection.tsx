@@ -1,6 +1,7 @@
 import { useLang } from "@/i18n/LanguageContext";
 import { RatingLinks } from "./Reviews";
 import SectionLink from "./SectionLink";
+import { HERO_IMAGE } from "@/lib/hero-image";
 
 export default function HeroSection() {
   const { t, localize } = useLang();
@@ -8,19 +9,16 @@ export default function HeroSection() {
     <header id="top" className="relative h-[100svh] min-h-[600px] w-full">
       <div className="absolute inset-0">
         <picture>
-          <source
-            media="(max-width: 640px)"
-            srcSet="/lovable-uploads/villa-garden-balcony-hero-mobile.webp"
-            type="image/webp"
-          />
+          <source media="(max-width: 640px)" srcSet={HERO_IMAGE.mobileAvif} type="image/avif" />
+          <source media="(max-width: 640px)" srcSet={HERO_IMAGE.mobileWebp} type="image/webp" />
+          <source srcSet={HERO_IMAGE.desktopAvif} type="image/avif" />
           <img
-            src="/lovable-uploads/villa-garden-balcony-hero.webp"
+            src={HERO_IMAGE.desktopWebp}
             alt="Luxora Villa, a luxury private pool villa in Grand Baie, North Mauritius"
             className="w-full h-full object-cover"
             width={1920}
             height={1280}
             fetchPriority="high"
-            decoding="async"
           />
         </picture>
         <div

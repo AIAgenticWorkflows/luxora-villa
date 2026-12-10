@@ -11,9 +11,10 @@ import FAQ from "@/components/FAQ";
 import BlogHighlights from "@/components/BlogHighlights";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import type { BlogCard } from "@/lib/blog-cards";
 
 /** Home page body, shared by / (English) and /fr (French). */
-export default function HomePage() {
+export default function HomePage({ guides }: { guides: BlogCard[] }) {
   return (
     <div className="min-h-screen">
       <Navbar />
@@ -26,7 +27,7 @@ export default function HomePage() {
         <Features compact />
         <AvailabilityCalendar />
         <Location />
-        <BlogHighlights />
+        <BlogHighlights posts={guides} />
         <FAQ />
       </main>
       <Footer />
