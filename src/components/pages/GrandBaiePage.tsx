@@ -1,7 +1,14 @@
 import { Link } from "@tanstack/react-router";
-import { LandingLayout, PageHero, Prose } from "@/components/LandingPage";
+import {
+  DistanceTable,
+  LandingLayout,
+  PageHero,
+  PhotoStrip,
+  Prose,
+} from "@/components/LandingPage";
+import { GuestQuotes } from "@/components/Reviews";
 import { useLang } from "@/i18n/LanguageContext";
-import SectionLink from "@/components/SectionLink";
+import { distancesFor } from "@/data/distances";
 
 export default function GrandBaiePage() {
   const { t, localize } = useLang();
@@ -9,9 +16,19 @@ export default function GrandBaiePage() {
     <LandingLayout
       breadcrumb={t("Grand Baie villa with private pool", "Villa à Grand Baie avec piscine privée")}
       related={[
-        { to: "/pereybere-villa-rental", label: t("Villa rental in Pereybere", "Location à Pereybère") },
-        { to: "/blog/things-to-do-in-grand-baie-mauritius", label: t("Things to do in Grand Baie", "Que faire à Grand Baie") },
-        { to: "/blog/villa-or-hotel-in-mauritius", label: t("Villa or hotel in Mauritius?", "Villa ou hôtel à l'Île Maurice ?") },
+        {
+          to: "/pereybere-villa-rental",
+          label: t("Villa rental in Pereybere", "Location à Pereybère"),
+        },
+        {
+          to: "/blog/things-to-do-in-grand-baie-mauritius",
+          label: t("Things to do in Grand Baie", "Que faire à Grand Baie"),
+        },
+        {
+          to: "/blog/villa-or-hotel-in-mauritius",
+          label: t("Villa or hotel in Mauritius?", "Villa ou hôtel à l'Île Maurice ?"),
+        },
+        { to: "/reviews", label: t("All guest reviews", "Tous les avis des voyageurs") },
       ]}
       hero={
         <PageHero
@@ -39,36 +56,130 @@ export default function GrandBaiePage() {
         </p>
         <p>
           {t(
-            "Luxora Villa sits in Pereybere, the quiet northern edge of Grand Baie, about eight minutes by car from the centre. You get the calm of a residential lane and the town on your doorstep.",
-            "Luxora Villa se trouve à Pereybère, la partie nord et calme de Grand Baie, à environ huit minutes en voiture du centre. Vous profitez du calme d'une rue résidentielle avec la ville à portée de main.",
+            "Luxora Villa sits in Pereybere, the quiet northern edge of Grand Baie, about 3 km and under ten minutes by car from Sunset Boulevard in the centre. You get the calm of a residential lane and the town on your doorstep.",
+            "Luxora Villa se trouve à Pereybère, la partie nord et calme de Grand Baie, à environ 3 km et moins de dix minutes en voiture de Sunset Boulevard, au centre. Vous profitez du calme d'une rue résidentielle avec la ville à portée de main.",
           )}
         </p>
 
         <h2>{t("What you get", "Ce que vous obtenez")}</h2>
         <ul>
-          <li>{t("Private swimming pool with sun loungers and outdoor dining", "Piscine privée avec transats et coin repas extérieur")}</li>
-          <li>{t("3 air-conditioned bedrooms, sleeps 6", "3 chambres climatisées, jusqu'à 6 personnes")}</li>
+          <li>
+            {t(
+              "Private swimming pool with sun loungers and outdoor dining",
+              "Piscine privée avec transats et coin repas extérieur",
+            )}
+          </li>
+          <li>
+            {t(
+              "3 air-conditioned bedrooms, sleeps 6",
+              "3 chambres climatisées, jusqu'à 6 personnes",
+            )}
+          </li>
           <li>{t("2 bathrooms including a spa jacuzzi", "2 salles de bain dont un jacuzzi")}</li>
-          <li>{t("Rooftop terrace with sunset views", "Toit-terrasse avec vue sur le coucher du soleil")}</li>
+          <li>
+            {t(
+              "Rooftop terrace with sunset views",
+              "Toit-terrasse avec vue sur le coucher du soleil",
+            )}
+          </li>
           <li>{t("Full kitchen, WiFi, Smart TV", "Cuisine complète, WiFi, Smart TV")}</li>
-          <li>{t("Two secure parking spaces behind the gate", "Deux places de parking sécurisées derrière le portail")}</li>
-          <li>{t("Welcome tray and a host who lives nearby", "Plateau de bienvenue et un hôte qui habite à proximité")}</li>
+          <li>
+            {t(
+              "Two secure parking spaces behind the gate",
+              "Deux places de parking sécurisées derrière le portail",
+            )}
+          </li>
+          <li>
+            {t(
+              "Welcome tray and a host who lives nearby",
+              "Plateau de bienvenue et un hôte qui habite à proximité",
+            )}
+          </li>
         </ul>
-        <p>
-          <SectionLink id="gallery">{t("See all photos of the villa.", "Voir toutes les photos de la villa.")}</SectionLink>
-        </p>
 
-        <h2>{t("Beaches and things to do", "Plages et activités")}</h2>
+        <PhotoStrip
+          photos={[
+            {
+              src: "/lovable-uploads/dining-pool-villa.webp",
+              alt: "Outdoor dining table under the palms in front of the private pool at Luxora Villa, Grand Baie",
+              caption: t(
+                "Dining under the palms by the pool",
+                "Repas sous les palmiers au bord de la piscine",
+              ),
+            },
+            {
+              src: "/lovable-uploads/bedroom-pool-view.webp",
+              alt: "Bedroom with glass doors opening straight onto the private pool at Luxora Villa",
+              caption: t("Bedroom that opens onto the pool", "Chambre qui donne sur la piscine"),
+            },
+            {
+              src: "/lovable-uploads/living-room-pool-view.webp",
+              alt: "Living room opening onto the private pool at Luxora Villa",
+              caption: t(
+                "Living room onto the pool terrace",
+                "Salon ouvert sur la terrasse de la piscine",
+              ),
+            },
+            {
+              src: "/lovable-uploads/villa-pool-exterior.webp",
+              alt: "Private pool and sun terrace in front of Luxora Villa, Grand Baie, Mauritius",
+              caption: t("Sun terrace and loungers", "Terrasse et transats"),
+            },
+            {
+              src: "/lovable-uploads/dining-palms.webp",
+              alt: "Outdoor dining table for six on the stone terrace at Luxora Villa",
+              caption: t("Table for six outdoors", "Table pour six en plein air"),
+            },
+            {
+              src: "/lovable-uploads/pool-night-lights.webp",
+              alt: "Private pool lit up at night under the palms at Luxora Villa",
+              caption: t("Evening swims under the lights", "Baignade du soir sous les lumières"),
+            },
+          ]}
+        />
+
+        <h2>
+          {t(
+            "Distances to Grand Baie's beaches and town",
+            "Distances jusqu'aux plages et au centre de Grand Baie",
+          )}
+        </h2>
         <p>
           {t(
-            "Cap Malheureux is about 5 minutes away, Pereybere Beach 6 minutes, Bain Boeuf and Grand Baie public beach about 8 minutes, and La Cuvette about 10 minutes. Catamaran cruises to Gabriel and Flat Island, the Grand Baie Bazaar, Super U and the Sunset Boulevard shops are all a short drive. For a full list, read our guide to",
-            "Cap Malheureux est à environ 5 minutes, la plage de Pereybère à 6 minutes, Bain Bœuf et la plage publique de Grand Baie à environ 8 minutes, et La Cuvette à environ 10 minutes. Les croisières en catamaran vers l'île Gabriel et l'île Plate, le Bazar de Grand Baie, Super U et les boutiques de Sunset Boulevard sont à quelques minutes en voiture. Pour la liste complète, lisez notre guide",
+            "Everything in Grand Baie is a short drive. Grand Baie Public Beach and the shops of Sunset Boulevard are under ten minutes away, and the quieter beaches of Pereybere, Bain Boeuf and La Cuvette are just as close.",
+            "Tout Grand Baie est à quelques minutes en voiture. La plage publique de Grand Baie et les boutiques de Sunset Boulevard sont à moins de dix minutes, et les plages plus calmes de Pereybère, Bain Bœuf et La Cuvette sont tout aussi proches.",
+          )}
+        </p>
+        <DistanceTable
+          rows={distancesFor([
+            "sunset-boulevard",
+            "grand-baie-beach",
+            "la-croisette",
+            "super-u",
+            "la-cuvette",
+            "pereybere-beach",
+            "bain-boeuf",
+            "mont-choisy",
+            "airport",
+          ])}
+        />
+
+        <h2>{t("Things to do in Grand Baie", "Que faire à Grand Baie")}</h2>
+        <p>
+          {t(
+            "Catamaran cruises to Gabriel and Flat Island leave from Grand Baie, along with glass-bottom boats, diving and parasailing. In town you have the Grand Baie Bazaar, La Croisette mall and dozens of restaurants and bars. For a full list, read our guide to",
+            "Les croisières en catamaran vers l'île Gabriel et l'île Plate partent de Grand Baie, tout comme les bateaux à fond de verre, la plongée et le parachute ascensionnel. En ville, vous trouverez le Bazar de Grand Baie, le centre commercial La Croisette et des dizaines de restaurants et bars. Pour la liste complète, lisez notre guide",
           )}{" "}
           <Link to={localize("/blog/things-to-do-in-grand-baie-mauritius") as any}>
             {t("25 things to do in Grand Baie", "25 choses à faire à Grand Baie")}
           </Link>
           .
         </p>
+
+        <GuestQuotes
+          ids={["akshay-2024-12", "chutkai-2024-12", "jessie-2026-11", "imrit-2026-07"]}
+          title={t("What guests say about the villa", "Ce que disent les voyageurs de la villa")}
+        />
 
         <h2>{t("Booking direct", "Réserver en direct")}</h2>
         <p>
