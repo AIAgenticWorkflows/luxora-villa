@@ -68,12 +68,6 @@ export const galleryImages: GalleryImage[] = [
     pool: true,
   },
   {
-    id: 14,
-    src: "/lovable-uploads/welcome-towels-champagne.webp",
-    alt: "Welcome tray with fresh towels at Luxora Villa",
-    category: "interior",
-  },
-  {
     id: 12,
     src: "/lovable-uploads/e3a75e0b-1d08-435c-a198-a5bb92cd996e.webp",
     alt: "Tropical garden and private pool area at Luxora Villa seen from the rooftop",

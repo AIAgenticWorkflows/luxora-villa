@@ -89,12 +89,7 @@ export default function GrandBaiePage() {
               "Deux places de parking sécurisées derrière le portail",
             )}
           </li>
-          <li>
-            {t(
-              "Welcome tray and a host who lives nearby",
-              "Plateau de bienvenue et un hôte qui habite à proximité",
-            )}
-          </li>
+          <li>{t("A host who lives nearby", "Un hôte qui habite à proximité")}</li>
         </ul>
 
         <PhotoStrip
