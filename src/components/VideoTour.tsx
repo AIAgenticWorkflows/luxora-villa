@@ -1,0 +1,60 @@
+import { useLang } from "@/i18n/LanguageContext";
+import { whatsappUrl } from "./WhatsAppButton";
+
+/**
+ * 28-second vertical walkthrough with a presenter, one recording per language.
+ * preload="none" keeps the page light: the video only downloads when someone taps play.
+ */
+export default function VideoTour() {
+  const { t, lang } = useLang();
+  const src = lang === "fr" ? "/videos/walkthrough-fr.mp4" : "/videos/walkthrough-en.mp4";
+  const poster = lang === "fr" ? "/videos/walkthrough-fr.webp" : "/videos/walkthrough-en.webp";
+
+  return (
+    <section id="video-tour" className="py-16 sm:py-20 bg-luxury-beige/40 scroll-mt-16">
+      <div className="container mx-auto px-4 max-w-5xl">
+        <div className="flex flex-col md:flex-row items-center gap-10 md:gap-16">
+          <div className="md:w-1/2 text-center md:text-left">
+            <p className="text-luxury-gold text-sm font-semibold tracking-widest uppercase mb-2">
+              {t("Video tour", "Visite en vidéo")}
+            </p>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-luxury-dark mb-4">
+              {t("Take a 30-second tour", "Visitez la villa en 30 secondes")}
+            </h2>
+            <p className="text-gray-600 text-base sm:text-lg mb-6">
+              {t(
+                "A short guided walkthrough of Luxora Villa, so you can see the space for yourself before you book.",
+                "Une courte visite guidée de Luxora Villa, pour découvrir les lieux par vous-même avant de réserver.",
+              )}
+            </p>
+            <a
+              href={whatsappUrl(lang)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center rounded-md bg-luxury-gold px-6 py-3 text-sm font-semibold text-white hover:bg-luxury-gold/90 transition"
+            >
+              {t("Ask about your dates", "Demander vos dates")}
+            </a>
+          </div>
+          <div className="md:w-1/2 flex justify-center">
+            <div className="w-full max-w-[300px] rounded-3xl bg-luxury-dark p-2 shadow-2xl">
+              <video
+                key={src}
+                className="block w-full aspect-[9/16] rounded-2xl bg-black object-cover"
+                controls
+                playsInline
+                preload="none"
+                poster={poster}
+                width={1080}
+                height={1920}
+                aria-label={t("Video tour of Luxora Villa", "Visite vidéo de Luxora Villa")}
+              >
+                <source src={src} type="video/mp4" />
+              </video>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

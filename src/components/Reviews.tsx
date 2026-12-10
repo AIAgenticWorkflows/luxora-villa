@@ -1,5 +1,6 @@
 import { Star } from "lucide-react";
 import { useLang } from "@/i18n/LanguageContext";
+import { BookingIcon, FacebookIcon, GoogleIcon } from "./BrandIcons";
 
 export const BOOKING_URL = "https://www.booking.com/hotel/mu/3-bedrooms-villa-in-pereybere.en-gb.html";
 export const GOOGLE_URL = "https://www.google.com/maps?cid=3286655065464673682";
@@ -78,11 +79,23 @@ export default function Reviews() {
           </p>
           <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
             <a
+              href={BOOKING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-luxury-beige bg-luxury-beige/40 px-4 py-2 text-sm font-semibold text-luxury-dark hover:border-luxury-gold transition"
+            >
+              <BookingIcon className="h-5 w-5" />
+              <span>Booking.com</span>
+              <span>9.2/10</span>
+              <span className="text-luxury-gold">{t("Read reviews →", "Lire les avis →")}</span>
+            </a>
+            <a
               href={GOOGLE_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full border border-luxury-beige bg-luxury-beige/40 px-4 py-2 text-sm font-semibold text-luxury-dark hover:border-luxury-gold transition"
             >
+              <GoogleIcon className="h-5 w-5" />
               <span>Google</span>
               <span className="flex" role="img" aria-label={t("5 out of 5 stars", "5 étoiles sur 5")}>
                 {[1, 2, 3, 4, 5].map((i) => (
@@ -98,6 +111,7 @@ export default function Reviews() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full border border-luxury-beige bg-luxury-beige/40 px-4 py-2 text-sm font-semibold text-luxury-dark hover:border-luxury-gold transition"
             >
+              <FacebookIcon className="h-5 w-5" />
               <span>Facebook</span>
               <span className="text-luxury-gold">{t("Read reviews →", "Lire les avis →")}</span>
             </a>

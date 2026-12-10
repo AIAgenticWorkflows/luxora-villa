@@ -2,6 +2,7 @@ import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import FreeDatesBand from "@/components/FreeDatesBand";
 import Gallery from "@/components/Gallery";
+import VideoTour from "@/components/VideoTour";
 import Features from "@/components/Features";
 import AvailabilityCalendar from "@/components/AvailabilityCalendar";
 import Reviews from "@/components/Reviews";
@@ -20,6 +21,7 @@ export default function HomePage() {
         <HeroSection />
         <FreeDatesBand />
         <Gallery />
+        <VideoTour />
         <Features />
         <AvailabilityCalendar />
         <Reviews />

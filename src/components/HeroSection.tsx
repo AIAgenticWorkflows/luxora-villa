@@ -1,5 +1,6 @@
 import { Star } from "lucide-react";
 import { useLang } from "@/i18n/LanguageContext";
+import { BookingIcon, FacebookIcon, GoogleIcon } from "./BrandIcons";
 import { BOOKING_URL, FACEBOOK_URL, GOOGLE_URL } from "./Reviews";
 import SectionLink from "./SectionLink";
 import { whatsappUrl } from "./WhatsAppButton";
@@ -43,9 +44,9 @@ export default function HeroSection() {
                   href={BOOKING_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-sm bg-luxury-gold/95 px-3 py-1.5 hover:bg-luxury-gold transition"
+                  className="inline-flex items-center gap-2 rounded-sm bg-luxury-gold/95 px-3 py-1.5 hover:bg-luxury-gold transition"
                 >
-                  <Star className="h-3.5 w-3.5 fill-white text-white" aria-hidden />
+                  <BookingIcon className="h-5 w-5" />
                   {t("9.2/10 Superb · Booking.com", "9,2/10 Fabuleux · Booking.com")}
                 </a>
               </li>
@@ -54,8 +55,11 @@ export default function HeroSection() {
                   href={GOOGLE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-sm bg-white/15 backdrop-blur border border-white/30 px-3 py-1.5 hover:bg-white/25 transition"
+                  className="inline-flex items-center gap-2 rounded-sm bg-white/15 backdrop-blur border border-white/30 px-3 py-1.5 hover:bg-white/25 transition"
                 >
+                  <span className="grid place-items-center h-5 w-5 rounded-full bg-white">
+                    <GoogleIcon className="h-3.5 w-3.5" />
+                  </span>
                   <span className="flex" role="img" aria-label={t("5 out of 5 stars", "5 étoiles sur 5")}>
                     {[1, 2, 3, 4, 5].map((i) => (
                       <Star key={i} className="h-3.5 w-3.5 fill-luxury-gold text-luxury-gold" aria-hidden />
@@ -69,8 +73,9 @@ export default function HeroSection() {
                   href={FACEBOOK_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center rounded-sm bg-white/15 backdrop-blur border border-white/30 px-3 py-1.5 hover:bg-white/25 transition"
+                  className="inline-flex items-center gap-2 rounded-sm bg-white/15 backdrop-blur border border-white/30 px-3 py-1.5 hover:bg-white/25 transition"
                 >
+                  <FacebookIcon className="h-5 w-5" />
                   {t("Facebook reviews", "Avis Facebook")}
                 </a>
               </li>
