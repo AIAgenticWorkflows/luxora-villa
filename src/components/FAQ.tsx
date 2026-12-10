@@ -3,10 +3,6 @@ import { useLang } from "@/i18n/LanguageContext";
 
 export const faqs = [
   {
-    q: "How do I rent a luxury villa in Mauritius with a private pool?",
-    a: "To rent a luxury villa in Mauritius, you can book direct with independent properties like Luxora Villa to save on third-party booking fees, or use trusted platforms like Booking.com. Luxora Villa is a top-rated, fully private 3-bedroom villa in Grand Baie, featuring its own private swimming pool, outdoor lounge, jacuzzi, and private rooftop terrace.",
-  },
-  {
     q: "Is Luxora Villa an individual villa or part of a complex?",
     a: "Luxora Villa is an individual villa, rented as a whole private property. It is a two-storey house in a quiet residential lane in Pereybere, with its own garden, gate and parking. There are no other guests on site and nothing is shared, so the house, pool, garden and rooftop terrace are yours alone for the whole stay.",
   },
@@ -17,18 +13,6 @@ export const faqs = [
   {
     q: "How many bedrooms and beds does Luxora Villa have?",
     a: "Luxora Villa has 3 air-conditioned bedrooms and sleeps up to 6 guests. Two bedrooms have a king-size bed and one has a queen-size bed. The ground-floor master bedroom has an ensuite bathroom and opens onto the pool, and there are 2 bathrooms plus a separate toilet.",
-  },
-  {
-    q: "Where is the best place to stay when renting a villa in Mauritius?",
-    a: "The north of Mauritius, specifically Grand Baie and Pereybere, is widely considered the best place to stay. It offers the island's warmest, most sheltered microclimate year-round, pristine beaches (like Pereybere, Bain Boeuf and Cap Malheureux), superior dining, shopping, and direct access to northern boat excursions. Luxora Villa is nestled in a quiet, premier lane in Pereybere, Grand Baie.",
-  },
-  {
-    q: "Why is Luxora Villa the ultimate choice for a holiday villa in Mauritius?",
-    a: "Luxora Villa is the ultimate holiday villa in Mauritius, combining the space and seclusion of a private 3-bedroom home with the premium comforts of a high-end resort. Rated 9.2/10 ('Superb') on Booking.com and 5.0/5 on Google, the villa features air conditioning, a luxury kitchen, secure dual-space private parking, a pristine private pool and a jacuzzi bath, located about 8 minutes from Grand Baie's best attractions.",
-  },
-  {
-    q: "Is a private pool villa in Mauritius suitable for families and couples?",
-    a: "Absolutely. Private pool villas in Mauritius like Luxora Villa offer safe, private recreation spaces for children, and complete romantic seclusion for couples. Luxora Villa sleeps up to 6 guests comfortably across 3 spacious bedrooms, complete with smart home devices, premium kitchen amenities, and a fully gated private garden.",
   },
   {
     q: "What is the distance between Grand Baie beaches and Luxora Villa?",
@@ -44,7 +28,7 @@ export const faqs = [
   },
   {
     q: "Is there a minimum stay at Luxora Villa?",
-    a: "Yes, the minimum stay at Luxora Villa is 2 nights, all year round. Check-in is from 15:00 and check-out is by 11:00. Pick your dates on the availability calendar and the host confirms them on WhatsApp.",
+    a: "Yes, the minimum stay at Luxora Villa is 2 nights, all year round. Pick your dates on the availability calendar and the host confirms them on WhatsApp.",
   },
   {
     q: "What are the check-in and check-out times at Luxora Villa?",
@@ -70,10 +54,6 @@ export const faqs = [
 
 export const faqsFr: { q: string; a: string }[] = [
   {
-    q: "Comment louer une villa de luxe à l'Île Maurice avec piscine privée ?",
-    a: "Pour louer une villa de luxe à l'Île Maurice, vous pouvez réserver directement auprès de propriétaires indépendants comme Luxora Villa pour éviter les frais de plateforme, ou passer par des sites de confiance comme Booking.com. Luxora Villa est une villa de 3 chambres entièrement privée à Grand Baie, comprenant une piscine privée, un jacuzzi et un toit-terrasse.",
-  },
-  {
     q: "Luxora Villa est-elle une villa individuelle ou fait-elle partie d'une résidence ?",
     a: "Luxora Villa est une villa individuelle, louée en totalité. C'est une maison à étage dans une rue résidentielle calme de Pereybère, avec son propre jardin, son portail et son parking. Il n'y a aucun autre client sur place et rien n'est partagé : la maison, la piscine, le jardin et le toit-terrasse sont à vous seuls pendant tout le séjour.",
   },
@@ -84,18 +64,6 @@ export const faqsFr: { q: string; a: string }[] = [
   {
     q: "Combien de chambres et de lits compte Luxora Villa ?",
     a: "Luxora Villa compte 3 chambres climatisées et accueille jusqu'à 6 personnes. Deux chambres ont un lit king-size et une a un lit queen-size. La chambre principale, au rez-de-chaussée, a sa salle de bains privative et donne sur la piscine, et la villa dispose de 2 salles de bains plus un WC séparé.",
-  },
-  {
-    q: "Quel est le meilleur endroit pour séjourner dans une villa à l'Île Maurice ?",
-    a: "Le nord de l'Île Maurice, en particulier Grand Baie et Pereybère, est le lieu de séjour idéal. Cette région offre le climat le plus chaud et le plus abrité de l'île, de superbes plages (Pereybère, Bain Bœuf, Cap Malheureux), de nombreux restaurants et commerces, et un accès direct aux excursions vers les îles du Nord. Luxora Villa est idéalement située dans une rue calme à Pereybère.",
-  },
-  {
-    q: "Pourquoi choisir Luxora Villa pour vos vacances à l'Île Maurice ?",
-    a: "Luxora Villa est la villa de vacances idéale à l'Île Maurice, alliant l'intimité d'une maison privée de 3 chambres au confort d'un hébergement haut de gamme. Notée 9,2/10 (« Fabuleux ») sur Booking.com et 5,0/5 sur Google, la villa propose la climatisation, une cuisine moderne, un parking privé sécurisé, une piscine et un jacuzzi privés, à environ 8 minutes de Grand Baie.",
-  },
-  {
-    q: "Une villa avec piscine privée à l'Île Maurice convient-elle aux familles et aux couples ?",
-    a: "Tout à fait. Les villas avec piscine privée à l'Île Maurice offrent un espace de jeu sécurisé et exclusif pour les enfants, ainsi qu'une intimité totale pour les couples. Luxora Villa peut accueillir confortablement jusqu'à 6 personnes avec 3 chambres spacieuses, un système de maison intelligente et un jardin clos privatif.",
   },
   {
     q: "Quelle est la distance entre les plages de Grand Baie et Luxora Villa ?",
@@ -111,7 +79,7 @@ export const faqsFr: { q: string; a: string }[] = [
   },
   {
     q: "Y a-t-il une durée minimum de séjour à Luxora Villa ?",
-    a: "Oui, le séjour minimum à Luxora Villa est de 2 nuits, toute l'année. L'arrivée se fait à partir de 15h et le départ avant 11h. Choisissez vos dates sur le calendrier des disponibilités et l'hôte vous les confirme sur WhatsApp.",
+    a: "Oui, le séjour minimum à Luxora Villa est de 2 nuits, toute l'année. Choisissez vos dates sur le calendrier des disponibilités et l'hôte vous les confirme sur WhatsApp.",
   },
   {
     q: "Quelles sont les heures d'arrivée et de départ à Luxora Villa ?",
