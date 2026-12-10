@@ -258,6 +258,7 @@ export default function AvailabilityCalendar({ compact = false }: { compact?: bo
   return (
     <section
       id="availability"
+      data-booking-target
       className={`${compact ? "pt-6 pb-16 sm:pb-20" : "py-16 sm:py-20"} bg-white scroll-mt-16`}
     >
       <div className="container mx-auto px-4 max-w-6xl">

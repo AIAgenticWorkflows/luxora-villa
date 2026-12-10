@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { Star } from "lucide-react";
 import { useLang } from "@/i18n/LanguageContext";
 
-export const BOOKING_URL = "https://www.booking.com/hotel/mu/3-bedrooms-villa-in-pereybere.en-gb.html";
+export const BOOKING_URL =
+  "https://www.booking.com/hotel/mu/3-bedrooms-villa-in-pereybere.en-gb.html";
 export const GOOGLE_URL = "https://www.google.com/maps?cid=3286655065464673682";
 // Facebook shows recommendations rather than a star rating for the page.
 export const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61587986774616&sk=reviews";
@@ -80,10 +81,12 @@ function useRevealOnScroll() {
 export default function Reviews() {
   const { t } = useLang();
   const reveal = useRevealOnScroll();
+  // Phones: long quotes are cut to six lines until "Read more" is tapped.
+  const [expanded, setExpanded] = useState<Set<string>>(new Set());
   return (
-    <section id="reviews" className="py-16 sm:py-20 bg-white scroll-mt-16">
+    <section id="reviews" className="py-12 sm:py-20 bg-white scroll-mt-16">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
+        <div className="text-center mb-8 sm:mb-12">
           <p className="text-luxury-gold text-sm font-semibold tracking-widest uppercase mb-2">
             {t("Guest Reviews", "Avis des voyageurs")}
           </p>
@@ -121,13 +124,20 @@ export default function Reviews() {
           </p>
         </div>
 
-        <div ref={reveal.ref} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div
+          ref={reveal.ref}
+          className="phone-rail sm:grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
           {reviews.map((r, i) => (
             <article
               key={r.name}
               style={reveal.state === "shown" ? { animationDelay: `${i * 120}ms` } : undefined}
-              className={`bg-luxury-beige/40 border border-luxury-beige rounded-xl p-6 shadow-sm hover:shadow-lg transition-shadow ${
-                reveal.state === "waiting" ? "opacity-0" : reveal.state === "shown" ? "animate-fade-in" : ""
+              className={`bg-luxury-beige/40 border border-luxury-beige rounded-xl p-5 sm:p-6 shadow-sm hover:shadow-lg transition-shadow ${
+                reveal.state === "waiting"
+                  ? "opacity-0"
+                  : reveal.state === "shown"
+                    ? "animate-fade-in"
+                    : ""
               }`}
             >
               <div className="flex mb-3" role="img" aria-label="5 out of 5 stars">
@@ -135,9 +145,22 @@ export default function Reviews() {
                   <Star key={i} className="h-4 w-4 fill-luxury-gold text-luxury-gold" aria-hidden />
                 ))}
               </div>
-              <blockquote className="text-gray-700 italic mb-4 leading-relaxed">
+              <blockquote
+                className={`text-gray-700 italic mb-4 leading-relaxed ${
+                  expanded.has(r.name) ? "" : "max-sm:line-clamp-6"
+                }`}
+              >
                 "{r.quote}"
               </blockquote>
+              {r.quote.length > 220 && !expanded.has(r.name) && (
+                <button
+                  type="button"
+                  onClick={() => setExpanded((s) => new Set(s).add(r.name))}
+                  className="-mt-2 mb-3 text-sm font-semibold text-luxury-gold sm:hidden"
+                >
+                  {t("Read more", "Lire la suite")}
+                </button>
+              )}
               <footer className="text-sm">
                 <span className="font-semibold text-luxury-dark">{r.name}</span>
                 <span className="text-gray-600"> · {r.country}</span>
@@ -146,7 +169,7 @@ export default function Reviews() {
           ))}
         </div>
 
-        <div className="text-center mt-10">
+        <div className="text-center mt-6 sm:mt-10">
           <a
             href={BOOKING_URL}
             target="_blank"

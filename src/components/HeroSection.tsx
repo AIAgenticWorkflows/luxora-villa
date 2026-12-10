@@ -71,6 +71,7 @@ export default function HeroSection() {
             <div className="flex flex-col sm:flex-row gap-3">
               {/* Scrolls to the calendar on this page; the link itself is the fallback. */}
               <a
+                id="hero-book"
                 href={localize("/availability")}
                 onClick={(e) => {
                   const calendar = document.getElementById("availability");

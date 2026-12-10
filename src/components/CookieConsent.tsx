@@ -118,7 +118,7 @@ export default function CookieConsent() {
             setShowBanner(true);
             setCustomizeMode(true);
           }}
-          className="fixed bottom-4 left-4 z-40 flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-luxury-dark/80 text-luxury-gold shadow-md backdrop-blur transition hover:scale-105 hover:bg-luxury-dark focus:outline-none focus:ring-2 focus:ring-luxury-gold"
+          className="float-above-bar fixed bottom-4 left-4 z-40 flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-luxury-dark/80 text-luxury-gold shadow-md backdrop-blur transition hover:scale-105 hover:bg-luxury-dark focus:outline-none focus:ring-2 focus:ring-luxury-gold"
           title={t("Cookie Settings", "Paramètres des cookies")}
           aria-label={t("Configure cookie settings", "Configurer les paramètres des cookies")}
         >
@@ -126,10 +126,49 @@ export default function CookieConsent() {
         </button>
       )}
 
-      {/* Main Consent Banner Container */}
-      {showBanner && (
+      {/* Compact banner: one slim strip, low on the screen, so it never hides the hero buttons */}
+      {showBanner && !customizeMode && (
         <div
-          className="fixed bottom-3 left-3 right-3 z-50 sm:bottom-4 sm:left-4 sm:right-auto sm:max-w-xs"
+          className="float-above-bar fixed bottom-2 left-2 right-[4.5rem] z-50 sm:bottom-4 sm:left-4 sm:right-auto sm:max-w-sm"
+          role="dialog"
+          aria-label={t("Cookie consent", "Consentement aux cookies")}
+        >
+          <div className="flex items-center gap-2 rounded-lg border border-white/10 bg-luxury-dark/95 py-2 pl-3 pr-2 text-white shadow-xl backdrop-blur-md">
+            <p className="min-w-0 flex-1 text-xs leading-snug text-gray-300">
+              {t(
+                "Cookies help us improve the site.",
+                "Les cookies nous aident à améliorer le site.",
+              )}{" "}
+              <button
+                type="button"
+                onClick={() => setCustomizeMode(true)}
+                className="font-medium text-white underline decoration-white/40 underline-offset-2 hover:decoration-white"
+              >
+                {t("Settings", "Réglages")}
+              </button>
+            </p>
+            <button
+              type="button"
+              onClick={handleDeclineAll}
+              className="shrink-0 rounded-md border border-white/15 px-2.5 py-1.5 text-xs font-medium text-gray-200 hover:bg-white/5 hover:text-white transition"
+            >
+              {t("Decline", "Refuser")}
+            </button>
+            <button
+              type="button"
+              onClick={handleAcceptAll}
+              className="shrink-0 rounded-md bg-luxury-gold px-3 py-1.5 text-xs font-semibold text-white hover:bg-luxury-gold/90 transition"
+            >
+              {t("Accept", "Accepter")}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Full preferences panel, opened from "Settings" or the cookie button */}
+      {showBanner && customizeMode && (
+        <div
+          className="float-above-bar fixed bottom-3 left-3 right-3 z-50 sm:bottom-4 sm:left-4 sm:right-auto sm:max-w-xs"
           role="dialog"
           aria-labelledby="cookie-title"
         >

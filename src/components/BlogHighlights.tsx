@@ -26,7 +26,7 @@ export default function BlogHighlights() {
           </p>
         </header>
 
-        <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <ul className="phone-rail sm:grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {/* Phones show the first three; the button below leads to the rest. */}
           {blogPosts.map((post, i) => {
             const title = lang === "fr" && post.titleFr ? post.titleFr : post.title;
@@ -49,7 +49,7 @@ export default function BlogHighlights() {
           })}
         </ul>
 
-        <div className="text-center mt-10">
+        <div className="text-center mt-6 sm:mt-10">
           <Link
             to={localize("/blog") as any}
             className="inline-flex items-center justify-center rounded-md bg-luxury-gold px-6 py-3 text-sm font-semibold text-white hover:opacity-90 transition"
