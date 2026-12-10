@@ -68,9 +68,10 @@ export const galleryImages: GalleryImage[] = [
     pool: true,
   },
   {
-    id: 14,
-    src: "/lovable-uploads/welcome-towels-champagne.webp",
-    alt: "Welcome tray with fresh towels at Luxora Villa",
+    id: 215,
+    src: "/lovable-uploads/luxora-coaster.webp",
+    alt: "Wooden coasters printed with the Luxora name, on a glass table at Luxora Villa",
+    altFr: "Sous-verres en bois au nom de Luxora, sur une table en verre à Luxora Villa",
     category: "interior",
   },
   {
