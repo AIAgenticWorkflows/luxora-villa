@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { useLang } from "@/i18n/LanguageContext";
 import { WHATSAPP_NUMBER, WHATSAPP_DISPLAY } from "./WhatsAppButton";
+import { MIN_NIGHTS, addDaysIso } from "@/data/stay";
 
 /**
  * Request-a-quote form. No backend: on submit it opens WhatsApp with a
@@ -17,6 +18,8 @@ export default function QuoteForm({ compact = false }: { compact?: boolean }) {
   const [error, setError] = useState("");
 
   const today = new Date().toISOString().slice(0, 10);
+  // Earliest check-out allowed by the minimum stay.
+  const minOut = addDaysIso(checkIn || today, MIN_NIGHTS);
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -26,9 +29,12 @@ export default function QuoteForm({ compact = false }: { compact?: boolean }) {
       );
       return;
     }
-    if (checkOut <= checkIn) {
+    if (checkOut < addDaysIso(checkIn, MIN_NIGHTS)) {
       setError(
-        t("Check-out must be after check-in.", "La date de départ doit suivre la date d'arrivée."),
+        t(
+          `The minimum stay is ${MIN_NIGHTS} nights. Please pick a check-out date at least ${MIN_NIGHTS} nights after check-in.`,
+          `Le séjour minimum est de ${MIN_NIGHTS} nuits. Merci de choisir un départ au moins ${MIN_NIGHTS} nuits après l'arrivée.`,
+        ),
       );
       return;
     }
@@ -67,8 +73,8 @@ export default function QuoteForm({ compact = false }: { compact?: boolean }) {
           </h3>
           <p className="text-sm text-gray-600 mt-1">
             {t(
-              "Rates run from Rs 8,500 to Rs 10,000 per night depending on the season. Send us your details and the host replies on WhatsApp, usually within the hour.",
-              "Les tarifs vont de Rs 8 500 à Rs 10 000 par nuit selon la saison. Envoyez-nous vos informations et l'hôte vous répond sur WhatsApp, généralement dans l'heure.",
+              "Rates run from Rs 8,500 to Rs 10,000 per night depending on the season, with a 2-night minimum stay. Send us your details and the host replies on WhatsApp, usually within the hour.",
+              "Les tarifs vont de Rs 8 500 à Rs 10 000 par nuit selon la saison, avec un séjour minimum de 2 nuits. Envoyez-nous vos informations et l'hôte vous répond sur WhatsApp, généralement dans l'heure.",
             )}
           </p>
         </div>
@@ -97,18 +103,26 @@ export default function QuoteForm({ compact = false }: { compact?: boolean }) {
             min={today}
             className={inputCls}
             value={checkIn}
-            onChange={(e) => setCheckIn(e.target.value)}
+            onChange={(e) => {
+              const v = e.target.value;
+              setCheckIn(v);
+              // Clear a check-out that no longer meets the minimum stay.
+              if (v && checkOut && checkOut < addDaysIso(v, MIN_NIGHTS)) setCheckOut("");
+            }}
             required
           />
         </div>
         <div>
           <label htmlFor="q-out" className={labelCls}>
-            {t("Check-out", "Départ")}
+            {t("Check-out", "Départ")}{" "}
+            <span className="normal-case font-normal tracking-normal">
+              {t(`(min. ${MIN_NIGHTS} nights)`, `(min. ${MIN_NIGHTS} nuits)`)}
+            </span>
           </label>
           <input
             id="q-out"
             type="date"
-            min={checkIn || today}
+            min={minOut}
             className={inputCls}
             value={checkOut}
             onChange={(e) => setCheckOut(e.target.value)}

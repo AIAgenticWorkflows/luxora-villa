@@ -81,6 +81,12 @@ export default function ContactPage() {
                   </dd>
                 </div>
                 <div>
+                  <dt className="font-semibold text-luxury-dark">
+                    {t("Minimum stay", "Séjour minimum")}
+                  </dt>
+                  <dd className="text-gray-700">{t("2 nights", "2 nuits")}</dd>
+                </div>
+                <div>
                   <dt className="font-semibold text-luxury-dark">{t("Languages", "Langues")}</dt>
                   <dd className="text-gray-700">English, Français</dd>
                 </div>
