@@ -1,8 +1,7 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
   Link,
-  createRootRouteWithContext,
+  createRootRoute,
   useRouter,
   useRouterState,
   HeadContent,
@@ -74,7 +73,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+export const Route = createRootRoute({
   head: (): any => ({
     meta: [
       { charSet: "utf-8" },
@@ -130,18 +129,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap",
         media: "print",
         onLoad: "this.media='all'",
-      },
-      {
-        rel: "preload",
-        as: "image",
-        href: "/lovable-uploads/villa-garden-balcony-hero-mobile.webp",
-        media: "(max-width: 640px)",
-      },
-      {
-        rel: "preload",
-        as: "image",
-        href: "/lovable-uploads/villa-garden-balcony-hero.webp",
-        media: "(min-width: 641px)",
       },
     ],
     scripts: [
@@ -314,13 +301,10 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
-  const { queryClient } = Route.useRouteContext();
   return (
-    <QueryClientProvider client={queryClient}>
-      <LanguageProvider>
-        <Outlet />
-        <CookieConsent />
-      </LanguageProvider>
-    </QueryClientProvider>
+    <LanguageProvider>
+      <Outlet />
+      <CookieConsent />
+    </LanguageProvider>
   );
 }

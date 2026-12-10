@@ -1,4 +1,4 @@
-import { blogPosts, type BlogPost } from "@/data/blogData";
+import type { BlogPost } from "@/data/blogData";
 
 export const SITE_URL = "https://www.luxoravilla.com";
 const LOGO = `${SITE_URL}/lovable-uploads/06ef031e-998e-41b5-a951-2c8ba14df591.webp`;
@@ -42,7 +42,10 @@ const INDEX_TEXT = {
 } as const;
 
 /** Text of an article in the requested language, falling back to English. */
-export function postText(post: BlogPost, lang: Lang) {
+export function postText(
+  post: Pick<BlogPost, "title" | "titleFr" | "description" | "descriptionFr">,
+  lang: Lang,
+) {
   const fr = lang === "fr";
   return {
     title: (fr && post.titleFr) || post.title,
@@ -50,7 +53,26 @@ export function postText(post: BlogPost, lang: Lang) {
   };
 }
 
-export function blogIndexHead(lang: Lang) {
+/** Fields of an article that the blog index's structured data needs. */
+export type BlogIndexEntry = Pick<
+  BlogPost,
+  | "slug"
+  | "title"
+  | "titleFr"
+  | "description"
+  | "descriptionFr"
+  | "datePublished"
+  | "dateUpdated"
+  | "image"
+>;
+
+export function toIndexEntry(p: BlogPost): BlogIndexEntry {
+  const { slug, title, titleFr, description, descriptionFr, datePublished, dateUpdated, image } = p;
+  return { slug, title, titleFr, description, descriptionFr, datePublished, dateUpdated, image };
+}
+
+/** `posts` comes from the route loader, so the article text stays out of the main bundle. */
+export function blogIndexHead(lang: Lang, posts: BlogIndexEntry[]) {
   const t = INDEX_TEXT[lang];
   const url = `${SITE_URL}${blogPath(lang)}`;
   return {
@@ -83,7 +105,7 @@ export function blogIndexHead(lang: Lang) {
           url,
           inLanguage: lang,
           description: t.description,
-          blogPost: blogPosts.map((p) => {
+          blogPost: posts.map((p) => {
             const pt = postText(p, lang);
             return {
               "@type": "BlogPosting",
