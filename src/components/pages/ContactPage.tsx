@@ -6,6 +6,7 @@ import QuoteForm from "@/components/QuoteForm";
 import { Breadcrumbs } from "@/components/LandingPage";
 import { useLang } from "@/i18n/LanguageContext";
 import SectionLink from "@/components/SectionLink";
+import { GOOGLE_URL } from "@/data/reviews";
 
 export default function ContactPage() {
   const { t, localize, lang } = useLang();
@@ -63,7 +64,7 @@ export default function ContactPage() {
                     Pereybere, Grand Baie, {t("North Mauritius", "Nord de l'Île Maurice")}
                     <br />
                     <a
-                      href="https://www.google.com/maps/place/20%C2%B000'13.7%22S+57%C2%B036'26.7%22E/@-20.003798,57.6067819,252m/data=!3m2!1e3!4b1!4m4!3m3!8m2!3d-20.003798!4d57.607427"
+                      href={GOOGLE_URL}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-luxury-blue hover:underline"
