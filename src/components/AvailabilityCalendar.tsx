@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useLang } from "@/i18n/LanguageContext";
 import { formatRs, nightlyRate } from "@/data/rates";
+import { MIN_NIGHTS, addDaysIso } from "@/data/stay";
 import { WHATSAPP_NUMBER } from "./WhatsAppButton";
 
 type Range = { start: string; end: string }; // ISO YYYY-MM-DD, end exclusive
@@ -46,6 +47,11 @@ function rangeHasBooked(startStr: string, endStr: string, ranges: Range[]) {
   return false;
 }
 
+/** A stay can start on this date only if the first MIN_NIGHTS nights are all free. */
+function canCheckIn(ds: string, ranges: Range[]) {
+  return !rangeHasBooked(ds, addDaysIso(ds, MIN_NIGHTS), ranges);
+}
+
 function MonthGrid({
   year,
   month,
@@ -54,6 +60,7 @@ function MonthGrid({
   checkIn,
   checkOut,
   onPick,
+  t,
 }: {
   year: number;
   month: number;
@@ -62,6 +69,7 @@ function MonthGrid({
   checkIn: string | null;
   checkOut: string | null;
   onPick: (ds: string) => void;
+  t: (en: string, fr: string) => string;
 }) {
   const first = new Date(year, month, 1);
   const startDay = (first.getDay() + 6) % 7; // Mon=0
@@ -97,16 +105,24 @@ function MonthGrid({
           const isCheckIn = checkIn === ds;
           const isCheckOut = checkOut === ds;
           const inRange = checkIn && checkOut && ds > checkIn && ds < checkOut;
+          const pickingOut = !!checkIn && !checkOut;
+          const minOut = checkIn ? addDaysIso(checkIn, MIN_NIGHTS) : "";
+          // A valid check-out: at least MIN_NIGHTS after check-in, with every night free.
+          const validOut =
+            pickingOut && !past && ds >= minOut && !rangeHasBooked(checkIn!, ds, ranges);
           // A booked day can still be a check-out day: the guest leaves that morning,
           // so only the nights before it need to be free.
-          const checkOutOnly =
-            booked &&
-            !past &&
-            !!checkIn &&
-            !checkOut &&
-            ds > checkIn &&
-            !rangeHasBooked(checkIn, ds, ranges);
+          const checkOutOnly = booked && validOut;
+          // Too close to check-in for the minimum stay.
+          const tooShort = pickingOut && ds > checkIn! && ds < minOut;
+          // Free night, but not enough free nights after it to start a stay.
+          const shortGap =
+            !past && !booked && !validOut && !tooShort && !isCheckIn && !canCheckIn(ds, ranges);
           const disabled = past || (booked && !checkOutOnly);
+          const minStayHint = t(
+            `${MIN_NIGHTS}-night minimum stay`,
+            `Séjour de ${MIN_NIGHTS} nuits minimum`,
+          );
 
           let cls = "";
           if (past) cls = "text-gray-300 cursor-not-allowed";
@@ -115,6 +131,7 @@ function MonthGrid({
             cls =
               "bg-red-50 text-red-700 font-semibold ring-1 ring-inset ring-luxury-gold hover:bg-luxury-gold hover:text-white cursor-pointer";
           else if (booked) cls = "bg-red-100 text-red-700 line-through cursor-not-allowed";
+          else if (tooShort || shortGap) cls = "bg-gray-100 text-gray-400 cursor-not-allowed";
           else if (inRange) cls = "bg-luxury-gold/30 text-luxury-dark font-semibold";
           else
             cls =
@@ -125,6 +142,8 @@ function MonthGrid({
               type="button"
               key={i}
               disabled={disabled}
+              aria-disabled={disabled || tooShort || shortGap || undefined}
+              title={tooShort || shortGap ? minStayHint : undefined}
               onClick={() => !disabled && onPick(ds)}
               className={`aspect-square flex items-center justify-center rounded transition ${cls}`}
             >
@@ -180,27 +199,51 @@ export default function AvailabilityCalendar({ compact = false }: { compact?: bo
     });
   }, [offset]);
 
-  const handlePick = (ds: string) => {
-    setError(null);
-    if (!checkIn || (checkIn && checkOut)) {
-      setCheckIn(ds);
-      setCheckOut(null);
+  const locale = lang === "fr" ? "fr-FR" : "en-GB";
+  const fmt = (s: string) =>
+    parseYmd(s).toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" });
+
+  const minStayMessage = (from: string) =>
+    t(
+      `The minimum stay is ${MIN_NIGHTS} nights. Please pick a check-out date from ${fmt(from)}.`,
+      `Le séjour minimum est de ${MIN_NIGHTS} nuits. Merci de choisir un départ à partir du ${fmt(from)}.`,
+    );
+
+  const startStay = (ds: string) => {
+    if (!canCheckIn(ds, ranges)) {
+      setError(
+        t(
+          `Only one night is free from ${fmt(ds)}, and the minimum stay is ${MIN_NIGHTS} nights. Please pick another check-in date.`,
+          `Une seule nuit est libre à partir du ${fmt(ds)}, et le séjour minimum est de ${MIN_NIGHTS} nuits. Merci de choisir une autre date d'arrivée.`,
+        ),
+      );
       return;
     }
-    if (ds <= checkIn) {
-      setCheckIn(ds);
-      setCheckOut(null);
+    setCheckIn(ds);
+    setCheckOut(null);
+  };
+
+  const handlePick = (ds: string) => {
+    setError(null);
+    if (!checkIn || checkOut || ds <= checkIn) {
+      startStay(ds);
+      return;
+    }
+    const minOut = addDaysIso(checkIn, MIN_NIGHTS);
+    if (ds < minOut) {
+      setError(minStayMessage(minOut));
       return;
     }
     if (rangeHasBooked(checkIn, ds, ranges)) {
+      setCheckOut(null);
+      if (canCheckIn(ds, ranges)) setCheckIn(ds);
+      else setCheckIn(null);
       setError(
         t(
           "Some nights in that range are already booked. Please pick different dates.",
           "Certaines nuits de cette période sont déjà réservées. Merci de choisir d'autres dates.",
         ),
       );
-      setCheckIn(ds);
-      setCheckOut(null);
       return;
     }
     setCheckOut(ds);
@@ -251,10 +294,6 @@ export default function AvailabilityCalendar({ compact = false }: { compact?: bo
   const canGoBack = offset > 0;
   const canGoForward = offset + MONTHS_TO_SHOW <= MAX_OFFSET;
 
-  const locale = lang === "fr" ? "fr-FR" : "en-GB";
-  const fmt = (s: string) =>
-    parseYmd(s).toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" });
-
   return (
     <section
       id="availability"
@@ -270,8 +309,8 @@ export default function AvailabilityCalendar({ compact = false }: { compact?: bo
               </h2>
               <p className="text-gray-600 max-w-2xl mx-auto text-base sm:text-lg">
                 {t(
-                  "Tap your check-in date, then your check-out.",
-                  "Touchez votre date d'arrivée, puis votre date de départ.",
+                  `Tap your check-in date, then your check-out. Minimum stay ${MIN_NIGHTS} nights.`,
+                  `Touchez votre date d'arrivée, puis votre date de départ. Séjour minimum ${MIN_NIGHTS} nuits.`,
                 )}
               </p>
             </>
@@ -288,6 +327,10 @@ export default function AvailabilityCalendar({ compact = false }: { compact?: bo
             <span className="inline-flex items-center gap-1.5">
               <span className="inline-block w-3 h-3 rounded bg-luxury-gold" />
               {t("Your selection", "Votre sélection")}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="inline-block w-3 h-3 rounded bg-gray-100 border border-gray-300" />
+              {t(`Min. ${MIN_NIGHTS} nights`, `Min. ${MIN_NIGHTS} nuits`)}
             </span>
           </div>
         </div>
@@ -355,6 +398,7 @@ export default function AvailabilityCalendar({ compact = false }: { compact?: bo
                     checkIn={checkIn}
                     checkOut={checkOut}
                     onPick={handlePick}
+                    t={t}
                   />
                 </div>
               ))}
@@ -384,8 +428,8 @@ export default function AvailabilityCalendar({ compact = false }: { compact?: bo
                   {t("Check-in:", "Arrivée :")}{" "}
                   <span className="font-semibold">{fmt(checkIn)}</span> ·{" "}
                   {t(
-                    "now pick your check-out date.",
-                    "choisissez maintenant votre date de départ.",
+                    `now pick your check-out date, from ${fmt(addDaysIso(checkIn, MIN_NIGHTS))}.`,
+                    `choisissez maintenant votre date de départ, à partir du ${fmt(addDaysIso(checkIn, MIN_NIGHTS))}.`,
                   )}
                 </p>
               ) : (
@@ -409,7 +453,11 @@ export default function AvailabilityCalendar({ compact = false }: { compact?: bo
                   {t("Clear selection", "Effacer la sélection")}
                 </button>
               )}
-              {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
+              {error && (
+                <p className="mt-2 text-sm text-red-600" role="alert">
+                  {error}
+                </p>
+              )}
             </div>
           </>
         )}

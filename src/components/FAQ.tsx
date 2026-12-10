@@ -27,6 +27,10 @@ export const faqs = [
     a: "Yes, you can secure the absolute lowest rates by booking directly. Simply check our live availability calendar and message the host on WhatsApp. We also maintain a verified listing on Booking.com for flexible payment and cancellation options.",
   },
   {
+    q: "Is there a minimum stay at Luxora Villa?",
+    a: "Yes, the minimum stay at Luxora Villa is 2 nights, all year round. Check-in is from 15:00 and check-out is by 11:00. Pick your dates on the availability calendar and the host confirms them on WhatsApp.",
+  },
+  {
     q: "What is included when you rent Luxora Villa?",
     a: "Luxora Villa is a self-catering villa. You get exclusive use of the whole house, private pool, jacuzzi and rooftop terrace, plus bed linen and towels, a fully equipped kitchen, WiFi, air conditioning and private parking. Housekeeping during the stay and a chef are not included. The tourist fee is collected at check-in.",
   },
@@ -60,6 +64,10 @@ export const faqsFr: { q: string; a: string }[] = [
   {
     q: "Est-il possible de réserver Luxora Villa en direct pour obtenir de meilleurs tarifs ?",
     a: "Oui, vous bénéficiez des meilleurs tarifs garantis en réservant directement. Consultez notre calendrier de disponibilité en temps réel et contactez l'hôte par WhatsApp. Notre villa est également disponible sur Booking.com avec de nombreux avis vérifiés.",
+  },
+  {
+    q: "Y a-t-il une durée minimum de séjour à Luxora Villa ?",
+    a: "Oui, le séjour minimum à Luxora Villa est de 2 nuits, toute l'année. L'arrivée se fait à partir de 15h et le départ avant 11h. Choisissez vos dates sur le calendrier des disponibilités et l'hôte vous les confirme sur WhatsApp.",
   },
   {
     q: "Qu'est-ce qui est inclus dans la location de Luxora Villa ?",

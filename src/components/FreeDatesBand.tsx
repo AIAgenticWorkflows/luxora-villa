@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useLang } from "@/i18n/LanguageContext";
 import { WHATSAPP_NUMBER } from "./WhatsAppButton";
+import { MIN_NIGHTS } from "@/data/stay";
 
 /**
  * Short band under the hero listing the periods still available this season, each with a
@@ -8,8 +9,8 @@ import { WHATSAPP_NUMBER } from "./WhatsAppButton";
  *
  * WINDOWS are the periods we want to promote (end = departure day, exclusive).
  * Any nights booked on the Booking.com calendar (direct bookings are closed there too)
- * are removed automatically, plus anything in MANUAL_BLOCKS. There is no minimum stay;
- * the band disappears when nothing is left.
+ * are removed automatically, plus anything in MANUAL_BLOCKS. Gaps shorter than the
+ * minimum stay (MIN_NIGHTS) are hidden; the band disappears when nothing is left.
  */
 type PromoWindow = { id: string; start: string; end: string; openEnd?: boolean; en?: string; fr?: string };
 type BookedRange = { start: string; end: string };
@@ -62,7 +63,7 @@ function availablePieces(w: PromoWindow, booked: BookedRange[]): BookedRange[] {
     }
     pieces = next;
   }
-  return pieces.filter((p) => nights(p.start, p.end) > 0);
+  return pieces.filter((p) => nights(p.start, p.end) >= MIN_NIGHTS);
 }
 
 type Period = { id: string; en: string; fr: string; msgEn: string; msgFr: string };
