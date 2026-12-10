@@ -21,7 +21,9 @@ export default function QuoteForm({ compact = false }: { compact?: boolean }) {
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !checkIn || !checkOut) {
-      setError(t("Please fill in your name and dates.", "Merci d'indiquer votre nom et vos dates."));
+      setError(
+        t("Please fill in your name and dates.", "Merci d'indiquer votre nom et vos dates."),
+      );
       return;
     }
     if (checkOut <= checkIn) {
@@ -53,6 +55,7 @@ export default function QuoteForm({ compact = false }: { compact?: boolean }) {
 
   return (
     <form
+      data-booking-target
       onSubmit={onSubmit}
       className={`rounded-2xl bg-white shadow-xl border border-luxury-beige ${compact ? "p-5" : "p-6 sm:p-8"}`}
       aria-label={t("Request a quote", "Demander un devis")}
@@ -139,7 +142,10 @@ export default function QuoteForm({ compact = false }: { compact?: boolean }) {
             className={inputCls}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            placeholder={t("Airport transfer, cot, late arrival...", "Transfert aéroport, lit bébé, arrivée tardive...")}
+            placeholder={t(
+              "Airport transfer, cot, late arrival...",
+              "Transfert aéroport, lit bébé, arrivée tardive...",
+            )}
           />
         </div>
       </div>

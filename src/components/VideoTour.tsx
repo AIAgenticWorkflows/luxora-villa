@@ -10,9 +10,9 @@ export default function VideoTour() {
   const poster = lang === "fr" ? "/videos/walkthrough-fr.webp" : "/videos/walkthrough-en.webp";
 
   return (
-    <section id="video-tour" className="py-16 sm:py-20 bg-luxury-beige/40 scroll-mt-16">
+    <section id="video-tour" className="py-12 sm:py-20 bg-luxury-beige/40 scroll-mt-16">
       <div className="container mx-auto px-4 max-w-5xl">
-        <div className="flex flex-col md:flex-row items-center gap-10 md:gap-16">
+        <div className="flex flex-col md:flex-row items-center gap-6 sm:gap-10 md:gap-16">
           <div className="md:w-1/2 text-center md:text-left">
             <p className="text-luxury-gold text-sm font-semibold tracking-widest uppercase mb-2">
               {t("Video tour", "Visite en vidéo")}
@@ -28,7 +28,7 @@ export default function VideoTour() {
             </p>
           </div>
           <div className="md:w-1/2 flex justify-center">
-            <div className="w-full max-w-[300px] rounded-3xl bg-luxury-dark p-2 shadow-2xl">
+            <div className="w-full max-w-[220px] sm:max-w-[300px] rounded-3xl bg-luxury-dark p-2 shadow-2xl">
               <video
                 key={src}
                 className="block w-full aspect-[9/16] rounded-2xl bg-black object-cover"
