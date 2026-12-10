@@ -308,36 +308,42 @@ export default function AvailabilityCalendar({ compact = false }: { compact?: bo
             <div className="flex items-center justify-between mb-4 max-w-md mx-auto">
               <button
                 type="button"
-                onClick={() => canGoBack && setOffset((o) => Math.max(0, o - MONTHS_TO_SHOW))}
+                onClick={() => canGoBack && setOffset((o) => Math.max(0, o - 1))}
                 disabled={!canGoBack}
                 className="inline-flex items-center gap-1 px-3 py-2 rounded-md text-sm font-semibold text-luxury-dark hover:bg-luxury-beige/60 disabled:opacity-30 disabled:cursor-not-allowed transition"
-                aria-label={t("Previous months", "Mois précédents")}
+                aria-label={t("Previous month", "Mois précédent")}
               >
                 <ChevronLeft className="w-4 h-4" /> {t("Previous", "Précédent")}
               </button>
               <button
                 type="button"
-                onClick={() => canGoForward && setOffset((o) => o + MONTHS_TO_SHOW)}
+                onClick={() => canGoForward && setOffset((o) => o + 1)}
                 disabled={!canGoForward}
                 className="inline-flex items-center gap-1 px-3 py-2 rounded-md text-sm font-semibold text-luxury-dark hover:bg-luxury-beige/60 disabled:opacity-30 disabled:cursor-not-allowed transition"
-                aria-label={t("Next months", "Mois suivants")}
+                aria-label={t("Next month", "Mois suivant")}
               >
                 {t("Next", "Suivant")} <ChevronRight className="w-4 h-4" />
               </button>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {months.map((m) => (
-                <MonthGrid
+              {/* One month on phones, two on tablets, three on desktop, so the
+                  selection summary and WhatsApp button stay right under the dates. */}
+              {months.map((m, i) => (
+                <div
                   key={`${m.year}-${m.month}`}
-                  year={m.year}
-                  month={m.month}
-                  ranges={ranges}
-                  lang={lang}
-                  checkIn={checkIn}
-                  checkOut={checkOut}
-                  onPick={handlePick}
-                />
+                  className={i === 1 ? "hidden md:block" : i === 2 ? "hidden lg:block" : undefined}
+                >
+                  <MonthGrid
+                    year={m.year}
+                    month={m.month}
+                    ranges={ranges}
+                    lang={lang}
+                    checkIn={checkIn}
+                    checkOut={checkOut}
+                    onPick={handlePick}
+                  />
+                </div>
               ))}
             </div>
 
@@ -384,17 +390,10 @@ export default function AvailabilityCalendar({ compact = false }: { compact?: bo
               )}
               {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
             </div>
-
-            {updatedAt && (
-              <p className="text-center text-xs text-gray-600 mt-4">
-                {t("Last synced:", "Dernière synchronisation :")}{" "}
-                {new Date(updatedAt).toLocaleString(locale)}
-              </p>
-            )}
           </>
         )}
 
-        <div className="text-center mt-8">
+        <div className="text-center mt-5">
           <a
             href={bookingHref}
             target="_blank"
@@ -403,9 +402,16 @@ export default function AvailabilityCalendar({ compact = false }: { compact?: bo
           >
             {checkIn && checkOut
               ? t("Request these dates on WhatsApp", "Demander ces dates sur WhatsApp")
-              : t("Book Now", "Réserver")}
+              : t("Ask on WhatsApp", "Demander sur WhatsApp")}
           </a>
         </div>
+
+        {status === "ok" && updatedAt && (
+          <p className="text-center text-xs text-gray-600 mt-4">
+            {t("Last synced:", "Dernière synchronisation :")}{" "}
+            {new Date(updatedAt).toLocaleString(locale)}
+          </p>
+        )}
       </div>
     </section>
   );

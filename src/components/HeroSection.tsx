@@ -2,10 +2,9 @@ import { Star } from "lucide-react";
 import { useLang } from "@/i18n/LanguageContext";
 import { BOOKING_URL, GOOGLE_URL } from "./Reviews";
 import SectionLink from "./SectionLink";
-import { whatsappUrl } from "./WhatsAppButton";
 
 export default function HeroSection() {
-  const { t, lang } = useLang();
+  const { t, localize } = useLang();
   return (
     <header id="top" className="relative h-[100svh] min-h-[600px] w-full">
       <div className="absolute inset-0">
@@ -70,13 +69,18 @@ export default function HeroSection() {
               )}
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
+              {/* Scrolls to the calendar on this page; the link itself is the fallback. */}
               <a
-                href={whatsappUrl(lang)}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={localize("/availability")}
+                onClick={(e) => {
+                  const calendar = document.getElementById("availability");
+                  if (!calendar) return;
+                  e.preventDefault();
+                  calendar.scrollIntoView({ behavior: "smooth" });
+                }}
                 className="inline-flex items-center justify-center rounded-md bg-luxury-gold px-8 py-4 text-base sm:text-lg font-semibold text-white shadow-lg hover:bg-luxury-gold/90 hover:-translate-y-0.5 transition"
               >
-                {t("Book Now", "Réserver")}
+                {t("Check availability", "Voir les disponibilités")}
               </a>
 
               <SectionLink
