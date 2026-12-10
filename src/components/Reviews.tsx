@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { Star } from "lucide-react";
 import { useLang } from "@/i18n/LanguageContext";
 import { BookingIcon, FacebookIcon, GoogleIcon } from "./BrandIcons";
@@ -46,8 +47,40 @@ const reviews = [
   },
 ];
 
+/**
+ * Cards fade up one after another the first time the grid scrolls into view. They render
+ * visible by default, so the reviews still show without JavaScript, when the grid is already
+ * on screen at load, and for visitors who ask for reduced motion.
+ */
+function useRevealOnScroll() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [state, setState] = useState<"static" | "waiting" | "shown">("static");
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+    setState("waiting");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setState("shown");
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -10% 0px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return { ref, state };
+}
+
 export default function Reviews() {
   const { t } = useLang();
+  const reveal = useRevealOnScroll();
   return (
     <section id="reviews" className="py-16 sm:py-20 bg-white scroll-mt-16">
       <div className="container mx-auto px-4">
@@ -118,11 +151,14 @@ export default function Reviews() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {reviews.map((r) => (
+        <div ref={reveal.ref} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {reviews.map((r, i) => (
             <article
               key={r.name}
-              className="bg-luxury-beige/40 border border-luxury-beige rounded-xl p-6 shadow-sm hover:shadow-lg transition-shadow"
+              style={reveal.state === "shown" ? { animationDelay: `${i * 120}ms` } : undefined}
+              className={`bg-luxury-beige/40 border border-luxury-beige rounded-xl p-6 shadow-sm hover:shadow-lg transition-shadow ${
+                reveal.state === "waiting" ? "opacity-0" : reveal.state === "shown" ? "animate-fade-in" : ""
+              }`}
             >
               <div className="flex mb-3" role="img" aria-label="5 out of 5 stars">
                 {[1, 2, 3, 4, 5].map((i) => (
