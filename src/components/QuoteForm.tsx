@@ -8,7 +8,14 @@ import { MIN_NIGHTS, addDaysIso } from "@/data/stay";
  * pre-filled message containing the enquiry, so the host replies with a
  * personalised quote for the chosen dates.
  */
-export default function QuoteForm({ compact = false }: { compact?: boolean }) {
+export default function QuoteForm({
+  compact = false,
+  hideRates = false,
+}: {
+  compact?: boolean;
+  /** Leave the nightly rates out of the intro (the Contact page shows no prices). */
+  hideRates?: boolean;
+}) {
   const { t, lang } = useLang();
   const [name, setName] = useState("");
   const [checkIn, setCheckIn] = useState("");
@@ -72,10 +79,15 @@ export default function QuoteForm({ compact = false }: { compact?: boolean }) {
             {t("Request a personalised quote", "Demandez un devis personnalisé")}
           </h3>
           <p className="text-sm text-gray-600 mt-1">
-            {t(
-              "Rates run from Rs 8,500 to Rs 10,000 per night depending on the season, with a 2-night minimum stay. Send us your details and the host replies on WhatsApp, usually within the hour.",
-              "Les tarifs vont de Rs 8 500 à Rs 10 000 par nuit selon la saison, avec un séjour minimum de 2 nuits. Envoyez-nous vos informations et l'hôte vous répond sur WhatsApp, généralement dans l'heure.",
-            )}
+            {hideRates
+              ? t(
+                  "The minimum stay is 2 nights. Send us your details and the host replies on WhatsApp, usually within the hour.",
+                  "Le séjour minimum est de 2 nuits. Envoyez-nous vos informations et l'hôte vous répond sur WhatsApp, généralement dans l'heure.",
+                )
+              : t(
+                  "Rates run from Rs 8,500 to Rs 10,000 per night depending on the season, with a 2-night minimum stay. Send us your details and the host replies on WhatsApp, usually within the hour.",
+                  "Les tarifs vont de Rs 8 500 à Rs 10 000 par nuit selon la saison, avec un séjour minimum de 2 nuits. Envoyez-nous vos informations et l'hôte vous répond sur WhatsApp, généralement dans l'heure.",
+                )}
           </p>
         </div>
       )}
