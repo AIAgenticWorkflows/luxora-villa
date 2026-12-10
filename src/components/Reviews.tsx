@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Star } from "lucide-react";
 import { useLang } from "@/i18n/LanguageContext";
-import { BookingIcon, FacebookIcon, GoogleIcon } from "./BrandIcons";
 
 export const BOOKING_URL = "https://www.booking.com/hotel/mu/3-bedrooms-villa-in-pereybere.en-gb.html";
 export const GOOGLE_URL = "https://www.google.com/maps?cid=3286655065464673682";
@@ -91,64 +90,35 @@ export default function Reviews() {
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-luxury-dark mb-4">
             {t('Rated 9.2/10, "Superb"', "Noté 9,2/10, « Fabuleux »")}
           </h2>
-          <div className="flex items-center justify-center gap-3 mb-2">
-            <div className="flex" aria-hidden>
-              {[1, 2, 3, 4, 5].map((i) => (
-                <Star key={i} className="h-5 w-5 fill-luxury-gold text-luxury-gold" />
-              ))}
-            </div>
-            <span className="text-2xl font-serif font-bold text-luxury-dark">9.2/10</span>
-          </div>
           <p className="text-gray-600">
-            {t("Based on verified guest reviews on", "Basé sur des avis vérifiés sur")}{" "}
+            {t("Read verified guest reviews on", "Lisez les avis vérifiés sur")}{" "}
             <a
               href={BOOKING_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-luxury-gold underline hover:no-underline"
+              className="text-luxury-dark font-semibold underline decoration-luxury-gold underline-offset-4 hover:text-luxury-gold transition"
             >
-              Booking.com
+              {t("Booking.com (9.2)", "Booking.com (9,2)")}
             </a>
-          </p>
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
-            <a
-              href={BOOKING_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-luxury-beige bg-luxury-beige/40 px-4 py-2 text-sm font-semibold text-luxury-dark hover:border-luxury-gold transition"
-            >
-              <BookingIcon className="h-5 w-5" />
-              <span>Booking.com</span>
-              <span>9.2/10</span>
-              <span className="text-luxury-gold">{t("Read reviews →", "Lire les avis →")}</span>
-            </a>
+            {", "}
             <a
               href={GOOGLE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-luxury-beige bg-luxury-beige/40 px-4 py-2 text-sm font-semibold text-luxury-dark hover:border-luxury-gold transition"
+              className="text-luxury-dark font-semibold underline decoration-luxury-gold underline-offset-4 hover:text-luxury-gold transition"
             >
-              <GoogleIcon className="h-5 w-5" />
-              <span>Google</span>
-              <span className="flex" role="img" aria-label={t("5 out of 5 stars", "5 étoiles sur 5")}>
-                {[1, 2, 3, 4, 5].map((i) => (
-                  <Star key={i} className="h-4 w-4 fill-luxury-gold text-luxury-gold" aria-hidden />
-                ))}
-              </span>
-              <span>5.0</span>
-              <span className="text-luxury-gold">{t("Read reviews →", "Lire les avis →")}</span>
-            </a>
+              {t("Google (5.0)", "Google (5,0)")}
+            </a>{" "}
+            {t("and", "et")}{" "}
             <a
               href={FACEBOOK_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-luxury-beige bg-luxury-beige/40 px-4 py-2 text-sm font-semibold text-luxury-dark hover:border-luxury-gold transition"
+              className="text-luxury-dark font-semibold underline decoration-luxury-gold underline-offset-4 hover:text-luxury-gold transition"
             >
-              <FacebookIcon className="h-5 w-5" />
-              <span>Facebook</span>
-              <span className="text-luxury-gold">{t("Read reviews →", "Lire les avis →")}</span>
+              Facebook
             </a>
-          </div>
+          </p>
         </div>
 
         <div ref={reveal.ref} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

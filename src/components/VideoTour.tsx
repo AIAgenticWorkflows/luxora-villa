@@ -1,5 +1,4 @@
 import { useLang } from "@/i18n/LanguageContext";
-import { whatsappUrl } from "./WhatsAppButton";
 
 /**
  * 28-second vertical walkthrough with a presenter, one recording per language.
@@ -21,20 +20,12 @@ export default function VideoTour() {
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-luxury-dark mb-4">
               {t("Take a 30-second tour", "Visitez la villa en 30 secondes")}
             </h2>
-            <p className="text-gray-600 text-base sm:text-lg mb-6">
+            <p className="text-gray-600 text-base sm:text-lg">
               {t(
                 "A short guided walkthrough of Luxora Villa, so you can see the space for yourself before you book.",
                 "Une courte visite guidée de Luxora Villa, pour découvrir les lieux par vous-même avant de réserver.",
               )}
             </p>
-            <a
-              href={whatsappUrl(lang)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-md bg-luxury-gold px-6 py-3 text-sm font-semibold text-white hover:bg-luxury-gold/90 transition"
-            >
-              {t("Ask about your dates", "Demander vos dates")}
-            </a>
           </div>
           <div className="md:w-1/2 flex justify-center">
             <div className="w-full max-w-[300px] rounded-3xl bg-luxury-dark p-2 shadow-2xl">
