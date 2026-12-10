@@ -8,22 +8,20 @@ import { WHATSAPP_NUMBER } from "./WhatsAppButton";
  *
  * WINDOWS are the periods we want to promote (end = departure day, exclusive).
  * Any nights booked on the Booking.com calendar (direct bookings are closed there too)
- * are removed automatically, plus anything in MANUAL_BLOCKS. Pieces shorter than the
- * minimum stay are hidden, and the band disappears when nothing is left.
+ * are removed automatically, plus anything in MANUAL_BLOCKS. There is no minimum stay;
+ * the band disappears when nothing is left.
  */
 type PromoWindow = { id: string; start: string; end: string; openEnd?: boolean; en?: string; fr?: string };
 type BookedRange = { start: string; end: string };
 
-const MIN_NIGHTS = 5;
-
 const WINDOWS: PromoWindow[] = [
   { id: "dec1", start: "2026-12-01", end: "2026-12-11" },
   {
-    id: "dec21",
-    start: "2026-12-21",
-    end: "2026-12-27",
-    en: "Christmas, 21 to 27 Dec",
-    fr: "Noël, du 21 au 27 déc.",
+    id: "dec20",
+    start: "2026-12-20",
+    end: "2026-12-26",
+    en: "Christmas, 20 to 26 Dec",
+    fr: "Noël, du 20 au 26 déc.",
   },
   { id: "jan8", start: "2027-01-08", end: "2027-02-01", openEnd: true },
 ];
@@ -64,7 +62,7 @@ function availablePieces(w: PromoWindow, booked: BookedRange[]): BookedRange[] {
     }
     pieces = next;
   }
-  return pieces.filter((p) => nights(p.start, p.end) >= MIN_NIGHTS);
+  return pieces.filter((p) => nights(p.start, p.end) > 0);
 }
 
 type Period = { id: string; en: string; fr: string; msgEn: string; msgFr: string };
@@ -133,8 +131,8 @@ export default function FreeDatesBand() {
             </h2>
             <p className="text-sm text-gray-300 mt-1">
               {t(
-                "Minimum 5 nights. Tap a period and the host replies on WhatsApp, usually within the hour.",
-                "Minimum 5 nuits. Touchez une période et l'hôte vous répond sur WhatsApp, généralement dans l'heure.",
+                "Tap a period and the host replies on WhatsApp, usually within the hour.",
+                "Touchez une période et l'hôte vous répond sur WhatsApp, généralement dans l'heure.",
               )}
             </p>
           </div>
