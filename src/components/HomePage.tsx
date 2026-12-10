@@ -20,7 +20,7 @@ export default function HomePage() {
       <main>
         <HeroSection />
         <FreeDatesBand />
-        <Gallery />
+        <Gallery preview />
         <VideoTour />
         <Reviews />
         <Features compact />

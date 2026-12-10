@@ -116,21 +116,32 @@ export function ReviewCard({
   className?: string;
   style?: CSSProperties;
 }) {
-  const { lang } = useLang();
+  const { t, lang } = useLang();
   const translated = review.lang !== lang;
   const text = translated ? review.translation : review.excerpt;
+  // Phones: long quotes are cut to six lines until "Read more" is tapped.
+  const [expanded, setExpanded] = useState(false);
   return (
     <article
       style={style}
-      className={`bg-luxury-beige/40 border border-luxury-beige rounded-xl p-6 shadow-sm hover:shadow-lg transition-shadow flex flex-col ${className}`}
+      className={`bg-luxury-beige/40 border border-luxury-beige rounded-xl p-5 sm:p-6 shadow-sm hover:shadow-lg transition-shadow flex flex-col ${className}`}
     >
       <ScoreLine review={review} />
       <blockquote
-        className="text-gray-700 italic leading-relaxed"
+        className={`text-gray-700 italic leading-relaxed ${expanded ? "" : "max-sm:line-clamp-6"}`}
         lang={translated ? lang : review.lang}
       >
         "{text}"
       </blockquote>
+      {text.length > 220 && !expanded && (
+        <button
+          type="button"
+          onClick={() => setExpanded(true)}
+          className="mt-1 self-start text-sm font-semibold text-luxury-gold sm:hidden"
+        >
+          {t("Read more", "Lire la suite")}
+        </button>
+      )}
       {translated && (
         <p className="mt-2 text-xs text-gray-500">
           {review.lang === "fr"
@@ -186,9 +197,9 @@ export default function Reviews({ all = false }: { all?: boolean }) {
   const link =
     "text-luxury-dark font-semibold underline decoration-luxury-gold underline-offset-4 hover:text-luxury-gold transition";
   return (
-    <section id="reviews" className="py-16 sm:py-20 bg-white scroll-mt-16">
+    <section id="reviews" className="py-12 sm:py-20 bg-white scroll-mt-16">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
+        <div className="text-center mb-8 sm:mb-12">
           <p className="text-luxury-gold text-sm font-semibold tracking-widest uppercase mb-2">
             {t("Guest Reviews", "Avis des voyageurs")}
           </p>
@@ -225,7 +236,10 @@ export default function Reviews({ all = false }: { all?: boolean }) {
           </p>
         </div>
 
-        <div ref={reveal.ref} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div
+          ref={reveal.ref}
+          className="phone-rail sm:grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
           {shown.map((r, i) => (
             <ReviewCard
               key={r.id}
@@ -242,7 +256,7 @@ export default function Reviews({ all = false }: { all?: boolean }) {
           ))}
         </div>
 
-        <p className="text-center mt-10 text-sm text-gray-600 max-w-2xl mx-auto">
+        <p className="text-center mt-6 sm:mt-10 text-sm text-gray-600 max-w-2xl mx-auto">
           {t(
             "Quotes are the guests' own words, shortened where marked with an ellipsis. Scores are on each site's own scale.",
             "Les citations reprennent les mots des voyageurs, raccourcies là où figurent des points de suspension. Les notes sont sur l'échelle de chaque site.",

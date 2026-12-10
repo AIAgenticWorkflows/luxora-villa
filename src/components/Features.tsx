@@ -92,9 +92,9 @@ export default function Features({ compact = false }: { compact?: boolean }) {
   ];
 
   return (
-    <section id="features" className="py-16 sm:py-20 bg-luxury-beige scroll-mt-16">
+    <section id="features" className="py-12 sm:py-20 bg-luxury-beige scroll-mt-16">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
+        <div className="text-center mb-8 sm:mb-12">
           <p className="text-luxury-gold text-sm font-semibold tracking-widest uppercase mb-2">
             {t("Amenities", "Équipements")}
           </p>
@@ -118,19 +118,21 @@ export default function Features({ compact = false }: { compact?: boolean }) {
           {features.map((f) => (
             <div
               key={f.title}
-              className={`bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow sm:p-6 ${compact ? "p-4" : "p-6"}`}
+              className={`bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow sm:p-6 ${compact ? "flex items-center gap-2.5 p-3 sm:block" : "p-6"}`}
             >
               <div
-                className={`inline-flex p-3 rounded-full bg-luxury-blue/10 text-luxury-blue sm:mb-4 ${compact ? "mb-2" : "mb-4"}`}
+                className={`shrink-0 inline-flex rounded-full bg-luxury-blue/10 text-luxury-blue sm:p-3 sm:mb-4 ${compact ? "p-2" : "p-3 mb-4"}`}
               >
                 <f.icon size={22} />
               </div>
               <h3
-                className={`font-serif font-bold text-luxury-dark sm:text-lg sm:mb-2 ${compact ? "text-sm" : "text-lg mb-2"}`}
+                className={`font-serif font-bold text-luxury-dark sm:text-lg sm:mb-2 ${compact ? "text-sm leading-tight" : "text-lg mb-2"}`}
               >
                 {f.title}
               </h3>
-              <p className={`text-gray-600 text-sm leading-relaxed ${compact ? "hidden sm:block" : ""}`}>
+              <p
+                className={`text-gray-600 text-sm leading-relaxed ${compact ? "hidden sm:block" : ""}`}
+              >
                 {f.desc}
               </p>
             </div>

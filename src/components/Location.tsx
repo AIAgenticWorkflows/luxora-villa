@@ -83,9 +83,9 @@ export default function Location() {
   ];
 
   return (
-    <section id="location" className="py-16 sm:py-20 bg-luxury-beige scroll-mt-16">
+    <section id="location" className="py-12 sm:py-20 bg-luxury-beige scroll-mt-16">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
+        <div className="text-center mb-8 sm:mb-12">
           <p className="text-luxury-gold text-sm font-semibold tracking-widest uppercase mb-2">
             {t("Location", "Emplacement")}
           </p>
@@ -103,13 +103,13 @@ export default function Location() {
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-10 items-start">
+        <div className="grid lg:grid-cols-2 gap-6 sm:gap-10 items-start">
           <div>
             <div className="rounded-xl overflow-hidden shadow-xl border border-white">
               <iframe
                 title="Luxora Villa location in Pereybere, Grand Baie, Mauritius"
                 src="https://www.openstreetmap.org/export/embed.html?bbox=57.60243%2C-20.00785%2C57.61243%2C-19.99985&layer=mapnik&marker=-20.003798%2C57.607427"
-                className="w-full h-[420px]"
+                className="w-full h-56 sm:h-[420px]"
                 loading="lazy"
               />
             </div>
@@ -125,7 +125,7 @@ export default function Location() {
             </div>
           </div>
 
-          <div className="space-y-5">
+          <div className="phone-rail sm:space-y-5">
             {pois.map((p) => (
               <div
                 key={p.title}
@@ -143,7 +143,7 @@ export default function Location() {
           </div>
         </div>
 
-        <div className="mt-12">
+        <div className="mt-10 sm:mt-12">
           <h3 className="text-2xl sm:text-3xl font-serif font-bold text-luxury-dark text-center mb-2">
             {t("Close by", "À proximité")}
           </h3>
@@ -153,7 +153,7 @@ export default function Location() {
               "Distances depuis la villa par la route. Touchez un lieu pour l'itinéraire.",
             )}
           </p>
-          <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <ul className="phone-rail sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {nearby.map((n) => (
               <li key={n.name}>
                 <a

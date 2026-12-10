@@ -76,9 +76,9 @@ export default function FAQ() {
   const items = lang === "fr" ? faqsFr : faqs;
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section id="faq" className="py-16 sm:py-20 bg-white scroll-mt-16">
+    <section id="faq" className="py-12 sm:py-20 bg-white scroll-mt-16">
       <div className="container mx-auto px-4 max-w-4xl">
-        <div className="text-center mb-12">
+        <div className="text-center mb-8 sm:mb-12">
           <p className="text-luxury-gold text-sm font-semibold tracking-widest uppercase mb-2">
             FAQ
           </p>
@@ -103,7 +103,7 @@ export default function FAQ() {
                   onClick={() => setOpen(isOpen ? null : i)}
                   aria-expanded={isOpen}
                   aria-controls={`faq-panel-${i}`}
-                  className="w-full cursor-pointer flex items-center justify-between gap-4 p-5 text-left font-serif font-semibold text-luxury-dark text-lg"
+                  className="w-full cursor-pointer flex items-center justify-between gap-4 p-4 sm:p-5 text-left font-serif font-semibold text-luxury-dark text-base sm:text-lg"
                 >
                   <span>{f.q}</span>
                   <span
@@ -121,7 +121,9 @@ export default function FAQ() {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <p className="px-5 pb-5 text-gray-700 leading-relaxed">{f.a}</p>
+                    <p className="px-4 pb-4 sm:px-5 sm:pb-5 text-sm sm:text-base text-gray-700 leading-relaxed">
+                      {f.a}
+                    </p>
                   </div>
                 </div>
               </div>

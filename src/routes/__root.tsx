@@ -15,6 +15,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { LanguageProvider, isFrPath } from "@/i18n/LanguageContext";
 import CookieConsent from "@/components/CookieConsent";
+import StickyBookingBar from "@/components/StickyBookingBar";
 
 function NotFoundComponent() {
   return (
@@ -94,8 +95,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:locale:alternate", content: "en_GB" },
       {
         property: "og:image",
-        content:
-          "https://www.luxoravilla.com/lovable-uploads/villa-garden-balcony-og.jpg",
+        content: "https://www.luxoravilla.com/lovable-uploads/villa-garden-balcony-og.jpg",
       },
       { property: "og:image:type", content: "image/jpeg" },
       { property: "og:image:width", content: "1200" },
@@ -103,8 +103,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       {
         name: "twitter:image",
-        content:
-          "https://www.luxoravilla.com/lovable-uploads/villa-garden-balcony-og.jpg",
+        content: "https://www.luxoravilla.com/lovable-uploads/villa-garden-balcony-og.jpg",
       },
       { name: "google-site-verification", content: "PGFInuyDlWBGItNC0z52eNttbmTLloAjW90zr8ZrW7s" },
       { name: "google-site-verification", content: "FXgNAq24wxfaruI0rqXssJZeaCBrB1Wq8wJ1Xsxxxbc" },
@@ -164,7 +163,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@type": "Organization",
           "@id": "https://www.luxoravilla.com/#organization",
           name: "Luxora Villa",
-          alternateName: ["Luxora Villa Mauritius", "Luxora Villa Grand Baie", "Luxora Villa Pereybere"],
+          alternateName: [
+            "Luxora Villa Mauritius",
+            "Luxora Villa Grand Baie",
+            "Luxora Villa Pereybere",
+          ],
           description:
             "Owner-run 3-bedroom holiday villa with private pool, rooftop terrace and a jacuzzi bath in Pereybere, Grand Baie, North Mauritius. Sleeps 6. Rated 9.2/10 on Booking.com and 5.0/5 on Google.",
           url: "https://www.luxoravilla.com/",
@@ -319,6 +322,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <LanguageProvider>
         <Outlet />
+        <StickyBookingBar />
         <CookieConsent />
       </LanguageProvider>
     </QueryClientProvider>
