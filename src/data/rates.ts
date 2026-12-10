@@ -14,3 +14,15 @@ export function nightlyRate(month: number) {
 export function formatRs(amount: number, lang: string) {
   return `Rs ${amount.toLocaleString(lang === "fr" ? "fr-FR" : "en-GB")}`;
 }
+
+/** formatRs with ordinary spaces, so text matches the hand-written copy ("Rs 8 500"). */
+const plainRs = (amount: number, lang: string) =>
+  formatRs(amount, lang).replace(/[\u202f\u00a0]/g, " ");
+
+/** schema.org priceRange for the VacationRental, e.g. "Rs 8,500 to Rs 10,000 per night". */
+export function priceRange(lang: string) {
+  const all = Array.from({ length: 12 }, (_, m) => nightlyRate(m));
+  const lo = plainRs(Math.min(...all), lang);
+  const hi = plainRs(Math.max(...all), lang);
+  return lang === "fr" ? `${lo} à ${hi} par nuit` : `${lo} to ${hi} per night`;
+}

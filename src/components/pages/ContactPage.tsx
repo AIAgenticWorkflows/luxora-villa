@@ -27,13 +27,13 @@ export default function ContactPage() {
               </h1>
               <p className="text-gray-700 leading-relaxed mb-6">
                 {t(
-                  "Rates per night are Rs 8,500 from February to June, Rs 9,000 from July to October and Rs 10,000 from November to January. Send your details and the host replies personally on WhatsApp, usually within the hour.",
-                  "Les tarifs par nuit sont de Rs 8 500 de février à juin, Rs 9 000 de juillet à octobre et Rs 10 000 de novembre à janvier. Envoyez vos informations et l'hôte vous répond personnellement sur WhatsApp, généralement dans l'heure.",
+                  "Send your details and the host replies personally on WhatsApp, usually within the hour.",
+                  "Envoyez vos informations et l'hôte vous répond personnellement sur WhatsApp, généralement dans l'heure.",
                 )}
               </p>
             </div>
             <div className="lg:col-span-3 lg:row-span-2">
-              <QuoteForm />
+              <QuoteForm hideRates />
             </div>
             <div className="lg:col-span-2">
               <dl className="space-y-4 text-sm">
@@ -110,7 +110,10 @@ export default function ContactPage() {
 
               <p className="mt-8 text-sm text-gray-600">
                 {t("Before you write, you can", "Avant d'écrire, vous pouvez")}{" "}
-                <Link to={localize("/availability") as any} className="text-luxury-blue hover:underline">
+                <Link
+                  to={localize("/availability") as any}
+                  className="text-luxury-blue hover:underline"
+                >
                   {t("check live availability", "vérifier les disponibilités")}
                 </Link>{" "}
                 {t("or read the", "ou lire la")}{" "}
