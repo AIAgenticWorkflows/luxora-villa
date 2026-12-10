@@ -1,18 +1,15 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "@tanstack/react-router";
 import { useLang } from "@/i18n/LanguageContext";
-import { formatRs, nightlyRate } from "@/data/rates";
-
-const LOWEST_RATE = Math.min(...Array.from({ length: 12 }, (_, m) => nightlyRate(m)));
 
 /**
- * Phones only: a slim bar pinned to the bottom of the screen with the lowest
- * nightly rate and a "Check dates" button. It shows once the hero's own button
+ * Phones only: a slim bar pinned to the bottom of the screen with a full-width
+ * "Check dates" button. It shows once the hero's own button
  * has scrolled away (or after a short scroll on pages without a hero) and hides
  * while the calendar or a quote form is on screen, so it never doubles up.
  */
 export default function StickyBookingBar() {
-  const { t, lang, localize } = useLang();
+  const { t, localize } = useLang();
   const { pathname } = useLocation();
   const [pastHero, setPastHero] = useState(false);
   const [targetInView, setTargetInView] = useState(false);
@@ -77,16 +74,7 @@ export default function StickyBookingBar() {
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       aria-hidden={!show}
     >
-      <div className="flex items-center justify-between gap-3 px-4 py-2.5">
-        <p className="leading-tight">
-          <span className="block text-[11px] uppercase tracking-wider text-gray-500">
-            {t("From", "À partir de")}
-          </span>
-          <span className="font-serif text-lg font-bold text-luxury-dark">
-            {formatRs(LOWEST_RATE, lang)}
-          </span>
-          <span className="text-sm text-gray-600"> {t("/ night", "/ nuit")}</span>
-        </p>
+      <div className="px-4 py-2.5">
         <a
           href={localize("/availability")}
           tabIndex={show ? 0 : -1}
@@ -96,7 +84,7 @@ export default function StickyBookingBar() {
             e.preventDefault();
             calendar.scrollIntoView({ behavior: "smooth" });
           }}
-          className="inline-flex items-center justify-center rounded-md bg-luxury-gold px-6 py-3 text-base font-semibold text-white shadow hover:bg-luxury-gold/90 transition"
+          className="flex w-full items-center justify-center rounded-md bg-luxury-gold px-6 py-3 text-base font-semibold text-white shadow hover:bg-luxury-gold/90 transition"
         >
           {t("Check dates", "Voir les dates")}
         </a>
