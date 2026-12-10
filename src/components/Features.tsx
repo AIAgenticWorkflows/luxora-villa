@@ -1,7 +1,12 @@
 import { Bed, Bath, Utensils, Waves, Sun, Tv, Wifi, Car, Palmtree, Snowflake } from "lucide-react";
 import { useLang } from "@/i18n/LanguageContext";
+import SectionLink from "./SectionLink";
 
-export default function Features() {
+/**
+ * compact: on phones, two columns of icon and title only, with a link to the
+ * amenities page for the descriptions. Larger screens are unchanged.
+ */
+export default function Features({ compact = false }: { compact?: boolean }) {
   const { t } = useLang();
   const features = [
     {
@@ -107,20 +112,38 @@ export default function Features() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div
+          className={`grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-6 ${compact ? "grid-cols-2 gap-3" : "grid-cols-1 gap-6"}`}
+        >
           {features.map((f) => (
             <div
               key={f.title}
-              className="bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition-shadow"
+              className={`bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow sm:p-6 ${compact ? "p-4" : "p-6"}`}
             >
-              <div className="inline-flex p-3 rounded-full bg-luxury-blue/10 text-luxury-blue mb-4">
+              <div
+                className={`inline-flex p-3 rounded-full bg-luxury-blue/10 text-luxury-blue sm:mb-4 ${compact ? "mb-2" : "mb-4"}`}
+              >
                 <f.icon size={22} />
               </div>
-              <h3 className="text-lg font-serif font-bold text-luxury-dark mb-2">{f.title}</h3>
-              <p className="text-gray-600 text-sm leading-relaxed">{f.desc}</p>
+              <h3
+                className={`font-serif font-bold text-luxury-dark sm:text-lg sm:mb-2 ${compact ? "text-sm" : "text-lg mb-2"}`}
+              >
+                {f.title}
+              </h3>
+              <p className={`text-gray-600 text-sm leading-relaxed ${compact ? "hidden sm:block" : ""}`}>
+                {f.desc}
+              </p>
             </div>
           ))}
         </div>
+
+        {compact && (
+          <div className="text-center mt-6 sm:hidden">
+            <SectionLink id="amenities" className="text-luxury-gold font-semibold hover:underline">
+              {t("See all amenities in detail →", "Voir tous les équipements en détail →")}
+            </SectionLink>
+          </div>
+        )}
       </div>
     </section>
   );

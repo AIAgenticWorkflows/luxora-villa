@@ -27,12 +27,13 @@ export default function BlogHighlights() {
         </header>
 
         <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {blogPosts.map((post) => {
+          {/* Phones show the first three; the button below leads to the rest. */}
+          {blogPosts.map((post, i) => {
             const title = lang === "fr" && post.titleFr ? post.titleFr : post.title;
             const excerpt = lang === "fr" && post.excerptFr ? post.excerptFr : post.excerpt;
             const category = lang === "fr" && post.categoryFr ? post.categoryFr : post.category;
             return (
-              <li key={post.slug}>
+              <li key={post.slug} className={i >= 3 ? "hidden md:block" : undefined}>
                 <Link
                   to={localize(`/blog/${post.slug}`) as any}
                   className="block h-full bg-white rounded-xl border border-luxury-beige p-5 shadow-sm hover:shadow-lg transition"

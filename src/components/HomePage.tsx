@@ -22,9 +22,9 @@ export default function HomePage() {
         <FreeDatesBand />
         <Gallery />
         <VideoTour />
-        <Features />
-        <AvailabilityCalendar />
         <Reviews />
+        <Features compact />
+        <AvailabilityCalendar />
         <Location />
         <BlogHighlights />
         <FAQ />
