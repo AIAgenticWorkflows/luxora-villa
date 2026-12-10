@@ -68,6 +68,13 @@ export const galleryImages: GalleryImage[] = [
     pool: true,
   },
   {
+    id: 215,
+    src: "/lovable-uploads/luxora-coaster.webp",
+    alt: "Wooden coasters printed with the Luxora name, on a glass table at Luxora Villa",
+    altFr: "Sous-verres en bois au nom de Luxora, sur une table en verre à Luxora Villa",
+    category: "interior",
+  },
+  {
     id: 12,
     src: "/lovable-uploads/e3a75e0b-1d08-435c-a198-a5bb92cd996e.webp",
     alt: "Tropical garden and private pool area at Luxora Villa seen from the rooftop",
