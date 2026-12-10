@@ -1,4 +1,6 @@
+import { Star } from "lucide-react";
 import { useLang } from "@/i18n/LanguageContext";
+import { BOOKING_URL, FACEBOOK_URL, GOOGLE_URL } from "./Reviews";
 import SectionLink from "./SectionLink";
 import { whatsappUrl } from "./WhatsAppButton";
 
@@ -32,12 +34,47 @@ export default function HeroSection() {
       <div className="relative h-full flex items-center pt-24 sm:pt-0">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl animate-fade-in">
-            <p className="inline-block bg-luxury-gold/95 text-white text-xs sm:text-sm font-semibold tracking-widest uppercase px-3 py-1.5 rounded-sm mb-5">
-              {t(
-                "★ 9.2/10 · Rated Superb on Booking.com",
-                "★ 9,2/10 · Noté Fabuleux sur Booking.com",
-              )}
-            </p>
+            <ul
+              aria-label={t("Guest ratings", "Notes des voyageurs")}
+              className="flex flex-wrap items-center gap-2 mb-5 text-xs sm:text-sm font-semibold text-white"
+            >
+              <li>
+                <a
+                  href={BOOKING_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-sm bg-luxury-gold/95 px-3 py-1.5 hover:bg-luxury-gold transition"
+                >
+                  <Star className="h-3.5 w-3.5 fill-white text-white" aria-hidden />
+                  {t("9.2/10 Superb · Booking.com", "9,2/10 Fabuleux · Booking.com")}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={GOOGLE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-sm bg-white/15 backdrop-blur border border-white/30 px-3 py-1.5 hover:bg-white/25 transition"
+                >
+                  <span className="flex" role="img" aria-label={t("5 out of 5 stars", "5 étoiles sur 5")}>
+                    {[1, 2, 3, 4, 5].map((i) => (
+                      <Star key={i} className="h-3.5 w-3.5 fill-luxury-gold text-luxury-gold" aria-hidden />
+                    ))}
+                  </span>
+                  5.0 · Google
+                </a>
+              </li>
+              <li>
+                <a
+                  href={FACEBOOK_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center rounded-sm bg-white/15 backdrop-blur border border-white/30 px-3 py-1.5 hover:bg-white/25 transition"
+                >
+                  {t("Facebook reviews", "Avis Facebook")}
+                </a>
+              </li>
+            </ul>
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white font-serif font-bold leading-tight mb-4">
               {t(
                 "Luxury Private Pool Villa in Grand Baie, Mauritius",

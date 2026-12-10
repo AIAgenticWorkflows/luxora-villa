@@ -1,10 +1,10 @@
 import { Star } from "lucide-react";
 import { useLang } from "@/i18n/LanguageContext";
 
-const BOOKING_URL = "https://www.booking.com/hotel/mu/3-bedrooms-villa-in-pereybere.en-gb.html";
-const GOOGLE_URL = "https://www.google.com/maps?cid=3286655065464673682";
+export const BOOKING_URL = "https://www.booking.com/hotel/mu/3-bedrooms-villa-in-pereybere.en-gb.html";
+export const GOOGLE_URL = "https://www.google.com/maps?cid=3286655065464673682";
 // Facebook shows recommendations rather than a star rating for the page.
-const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61587986774616&sk=reviews";
+export const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61587986774616&sk=reviews";
 
 const reviews = [
   {
