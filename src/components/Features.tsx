@@ -139,6 +139,44 @@ export default function Features({ compact = false }: { compact?: boolean }) {
           ))}
         </div>
 
+        {/* Small accent, not a hero: hidden on the phone home page to keep it short. */}
+        <div
+          className={`mt-8 sm:mt-10 mx-auto max-w-2xl items-center gap-4 sm:gap-5 rounded-xl bg-white/70 p-3 sm:p-4 shadow-sm ${compact ? "hidden sm:flex" : "flex"}`}
+        >
+          <picture className="shrink-0">
+            <source
+              type="image/avif"
+              srcSet="/lovable-uploads/luxora-coaster-320.avif 320w, /lovable-uploads/luxora-coaster-640.avif 640w"
+              sizes="128px"
+            />
+            <img
+              src="/lovable-uploads/luxora-coaster-320.webp"
+              srcSet="/lovable-uploads/luxora-coaster-320.webp 320w, /lovable-uploads/luxora-coaster-640.webp 640w"
+              sizes="128px"
+              alt={t(
+                "Stack of wooden coasters printed with the Luxora name, on a glass table at Luxora Villa",
+                "Pile de sous-verres en bois au nom de Luxora, sur une table en verre à Luxora Villa",
+              )}
+              loading="lazy"
+              decoding="async"
+              width={320}
+              height={240}
+              className="w-24 sm:w-32 h-auto aspect-[4/3] object-cover rounded-lg"
+            />
+          </picture>
+          <div>
+            <p className="font-serif font-bold text-luxury-dark text-base sm:text-lg">
+              {t("The little touches", "Les petites attentions")}
+            </p>
+            <p className="text-gray-600 text-sm leading-relaxed">
+              {t(
+                "From the welcome tray of fresh towels to our own Luxora coasters, the details are ready before you arrive.",
+                "Du plateau d'accueil avec serviettes propres à nos sous-verres Luxora, chaque détail est prêt avant votre arrivée.",
+              )}
+            </p>
+          </div>
+        </div>
+
         {compact && (
           <div className="text-center mt-6 sm:hidden">
             <SectionLink id="amenities" className="text-luxury-gold font-semibold hover:underline">

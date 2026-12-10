@@ -107,7 +107,7 @@ export default function Gallery({ preview = false }: { preview?: boolean }) {
                 src={thumb(img.src, 800)}
                 srcSet={`${thumb(img.src, 400)} 400w, ${thumb(img.src, 800)} 800w`}
                 sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
-                alt={img.alt}
+                alt={t(img.alt, img.altFr ?? img.alt)}
                 loading="lazy"
                 decoding="async"
                 width={400}
@@ -174,7 +174,7 @@ export default function Gallery({ preview = false }: { preview?: boolean }) {
           <img
             key={images[lightbox].id}
             src={images[lightbox].src}
-            alt={images[lightbox].alt}
+            alt={t(images[lightbox].alt, images[lightbox].altFr ?? images[lightbox].alt)}
             className={`max-h-[85vh] max-w-full object-contain rounded ${
               slideDir === "right" ? "animate-slide-from-right" : "animate-slide-from-left"
             }`}

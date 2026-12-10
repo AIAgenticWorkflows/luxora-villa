@@ -4,6 +4,8 @@ export interface GalleryImage {
   id: number;
   src: string;
   alt: string;
+  /** French alt text, used on /fr. Falls back to the English alt when missing. */
+  altFr?: string;
   category: Exclude<ImageCategory, "all">;
   /** Photos where the private pool is clearly in frame; shown under the "Private pool" tab. */
   pool?: boolean;
@@ -141,6 +143,14 @@ export const galleryImages: GalleryImage[] = [
     alt: "The private pool lit up at night under the palms at Luxora Villa",
     category: "pool",
     pool: true,
+  },
+  {
+    id: 214,
+    src: "/lovable-uploads/garden-palms-night.webp",
+    alt: "The walled tropical garden at night, palms softly uplit and torch lights glowing on the white wall, Luxora Villa",
+    altFr:
+      "Le jardin tropical clos la nuit, palmiers éclairés en douceur et torches allumées sur le mur blanc, Luxora Villa",
+    category: "exterior",
   },
   {
     id: 211,
