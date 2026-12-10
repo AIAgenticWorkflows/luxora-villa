@@ -3,7 +3,7 @@ import { useLang } from "@/i18n/LanguageContext";
 
 export const faqs = [
   {
-    q: "Is Luxora Villa an individual villa or part of a complex?",
+    q: "Is Luxora Villa an individual villa?",
     a: "Luxora Villa is an individual villa, rented as a whole private property. It is a two-storey house in a quiet residential lane in Pereybere, with its own garden, gate and parking. There are no other guests on site and nothing is shared, so the house, pool, garden and rooftop terrace are yours alone for the whole stay.",
   },
   {
@@ -54,7 +54,7 @@ export const faqs = [
 
 export const faqsFr: { q: string; a: string }[] = [
   {
-    q: "Luxora Villa est-elle une villa individuelle ou fait-elle partie d'une résidence ?",
+    q: "Luxora Villa est-elle une villa individuelle ?",
     a: "Luxora Villa est une villa individuelle, louée en totalité. C'est une maison à étage dans une rue résidentielle calme de Pereybère, avec son propre jardin, son portail et son parking. Il n'y a aucun autre client sur place et rien n'est partagé : la maison, la piscine, le jardin et le toit-terrasse sont à vous seuls pendant tout le séjour.",
   },
   {
