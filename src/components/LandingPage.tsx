@@ -193,3 +193,95 @@ export function LandingLayout({
     </div>
   );
 }
+
+/** Small 4:3 version of a gallery photo, as generated in public/lovable-uploads/thumbs. */
+function thumbSrc(src: string, width: 400 | 800) {
+  return src
+    .replace("/lovable-uploads/", "/lovable-uploads/thumbs/")
+    .replace(/\.\w+$/, `-${width}.webp`);
+}
+
+/** A row of captioned photos inside a landing page; links to the full gallery. */
+export function PhotoStrip({
+  photos,
+}: {
+  photos: { src: string; alt: string; caption: string }[];
+}) {
+  const { t, localize } = useLang();
+  return (
+    <div className="not-prose my-8">
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+        {photos.map((p, i) => (
+          <figure key={p.src} className={i === 0 ? "col-span-2 md:col-span-1" : ""}>
+            <img
+              src={thumbSrc(p.src, 800)}
+              srcSet={`${thumbSrc(p.src, 400)} 400w, ${thumbSrc(p.src, 800)} 800w`}
+              sizes="(min-width: 1024px) 22vw, (min-width: 768px) 30vw, 50vw"
+              alt={p.alt}
+              width={800}
+              height={600}
+              loading="lazy"
+              decoding="async"
+              className="aspect-[4/3] w-full rounded-lg object-cover shadow-sm"
+            />
+            <figcaption className="mt-1.5 text-sm text-gray-600 leading-snug">
+              {p.caption}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <p className="mt-3 text-sm">
+        <Link to={localize("/gallery") as any} className="text-luxury-blue underline">
+          {t("See all photos of the villa", "Voir toutes les photos de la villa")}
+        </Link>
+      </p>
+    </div>
+  );
+}
+
+/** Table of drive distances from the villa. */
+export function DistanceTable({ rows }: { rows: import("@/data/distances").Distance[] }) {
+  const { t, lang } = useLang();
+  const km = (n: number) => `${n.toLocaleString(lang === "fr" ? "fr-FR" : "en-GB")} km`;
+  const time = (m: number) =>
+    m >= 60 ? `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")}` : `${m} min`;
+  return (
+    <div className="not-prose my-6 overflow-x-auto rounded-xl border border-luxury-beige">
+      <table className="w-full text-left text-sm sm:text-base">
+        <caption className="sr-only">
+          {t("Driving distances from Luxora Villa", "Distances en voiture depuis Luxora Villa")}
+        </caption>
+        <thead className="bg-luxury-beige/60 text-luxury-dark">
+          <tr>
+            <th scope="col" className="px-4 py-3 font-semibold">
+              {t("From the villa to", "De la villa à")}
+            </th>
+            <th scope="col" className="px-4 py-3 font-semibold whitespace-nowrap">
+              {t("Distance", "Distance")}
+            </th>
+            <th scope="col" className="px-4 py-3 font-semibold whitespace-nowrap">
+              {t("By car", "En voiture")}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.id} className="border-t border-luxury-beige">
+              <th scope="row" className="px-4 py-2.5 font-normal text-gray-700">
+                {r.name[lang]}
+              </th>
+              <td className="px-4 py-2.5 whitespace-nowrap text-gray-700">{km(r.km)}</td>
+              <td className="px-4 py-2.5 whitespace-nowrap text-gray-700">{time(r.min)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="px-4 py-2 text-xs text-gray-500 border-t border-luxury-beige">
+        {t(
+          "Road distances measured on Google Maps in December 2026. Drive times are typical and vary with traffic.",
+          "Distances routières mesurées sur Google Maps en décembre 2026. Les temps de trajet sont indicatifs et varient selon la circulation.",
+        )}
+      </p>
+    </div>
+  );
+}

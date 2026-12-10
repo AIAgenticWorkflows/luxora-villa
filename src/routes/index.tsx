@@ -1,3 +1,4 @@
+import { AGGREGATE_RATING_JSONLD } from "@/data/reviews";
 import { createFileRoute } from "@tanstack/react-router";
 import { galleryImages } from "@/data/galleryData";
 import HomePage from "@/components/HomePage";
@@ -6,7 +7,7 @@ import { faqs } from "@/components/FAQ";
 const SITE_URL = "https://www.luxoravilla.com";
 const TITLE = "Luxury Private Pool Villa Mauritius | Luxora Villa Grand Baie";
 const DESCRIPTION =
-  "Luxora Villa is the ultimate luxury private pool villa in Mauritius. Book this exceptional 3-bedroom holiday villa in Grand Baie, Pereybere. Top-rated 9.2/10. Save by booking direct!";
+  "Luxora Villa is the ultimate luxury private pool villa in Mauritius. Book this exceptional 3-bedroom holiday villa in Grand Baie, Pereybere. Rated 9.2/10 on Booking.com and 5.0/5 on Google. Save by booking direct!";
 const HERO_IMAGE = `${SITE_URL}/lovable-uploads/villa-garden-balcony-og.jpg`;
 const SCHEMA_IMAGES = galleryImages.slice(0, 10).map((g) => `${SITE_URL}${g.src}`);
 
@@ -122,14 +123,7 @@ export const Route = createFileRoute("/")({
             value: true,
           })),
           image: SCHEMA_IMAGES,
-          aggregateRating: {
-            "@type": "AggregateRating",
-            ratingValue: "9.2",
-            bestRating: "10",
-            worstRating: "1",
-            ratingCount: "8",
-            reviewCount: "8",
-          },
+          aggregateRating: AGGREGATE_RATING_JSONLD,
           checkinTime: "15:00",
           checkoutTime: "11:00",
           // The villa's other public listings, so search engines and AI assistants treat them

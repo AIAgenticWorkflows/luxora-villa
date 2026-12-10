@@ -1,3 +1,4 @@
+import { AGGREGATE_RATING_JSONLD } from "@/data/reviews";
 import { createFileRoute } from "@tanstack/react-router";
 import { galleryImages } from "@/data/galleryData";
 import HomePage from "@/components/HomePage";
@@ -6,7 +7,7 @@ import { faqsFr } from "@/components/FAQ";
 const SITE_URL = "https://www.luxoravilla.com";
 const TITLE = "Location villa avec piscine à Grand Baie, Île Maurice | Luxora Villa";
 const DESCRIPTION =
-  "Location de villa 3 chambres avec piscine privée, jacuzzi et toit-terrasse à Grand Baie, nord de l'Île Maurice. Notée 9,2/10. Devis direct sur WhatsApp, réponse dans l'heure.";
+  "Location de villa 3 chambres avec piscine privée, jacuzzi et toit-terrasse à Grand Baie, nord de l'Île Maurice. Notée 9,2/10 sur Booking.com et 5,0/5 sur Google. Devis direct sur WhatsApp, réponse dans l'heure.";
 const HERO_IMAGE = `${SITE_URL}/lovable-uploads/villa-garden-balcony-og.jpg`;
 const SCHEMA_IMAGES = galleryImages.slice(0, 10).map((g) => `${SITE_URL}${g.src}`);
 
@@ -98,14 +99,7 @@ export const Route = createFileRoute("/fr/")({
           checkinTime: "15:00",
           checkoutTime: "11:00",
           image: SCHEMA_IMAGES,
-          aggregateRating: {
-            "@type": "AggregateRating",
-            ratingValue: "9.2",
-            bestRating: "10",
-            worstRating: "1",
-            ratingCount: "8",
-            reviewCount: "8",
-          },
+          aggregateRating: AGGREGATE_RATING_JSONLD,
           // The villa's other public listings, so search engines and AI assistants treat them
           // and this site as one property.
           sameAs: [

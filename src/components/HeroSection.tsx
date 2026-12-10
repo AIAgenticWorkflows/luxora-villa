@@ -1,6 +1,5 @@
-import { Star } from "lucide-react";
 import { useLang } from "@/i18n/LanguageContext";
-import { BOOKING_URL, GOOGLE_URL } from "./Reviews";
+import { RatingLinks } from "./Reviews";
 import SectionLink from "./SectionLink";
 
 export default function HeroSection() {
@@ -33,28 +32,8 @@ export default function HeroSection() {
       <div className="relative h-full flex items-center pt-24 sm:pt-0">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl animate-fade-in">
-            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-5 text-xs sm:text-sm font-semibold tracking-widest uppercase text-white/90">
-              <a
-                href={BOOKING_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 hover:text-white transition"
-              >
-                <Star className="h-3.5 w-3.5 fill-luxury-gold text-luxury-gold" aria-hidden />
-                {t("9.2 Booking.com", "9,2 Booking.com")}
-              </a>
-              <span className="text-white/50" aria-hidden>
-                ·
-              </span>
-              <a
-                href={GOOGLE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 hover:text-white transition"
-              >
-                <Star className="h-3.5 w-3.5 fill-luxury-gold text-luxury-gold" aria-hidden />
-                {t("5.0 Google", "5,0 Google")}
-              </a>
+            <p className="mb-5 text-xs sm:text-sm font-semibold tracking-widest uppercase text-white/90">
+              <RatingLinks linkClassName="hover:text-white transition" />
             </p>
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white font-serif font-bold leading-tight mb-4">
               {t(
