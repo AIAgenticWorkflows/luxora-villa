@@ -60,7 +60,7 @@ export const faqs = [
   },
   {
     q: "Is Luxora Villa suitable for babies and toddlers?",
-    a: "Yes. A cot and a high chair are available on request. Tell the host when you send your dates so they are ready on arrival.",
+    a: "Yes. A cot is available on request. Tell the host when you send your dates so it is ready on arrival.",
   },
   {
     q: "Is airport transfer available from SSR Airport to Grand Baie?",
@@ -127,7 +127,7 @@ export const faqsFr: { q: string; a: string }[] = [
   },
   {
     q: "Luxora Villa convient-elle aux bébés et aux jeunes enfants ?",
-    a: "Oui. Un lit bébé et une chaise haute sont disponibles sur demande. Signalez-le à l'hôte en envoyant vos dates pour qu'ils soient prêts à votre arrivée.",
+    a: "Oui. Un lit bébé est disponible sur demande. Signalez-le à l'hôte en envoyant vos dates pour qu'il soit prêt à votre arrivée.",
   },
   {
     q: "Un service de transfert est-il disponible de l'aéroport à Grand Baie ?",
