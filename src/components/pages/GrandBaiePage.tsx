@@ -73,8 +73,8 @@ export default function GrandBaiePage() {
         <h2>{t("Booking direct", "Réserver en direct")}</h2>
         <p>
           {t(
-            "We quote every stay individually because rates depend on the dates and the length of your stay. Send your dates through the form on this page or on WhatsApp and the host will reply with a personalised quote. Luxora Villa is also listed on Booking.com if you prefer to book there.",
-            "Chaque séjour fait l'objet d'un devis individuel car les tarifs dépendent des dates et de la durée du séjour. Envoyez vos dates via le formulaire de cette page ou sur WhatsApp et l'hôte vous répondra avec un devis personnalisé. Luxora Villa est aussi sur Booking.com si vous préférez réserver là-bas.",
+            "Rates per night are Rs 8,500 from February to June, Rs 9,000 from July to October and Rs 10,000 from November to January. Send your dates through the form on this page or on WhatsApp and the host will reply with a personalised quote. Luxora Villa is also listed on Booking.com if you prefer to book there.",
+            "Les tarifs par nuit sont de Rs 8 500 de février à juin, Rs 9 000 de juillet à octobre et Rs 10 000 de novembre à janvier. Envoyez vos dates via le formulaire de cette page ou sur WhatsApp et l'hôte vous répondra avec un devis personnalisé. Luxora Villa est aussi sur Booking.com si vous préférez réserver là-bas.",
           )}
         </p>
       </Prose>

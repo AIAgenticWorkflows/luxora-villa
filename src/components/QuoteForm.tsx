@@ -21,7 +21,9 @@ export default function QuoteForm({ compact = false }: { compact?: boolean }) {
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !checkIn || !checkOut) {
-      setError(t("Please fill in your name and dates.", "Merci d'indiquer votre nom et vos dates."));
+      setError(
+        t("Please fill in your name and dates.", "Merci d'indiquer votre nom et vos dates."),
+      );
       return;
     }
     if (checkOut <= checkIn) {
@@ -53,6 +55,7 @@ export default function QuoteForm({ compact = false }: { compact?: boolean }) {
 
   return (
     <form
+      data-booking-target
       onSubmit={onSubmit}
       className={`rounded-2xl bg-white shadow-xl border border-luxury-beige ${compact ? "p-5" : "p-6 sm:p-8"}`}
       aria-label={t("Request a quote", "Demander un devis")}
@@ -64,8 +67,8 @@ export default function QuoteForm({ compact = false }: { compact?: boolean }) {
           </h3>
           <p className="text-sm text-gray-600 mt-1">
             {t(
-              "Rates depend on your dates and length of stay. Send us your details and the host replies on WhatsApp, usually within the hour.",
-              "Les tarifs dépendent de vos dates et de la durée du séjour. Envoyez-nous vos informations et l'hôte vous répond sur WhatsApp, généralement dans l'heure.",
+              "Rates run from Rs 8,500 to Rs 10,000 per night depending on the season. Send us your details and the host replies on WhatsApp, usually within the hour.",
+              "Les tarifs vont de Rs 8 500 à Rs 10 000 par nuit selon la saison. Envoyez-nous vos informations et l'hôte vous répond sur WhatsApp, généralement dans l'heure.",
             )}
           </p>
         </div>
@@ -139,7 +142,10 @@ export default function QuoteForm({ compact = false }: { compact?: boolean }) {
             className={inputCls}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            placeholder={t("Airport transfer, cot, late arrival...", "Transfert aéroport, lit bébé, arrivée tardive...")}
+            placeholder={t(
+              "Airport transfer, cot, late arrival...",
+              "Transfert aéroport, lit bébé, arrivée tardive...",
+            )}
           />
         </div>
       </div>

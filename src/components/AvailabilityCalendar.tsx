@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useLang } from "@/i18n/LanguageContext";
+import { formatRs, nightlyRate } from "@/data/rates";
 import { WHATSAPP_NUMBER } from "./WhatsAppButton";
 
 type Range = { start: string; end: string }; // ISO YYYY-MM-DD, end exclusive
@@ -210,6 +211,17 @@ export default function AvailabilityCalendar({ compact = false }: { compact?: bo
     return Math.round((parseYmd(checkOut).getTime() - parseYmd(checkIn).getTime()) / 86400000);
   }, [checkIn, checkOut]);
 
+  // Sum of the nightly rate for each night of the stay: [checkIn, checkOut)
+  const estimate = useMemo(() => {
+    if (!checkIn || !checkOut) return 0;
+    let total = 0;
+    const end = parseYmd(checkOut);
+    for (let d = parseYmd(checkIn); d < end; d.setDate(d.getDate() + 1)) {
+      total += nightlyRate(d.getMonth());
+    }
+    return total;
+  }, [checkIn, checkOut]);
+
   const bookingHref = useMemo(() => {
     const locale = lang === "fr" ? "fr-FR" : "en-GB";
     if (checkIn && checkOut) {
@@ -246,6 +258,7 @@ export default function AvailabilityCalendar({ compact = false }: { compact?: bo
   return (
     <section
       id="availability"
+      data-booking-target
       className={`${compact ? "pt-6 pb-16 sm:pb-20" : "py-16 sm:py-20"} bg-white scroll-mt-16`}
     >
       <div className="container mx-auto px-4 max-w-6xl">
@@ -356,6 +369,14 @@ export default function AvailabilityCalendar({ compact = false }: { compact?: bo
                     {" "}
                     · {nights}{" "}
                     {t(nights === 1 ? "night" : "nights", nights === 1 ? "nuit" : "nuits")}
+                  </span>
+                  <span className="block mt-1">
+                    {t("About", "Environ")}{" "}
+                    <span className="font-semibold">{formatRs(estimate, lang)}</span>
+                    <span className="text-gray-600">
+                      {" "}
+                      · {t("the host confirms the final price", "l'hôte confirme le prix final")}
+                    </span>
                   </span>
                 </p>
               ) : checkIn ? (

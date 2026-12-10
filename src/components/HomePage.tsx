@@ -21,7 +21,7 @@ export default function HomePage({ guides }: { guides: BlogCard[] }) {
       <main>
         <HeroSection />
         <FreeDatesBand />
-        <Gallery />
+        <Gallery preview />
         <VideoTour />
         <Reviews />
         <Features compact />

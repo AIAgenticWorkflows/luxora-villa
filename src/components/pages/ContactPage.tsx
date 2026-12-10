@@ -15,7 +15,8 @@ export default function ContactPage() {
       <main className="pt-28 pb-16">
         <div className="container mx-auto px-4 max-w-6xl">
           <Breadcrumbs current={t("Contact", "Contact")} />
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-10">
+          {/* Phones: intro, form, then contact details. Desktop: intro and details on the left, form on the right. */}
+          <div className="grid grid-cols-1 lg:grid-cols-5 lg:grid-rows-[auto_1fr] gap-x-10 gap-y-8 lg:gap-y-0">
             <div className="lg:col-span-2">
               <p className="text-luxury-gold text-sm font-semibold tracking-widest uppercase mb-2">
                 {t("Contact", "Contact")}
@@ -25,11 +26,15 @@ export default function ContactPage() {
               </h1>
               <p className="text-gray-700 leading-relaxed mb-6">
                 {t(
-                  "Rates depend on your dates and the length of your stay, so every booking is quoted individually. Send your details and the host replies personally on WhatsApp, usually within the hour.",
-                  "Les tarifs dépendent de vos dates et de la durée du séjour, chaque réservation fait donc l'objet d'un devis individuel. Envoyez vos informations et l'hôte vous répond personnellement sur WhatsApp, généralement dans l'heure.",
+                  "Rates per night are Rs 8,500 from February to June, Rs 9,000 from July to October and Rs 10,000 from November to January. Send your details and the host replies personally on WhatsApp, usually within the hour.",
+                  "Les tarifs par nuit sont de Rs 8 500 de février à juin, Rs 9 000 de juillet à octobre et Rs 10 000 de novembre à janvier. Envoyez vos informations et l'hôte vous répond personnellement sur WhatsApp, généralement dans l'heure.",
                 )}
               </p>
-
+            </div>
+            <div className="lg:col-span-3 lg:row-span-2">
+              <QuoteForm />
+            </div>
+            <div className="lg:col-span-2">
               <dl className="space-y-4 text-sm">
                 <div>
                   <dt className="font-semibold text-luxury-dark">WhatsApp</dt>
@@ -107,9 +112,6 @@ export default function ContactPage() {
                 </SectionLink>
                 .
               </p>
-            </div>
-            <div className="lg:col-span-3">
-              <QuoteForm />
             </div>
           </div>
         </div>
