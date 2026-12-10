@@ -114,11 +114,11 @@ export const REVIEWS: GuestReview[] = [
     date: "2026-11",
     lang: "fr",
     excerpt:
-      "Villa impeccable, propre avec tout ce qu'il faut pour passer des moments agréables. C'est l'endroit idéal pour se détendre en famille car l'endroit est calme et paisible. L'hôte Nisha est très gentille.",
-    body: "Villa impeccable, propre avec tout ce qu'il faut pour passer des moments agréables. Des bons électroménagers et des beaux meubles. C'est l'endroit idéal pour se détendre en famille car l'endroit est calme et paisible. L'hôte Nisha est très gentille. Elle nous a accueillis chaleureusement, agréablement et elle est souriante. Une bonne personne.",
+      "Villa impeccable, propre avec tout ce qu'il faut pour passer des moments agréables. C'est l'endroit idéal pour se détendre en famille car l'endroit est calme et paisible…",
+    body: "Villa impeccable, propre avec tout ce qu'il faut pour passer des moments agréables. Des bons électroménagers et des beaux meubles. C'est l'endroit idéal pour se détendre en famille car l'endroit est calme et paisible…",
     translation:
-      "An impeccable, clean villa with everything you need for a lovely time. It's the ideal place to relax as a family because it is calm and peaceful. Our host Nisha is very kind.",
-    tags: ["clean", "calm", "family", "host"],
+      "An impeccable, clean villa with everything you need for a lovely time. It's the ideal place to relax as a family because it is calm and peaceful…",
+    tags: ["clean", "calm", "family"],
   },
   {
     id: "hurley-2025-03",
@@ -204,6 +204,9 @@ export const REVIEWS: GuestReview[] = [
     tags: ["calm"],
   },
 ];
+
+// Newest first, wherever reviews are listed.
+REVIEWS.sort((a, b) => b.date.localeCompare(a.date));
 
 export function reviewById(id: string) {
   const r = REVIEWS.find((x) => x.id === id);

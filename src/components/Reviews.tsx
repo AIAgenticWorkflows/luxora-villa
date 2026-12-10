@@ -163,7 +163,8 @@ export function ReviewCard({
 /** A few guest quotes for a landing page, picked by review id. */
 export function GuestQuotes({ ids, title }: { ids: string[]; title?: string }) {
   const { t } = useLang();
-  const picked = ids.map((id) => REVIEWS.find((r) => r.id === id)).filter(Boolean) as GuestReview[];
+  // Same order as REVIEWS (newest first), whatever order the ids come in.
+  const picked = REVIEWS.filter((r) => ids.includes(r.id));
   return (
     <section
       className="not-prose my-10"
