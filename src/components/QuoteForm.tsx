@@ -64,8 +64,8 @@ export default function QuoteForm({ compact = false }: { compact?: boolean }) {
           </h3>
           <p className="text-sm text-gray-600 mt-1">
             {t(
-              "Rates depend on your dates and length of stay. Send us your details and the host replies on WhatsApp, usually within the hour.",
-              "Les tarifs dépendent de vos dates et de la durée du séjour. Envoyez-nous vos informations et l'hôte vous répond sur WhatsApp, généralement dans l'heure.",
+              "Rates run from Rs 8,500 to Rs 10,000 per night depending on the season. Send us your details and the host replies on WhatsApp, usually within the hour.",
+              "Les tarifs vont de Rs 8 500 à Rs 10 000 par nuit selon la saison. Envoyez-nous vos informations et l'hôte vous répond sur WhatsApp, généralement dans l'heure.",
             )}
           </p>
         </div>
