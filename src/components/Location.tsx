@@ -1,6 +1,7 @@
 import { MapPin, Utensils, ShoppingCart, Dumbbell, Footprints, Car } from "lucide-react";
 import { useLang } from "@/i18n/LanguageContext";
 import ExploreNorth from "@/components/ExploreNorth";
+import { GOOGLE_URL } from "@/data/reviews";
 
 export default function Location() {
   const { t } = useLang();
@@ -115,7 +116,7 @@ export default function Location() {
             </div>
             <div className="mt-4 text-center">
               <a
-                href="https://www.google.com/maps/place/20%C2%B000'13.7%22S+57%C2%B036'26.7%22E/@-20.003798,57.6067819,252m/data=!3m2!1e3!4b1!4m4!3m3!8m2!3d-20.003798!4d57.607427"
+                href={GOOGLE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center rounded-md bg-luxury-blue px-6 py-3 text-sm font-semibold text-white hover:bg-luxury-blue/90 transition"

@@ -72,6 +72,7 @@ export const Route = createFileRoute("/fr/")({
             addressCountry: "MU",
           },
           geo: { "@type": "GeoCoordinates", latitude: -20.003798, longitude: 57.607427 },
+          hasMap: "https://www.google.com/maps?cid=3286655065464673682",
           url: `${SITE_URL}/fr`,
           telephone: "+230-5922-6558",
           identifier: "luxora-villa-pereybere",
