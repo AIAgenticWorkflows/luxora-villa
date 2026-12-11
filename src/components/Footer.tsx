@@ -7,11 +7,11 @@ export default function Footer() {
   const { t, localize, lang } = useLang();
   const year = new Date().getFullYear();
   return (
-    <footer className="bg-luxury-dark text-white py-14" role="contentinfo">
+    <footer className="bg-luxury-dark text-white py-8 sm:py-14" role="contentinfo">
       <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-10">
           <div>
-            <h3 className="font-serif text-2xl font-bold mb-3">
+            <h3 className="font-serif text-xl sm:text-2xl font-bold mb-2 sm:mb-3">
               Luxora <span className="text-luxury-gold">Villa</span>
             </h3>
             <p className="text-gray-300 leading-relaxed text-sm">
@@ -20,20 +20,29 @@ export default function Footer() {
                 "Villa de luxe 3 chambres avec piscine privée à Pereybère, Grand Baie, l'une des plus belles locations de villa du nord de l'Île Maurice.",
               )}
             </p>
-            <p className="text-gray-400 text-xs mt-3">
+            <p className="text-gray-400 text-xs mt-3 max-sm:hidden">
               {t("Available in English · Français", "Disponible en English · Français")}
             </p>
           </div>
           <div>
-            <h4 className="font-serif text-lg font-bold mb-3">{t("Explore", "Explorer")}</h4>
-            <ul className="space-y-2 text-sm text-gray-300">
+            <h4 className="font-serif text-lg font-bold mb-2 sm:mb-3">
+              {t("Explore", "Explorer")}
+            </h4>
+            {/* Phones: two columns of links to keep the footer short. */}
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-2 md:block md:space-y-2 text-sm text-gray-300">
               <li>
-                <Link to={localize("/pereybere-villa-rental") as any} className="hover:text-luxury-gold">
+                <Link
+                  to={localize("/pereybere-villa-rental") as any}
+                  className="hover:text-luxury-gold"
+                >
                   {t("Villa rental in Pereybere", "Location à Pereybère")}
                 </Link>
               </li>
               <li>
-                <Link to={localize("/grand-baie-villa-with-private-pool") as any} className="hover:text-luxury-gold">
+                <Link
+                  to={localize("/grand-baie-villa-with-private-pool") as any}
+                  className="hover:text-luxury-gold"
+                >
                   {t("Grand Baie villa with pool", "Villa à Grand Baie avec piscine")}
                 </Link>
               </li>
@@ -90,7 +99,7 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h4 className="font-serif text-lg font-bold mb-3">
+            <h4 className="font-serif text-lg font-bold mb-2 sm:mb-3">
               {t("Book Direct", "Réserver en direct")}
             </h4>
             <p className="text-gray-300 text-sm mb-3">
@@ -128,11 +137,11 @@ export default function Footer() {
             </address>
           </div>
         </div>
-        <div className="border-t border-white/10 mt-10 pt-6 flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-gray-400">
+        <div className="border-t border-white/10 mt-6 pt-4 sm:mt-10 sm:pt-6 flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-gray-400">
           <p>
             &copy; {year} Luxora Villa. {t("All rights reserved.", "Tous droits réservés.")}
           </p>
-          <p>
+          <p className="max-sm:hidden">
             {t(
               "Villa in Grand Baie · Villa in Mauritius · Villa in North Mauritius",
               "Villa à Grand Baie · Villa à l'Île Maurice · Villa dans le Nord de l'Île Maurice",
