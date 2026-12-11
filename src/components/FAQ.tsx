@@ -103,10 +103,16 @@ export const faqsFr: { q: string; a: string }[] = [
   },
 ];
 
+/** Questions shown on phones before "Show all questions" is tapped. */
+const PHONE_PREVIEW = 5;
+
 export default function FAQ() {
   const { t, lang } = useLang();
   const items = lang === "fr" ? faqsFr : faqs;
-  const [open, setOpen] = useState<number | null>(0);
+  const [open, setOpen] = useState<number | null>(null);
+  // Phones: the rest of the questions stay in the page (for Google and AI
+  // assistants) but are hidden until "Show all questions" is tapped.
+  const [showAll, setShowAll] = useState(false);
   return (
     <section id="faq" className="py-12 sm:py-20 bg-white scroll-mt-16">
       <div className="container mx-auto px-4 max-w-4xl">
@@ -121,7 +127,7 @@ export default function FAQ() {
             )}
           </h2>
         </div>
-        <div className="space-y-3">
+        <div className="space-y-2 sm:space-y-3">
           {items.map((f, i) => {
             const isOpen = open === i;
             return (
@@ -129,13 +135,13 @@ export default function FAQ() {
                 key={i}
                 className={`bg-luxury-beige/50 border border-luxury-beige rounded-lg transition-shadow ${
                   isOpen ? "shadow-md" : ""
-                }`}
+                } ${!showAll && i >= PHONE_PREVIEW ? "max-sm:hidden" : ""}`}
               >
                 <button
                   onClick={() => setOpen(isOpen ? null : i)}
                   aria-expanded={isOpen}
                   aria-controls={`faq-panel-${i}`}
-                  className="w-full cursor-pointer flex items-center justify-between gap-4 p-4 sm:p-5 text-left font-serif font-semibold text-luxury-dark text-base sm:text-lg"
+                  className="w-full cursor-pointer flex items-center justify-between gap-4 px-4 py-3 sm:p-5 text-left font-serif font-semibold text-luxury-dark text-base sm:text-lg"
                 >
                   <span>{f.q}</span>
                   <span
@@ -162,6 +168,20 @@ export default function FAQ() {
             );
           })}
         </div>
+        {!showAll && items.length > PHONE_PREVIEW && (
+          <div className="mt-5 text-center sm:hidden">
+            <button
+              type="button"
+              onClick={() => setShowAll(true)}
+              className="inline-flex items-center gap-1 rounded-full border border-luxury-gold px-5 py-2.5 text-sm font-semibold text-luxury-gold"
+            >
+              {t(
+                `Show all ${items.length} questions`,
+                `Voir les ${items.length} questions`,
+              )}
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

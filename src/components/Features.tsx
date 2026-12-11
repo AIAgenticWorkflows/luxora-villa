@@ -113,7 +113,7 @@ export default function Features({ compact = false }: { compact?: boolean }) {
         </div>
 
         <div
-          className={`grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-6 ${compact ? "grid-cols-2 gap-3" : "grid-cols-1 gap-6"}`}
+          className={`grid auto-rows-fr sm:grid-cols-2 lg:grid-cols-3 sm:gap-6 ${compact ? "grid-cols-2 gap-3" : "grid-cols-1 gap-6"}`}
         >
           {features.map((f) => (
             <div
