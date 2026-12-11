@@ -175,10 +175,7 @@ export default function FAQ() {
               onClick={() => setShowAll(true)}
               className="inline-flex items-center gap-1 rounded-full border border-luxury-gold px-5 py-2.5 text-sm font-semibold text-luxury-gold"
             >
-              {t(
-                `Show all ${items.length} questions`,
-                `Voir les ${items.length} questions`,
-              )}
+              {t(`Show all ${items.length} questions`, `Voir les ${items.length} questions`)}
             </button>
           </div>
         )}
