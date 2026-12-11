@@ -176,7 +176,7 @@ export function GuestQuotes({ ids, title }: { ids: string[]; title?: string }) {
       <p className="text-gray-600 mb-5">
         <RatingLinks linkClassName="text-luxury-dark font-semibold hover:text-luxury-gold" />
       </p>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid auto-rows-fr grid-cols-1 md:grid-cols-2 gap-4">
         {picked.map((r) => (
           <ReviewCard key={r.id} review={r} />
         ))}

@@ -113,28 +113,30 @@ export default function Features({ compact = false }: { compact?: boolean }) {
         </div>
 
         <div
-          className={`grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-6 ${compact ? "grid-cols-2 gap-3" : "grid-cols-1 gap-6"}`}
+          className={`grid auto-rows-fr sm:grid-cols-2 lg:grid-cols-3 sm:gap-6 ${compact ? "grid-cols-2 gap-3" : "grid-cols-1 gap-3"}`}
         >
           {features.map((f) => (
             <div
               key={f.title}
-              className={`bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow sm:p-6 ${compact ? "flex items-center gap-2.5 p-3 sm:block" : "p-6"}`}
+              className={`bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow sm:p-6 ${compact ? "flex items-center gap-2.5 p-3 sm:block" : "flex items-start gap-4 p-4 sm:block"}`}
             >
               <div
-                className={`shrink-0 inline-flex rounded-full bg-luxury-blue/10 text-luxury-blue sm:p-3 sm:mb-4 ${compact ? "p-2" : "p-3 mb-4"}`}
+                className={`shrink-0 inline-flex rounded-full bg-luxury-blue/10 text-luxury-blue sm:p-3 sm:mb-4 ${compact ? "p-2" : "p-2.5"}`}
               >
                 <f.icon size={22} />
               </div>
-              <h3
-                className={`font-serif font-bold text-luxury-dark sm:text-lg sm:mb-2 ${compact ? "text-sm leading-tight" : "text-lg mb-2"}`}
-              >
-                {f.title}
-              </h3>
-              <p
-                className={`text-gray-600 text-sm leading-relaxed ${compact ? "hidden sm:block" : ""}`}
-              >
-                {f.desc}
-              </p>
+              <div className="min-w-0">
+                <h3
+                  className={`font-serif font-bold text-luxury-dark sm:text-lg sm:mb-2 ${compact ? "text-sm leading-tight" : "text-base mb-1"}`}
+                >
+                  {f.title}
+                </h3>
+                <p
+                  className={`text-gray-600 text-sm leading-snug sm:leading-relaxed ${compact ? "hidden sm:block" : ""}`}
+                >
+                  {f.desc}
+                </p>
+              </div>
             </div>
           ))}
         </div>
