@@ -24,6 +24,7 @@ export default function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with Luxora Villa on WhatsApp"
+      data-track-area="floating_button"
       className="float-above-bar fixed bottom-5 right-5 z-50 inline-flex items-center rounded-full bg-[#25D366] p-3 text-white shadow-lg hover:bg-[#1ebe57] transition hover:-translate-y-0.5"
     >
       <svg

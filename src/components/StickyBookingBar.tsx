@@ -73,6 +73,7 @@ export default function StickyBookingBar() {
       }`}
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       aria-hidden={!show}
+      data-track-area="sticky_bar"
     >
       <div className="px-4 py-2.5">
         <a

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { trackEvent } from "@/lib/track";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useLang } from "@/i18n/LanguageContext";
 import { formatRs, nightlyRate } from "@/data/rates";
@@ -247,6 +248,9 @@ export default function AvailabilityCalendar({ compact = false }: { compact?: bo
       return;
     }
     setCheckOut(ds);
+    // Visitor picked a full stay in the calendar: a strong sign of interest.
+    const n = Math.round((parseYmd(ds).getTime() - parseYmd(checkIn).getTime()) / 86400000);
+    trackEvent("select_dates", { nights: n, check_in_month: checkIn.slice(0, 7) });
   };
 
   const nights = useMemo(() => {
@@ -465,6 +469,7 @@ export default function AvailabilityCalendar({ compact = false }: { compact?: bo
         <div className="text-center mt-5">
           <a
             href={bookingHref}
+            data-lead={checkIn && checkOut ? "calendar_request" : "whatsapp"}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center rounded-md bg-luxury-gold px-6 py-3 text-sm font-semibold text-white hover:bg-luxury-gold/90 transition"

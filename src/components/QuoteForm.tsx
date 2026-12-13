@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { useLang } from "@/i18n/LanguageContext";
 import { WHATSAPP_NUMBER, WHATSAPP_DISPLAY } from "./WhatsAppButton";
 import { MIN_NIGHTS, addDaysIso } from "@/data/stay";
+import { trackLead } from "@/lib/track";
 
 /**
  * Request-a-quote form. No backend: on submit it opens WhatsApp with a
@@ -52,12 +53,7 @@ export default function QuoteForm({
         : `Hi Luxora Villa! I'd like a quote.\nName: ${name}\nCheck-in: ${checkIn}\nCheck-out: ${checkOut}\nGuests: ${guests}${message ? `\nMessage: ${message}` : ""}`;
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
     if (typeof window !== "undefined") {
-      try {
-        (window as any).gtag?.("event", "generate_lead", { method: "whatsapp_quote_form" });
-        (window as any).luxoraTrackContact?.("whatsapp_quote_form");
-      } catch {
-        /* ignore */
-      }
+      trackLead("quote_form", compact ? "quote_form_compact" : "quote_form");
       window.open(url, "_blank", "noopener,noreferrer");
     }
   };
