@@ -4,17 +4,27 @@ import { landingHead } from "@/components/LandingPage";
 import { useLang } from "@/i18n/LanguageContext";
 
 const TITLE = "Privacy Policy | Luxora Villa, Grand Baie";
-const DESCRIPTION = "How Luxora Villa handles the personal details you share when you enquire, book or follow us on social media.";
+const DESCRIPTION =
+  "How Luxora Villa handles the personal details you share when you enquire, book or follow us on social media.";
 
 export const Route = createFileRoute("/privacy")({
   component: Page,
-  head: () => landingHead({ path: "/privacy", title: TITLE, description: DESCRIPTION, breadcrumb: "Privacy" }),
+  head: () =>
+    landingHead({
+      path: "/privacy",
+      title: TITLE,
+      description: DESCRIPTION,
+      breadcrumb: "Privacy",
+    }),
 });
 
 function Page() {
   const { t } = useLang();
   return (
-    <SectionPage breadcrumb={t("Privacy", "Confidentialité")} title={t("Privacy policy", "Politique de confidentialité")}>
+    <SectionPage
+      breadcrumb={t("Privacy", "Confidentialité")}
+      title={t("Privacy policy", "Politique de confidentialité")}
+    >
       <section className="py-12 sm:py-16 bg-white">
         <div className="container mx-auto px-4 max-w-3xl prose prose-neutral">
           <h2>{t("Privacy policy", "Politique de confidentialité")}</h2>
@@ -48,8 +58,8 @@ function Page() {
           <h3>{t("Cookies and analytics", "Cookies et statistiques")}</h3>
           <p>
             {t(
-              "This website uses cookies only with your consent, to understand which pages are useful. You can change your choice at any time from the cookie banner.",
-              "Ce site utilise des cookies uniquement avec votre accord, pour comprendre quelles pages sont utiles. Vous pouvez modifier votre choix à tout moment depuis la bannière de cookies.",
+              "This website uses cookies only with your consent. We use Google Analytics and Google Ads to understand which pages are useful and how visitors get in touch with us (for example a tap on WhatsApp or a quote request), without recording what you write. Our hosting also counts visits anonymously, without cookies. You can change your choice at any time from the cookie banner.",
+              "Ce site utilise des cookies uniquement avec votre accord. Nous utilisons Google Analytics et Google Ads pour comprendre quelles pages sont utiles et comment les visiteurs nous contactent (par exemple un clic sur WhatsApp ou une demande de devis), sans enregistrer ce que vous écrivez. Notre hébergeur compte aussi les visites de manière anonyme, sans cookies. Vous pouvez modifier votre choix à tout moment depuis la bannière de cookies.",
             )}
           </p>
           <h3>{t("Keeping and deleting your details", "Conservation et suppression")}</h3>
@@ -61,7 +71,10 @@ function Page() {
           </p>
           <h3>{t("Contact", "Contact")}</h3>
           <p>
-            {t("For any question about your data, message us on WhatsApp at +230 5922 6558 or use the contact page.", "Pour toute question sur vos données, écrivez-nous sur WhatsApp au +230 5922 6558 ou via la page contact.")}
+            {t(
+              "For any question about your data, message us on WhatsApp at +230 5922 6558 or use the contact page.",
+              "Pour toute question sur vos données, écrivez-nous sur WhatsApp au +230 5922 6558 ou via la page contact.",
+            )}
           </p>
         </div>
       </section>

@@ -12,7 +12,14 @@ import { MIN_NIGHTS } from "@/data/stay";
  * are removed automatically, plus anything in MANUAL_BLOCKS. Gaps shorter than the
  * minimum stay (MIN_NIGHTS) are hidden; the band disappears when nothing is left.
  */
-type PromoWindow = { id: string; start: string; end: string; openEnd?: boolean; en?: string; fr?: string };
+type PromoWindow = {
+  id: string;
+  start: string;
+  end: string;
+  openEnd?: boolean;
+  en?: string;
+  fr?: string;
+};
 type BookedRange = { start: string; end: string };
 
 const WINDOWS: PromoWindow[] = [
@@ -30,17 +37,70 @@ const WINDOWS: PromoWindow[] = [
 /** Bookings to hide even before the live calendar loads. */
 const MANUAL_BLOCKS: BookedRange[] = [{ start: "2026-12-04", end: "2026-12-07" }];
 
-const MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const MONTHS_FR = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
-const MONTHS_EN_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-const MONTHS_FR_LONG = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+const MONTHS_EN = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+];
+const MONTHS_FR = [
+  "janv.",
+  "févr.",
+  "mars",
+  "avr.",
+  "mai",
+  "juin",
+  "juil.",
+  "août",
+  "sept.",
+  "oct.",
+  "nov.",
+  "déc.",
+];
+const MONTHS_EN_LONG = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+const MONTHS_FR_LONG = [
+  "janvier",
+  "février",
+  "mars",
+  "avril",
+  "mai",
+  "juin",
+  "juillet",
+  "août",
+  "septembre",
+  "octobre",
+  "novembre",
+  "décembre",
+];
 
 function parts(iso: string) {
   const [y, m, d] = iso.split("-").map(Number);
   return { y, m: m - 1, d };
 }
 function nights(a: string, b: string) {
-  const pa = parts(a), pb = parts(b);
+  const pa = parts(a),
+    pb = parts(b);
   return Math.round((Date.UTC(pb.y, pb.m, pb.d) - Date.UTC(pa.y, pa.m, pa.d)) / 86400000);
 }
 function today() {
@@ -69,20 +129,27 @@ function availablePieces(w: PromoWindow, booked: BookedRange[]): BookedRange[] {
 type Period = { id: string; en: string; fr: string; msgEn: string; msgFr: string };
 
 function toPeriod(w: PromoWindow, p: BookedRange, i: number): Period {
-  const s = parts(p.start), e = parts(p.end);
+  const s = parts(p.start),
+    e = parts(p.end);
   const whole = p.start === w.start && p.end === w.end;
   const toEnd = w.openEnd && p.end === w.end;
   const sameMonth = s.m === e.m;
   const en =
-    whole && w.en ? w.en
-    : toEnd ? `From ${s.d} ${MONTHS_EN[s.m]}`
-    : sameMonth ? `${s.d} to ${e.d} ${MONTHS_EN[s.m]}`
-    : `${s.d} ${MONTHS_EN[s.m]} to ${e.d} ${MONTHS_EN[e.m]}`;
+    whole && w.en
+      ? w.en
+      : toEnd
+        ? `From ${s.d} ${MONTHS_EN[s.m]}`
+        : sameMonth
+          ? `${s.d} to ${e.d} ${MONTHS_EN[s.m]}`
+          : `${s.d} ${MONTHS_EN[s.m]} to ${e.d} ${MONTHS_EN[e.m]}`;
   const fr =
-    whole && w.fr ? w.fr
-    : toEnd ? `Dès le ${s.d === 1 ? "1er" : s.d} ${MONTHS_FR_LONG[s.m]}`
-    : sameMonth ? `Du ${s.d === 1 ? "1er" : s.d} au ${e.d} ${MONTHS_FR[s.m]}`
-    : `Du ${s.d === 1 ? "1er" : s.d} ${MONTHS_FR[s.m]} au ${e.d} ${MONTHS_FR[e.m]}`;
+    whole && w.fr
+      ? w.fr
+      : toEnd
+        ? `Dès le ${s.d === 1 ? "1er" : s.d} ${MONTHS_FR_LONG[s.m]}`
+        : sameMonth
+          ? `Du ${s.d === 1 ? "1er" : s.d} au ${e.d} ${MONTHS_FR[s.m]}`
+          : `Du ${s.d === 1 ? "1er" : s.d} ${MONTHS_FR[s.m]} au ${e.d} ${MONTHS_FR[e.m]}`;
   const msgEn = toEnd
     ? `from ${s.d} ${MONTHS_EN_LONG[s.m]} ${s.y}`
     : `between ${s.d} ${MONTHS_EN_LONG[s.m]} and ${e.d} ${MONTHS_EN_LONG[e.m]} ${e.y}`;
@@ -147,6 +214,7 @@ export default function FreeDatesBand() {
                 <li key={p.id}>
                   <a
                     href={waLink(msg)}
+                    data-lead="free_dates"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center justify-between gap-3 rounded-lg border border-white/15 bg-white/5 px-4 py-3 hover:bg-luxury-gold hover:border-luxury-gold transition group"

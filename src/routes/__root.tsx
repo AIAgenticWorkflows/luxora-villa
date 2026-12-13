@@ -194,7 +194,9 @@ export const Route = createRootRoute({
   errorComponent: ErrorComponent,
 });
 
-const GA4_ID = (import.meta.env.VITE_GA4_MEASUREMENT_ID as string | undefined) || "";
+// Google Analytics 4 property for www.luxoravilla.com (visitors, pages, sources, leads).
+// Set the "G-..." measurement ID here; the env variable only overrides it for testing.
+const GA4_ID = (import.meta.env.VITE_GA4_MEASUREMENT_ID as string | undefined) || "G-01WZDYQQM2";
 // Google Ads conversion action "WhatsApp click" (account Luxora Villa, created 7 Nov 2026)
 const ADS_WHATSAPP_CONVERSION = "AW-18356059301/kAipCNGq7bMdEKX57LBE";
 
@@ -256,37 +258,72 @@ function RootShell({ children }: { children: ReactNode }) {
               gtag('js', new Date());
 
               gtag('config', 'AW-18356059301');
-              ${GA4_ID ? `gtag('config', '${GA4_ID}', { anonymize_ip: true });` : ""}
+              ${GA4_ID ? `gtag('config', '${GA4_ID}');` : ""}
             `,
           }}
         />
-        {/* Google Ads conversion: WhatsApp or phone tap anywhere on the site (not the guest guide) */}
+        {/* Lead tracking: every enquiry (WhatsApp, quote form, calendar, phone, email,
+            Booking.com) is sent to Google Analytics as generate_lead plus lead_<method>.
+            WhatsApp and phone enquiries also count once per page as a Google Ads conversion.
+            Nothing is tracked on the guest guide, which is for guests already booked. */}
         <script
           dangerouslySetInnerHTML={{
             __html: `
               (function () {
-                var fired = false;
-                window.luxoraTrackContact = function (method) {
-                  if (fired) return;
-                  if (window.location.pathname.indexOf('/guide') !== -1) return;
-                  fired = true;
+                var adsFired = false;
+                var sent = {};
+                function onGuide() { return window.location.pathname.indexOf('/guide') !== -1; }
+                function lang() { return window.location.pathname.indexOf('/fr') === 0 ? 'fr' : 'en'; }
+                window.luxoraTrack = function (name, params) {
+                  if (onGuide()) return;
                   try {
-                    gtag('event', 'conversion', {
-                      'send_to': '${ADS_WHATSAPP_CONVERSION}',
-                      'value': 1.0,
-                      'currency': 'USD'
-                    });
-                    gtag('event', 'contact_click', { method: method });
+                    var p = params || {};
+                    p.site_language = lang();
+                    gtag('event', name, p);
                   } catch (e) {}
                 };
+                window.luxoraLead = function (method, from) {
+                  if (onGuide()) return;
+                  var key = method + '|' + window.location.pathname;
+                  if (sent[key]) return;
+                  sent[key] = true;
+                  var p = { method: method, lead_from: from || '' };
+                  window.luxoraTrack('generate_lead', p);
+                  window.luxoraTrack('lead_' + method, { lead_from: from || '' });
+                  if (!adsFired && method !== 'email' && method !== 'booking_com') {
+                    adsFired = true;
+                    try {
+                      gtag('event', 'conversion', {
+                        'send_to': '${ADS_WHATSAPP_CONVERSION}',
+                        'value': 1.0,
+                        'currency': 'USD'
+                      });
+                    } catch (e) {}
+                  }
+                };
+                // Older name, kept so existing calls still work.
+                window.luxoraTrackContact = function (method) { window.luxoraLead(method); };
                 document.addEventListener('click', function (ev) {
                   var el = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
                   if (!el) return;
                   var href = el.getAttribute('href') || '';
+                  // Where on the page the tap happened: a data-track-area label, else the
+                  // nearest section id, else header / nav / footer.
+                  var areaEl = el.closest('[data-track-area],section[id],header,nav,footer,aside,form');
+                  var from = areaEl
+                    ? areaEl.getAttribute('data-track-area') || areaEl.id || areaEl.tagName.toLowerCase()
+                    : '';
+                  var leadType = el.getAttribute('data-lead');
                   if (href.indexOf('wa.me/') !== -1 || href.indexOf('whatsapp') !== -1) {
-                    window.luxoraTrackContact('whatsapp');
+                    window.luxoraLead(leadType || 'whatsapp', from);
                   } else if (href.indexOf('tel:') === 0) {
-                    window.luxoraTrackContact('phone');
+                    window.luxoraLead('phone', from);
+                  } else if (href.indexOf('mailto:') === 0) {
+                    window.luxoraLead('email', from);
+                  } else if (href.indexOf('booking.com') !== -1) {
+                    window.luxoraLead('booking_com', from);
+                  } else if (/^\\/(fr\\/)?availability\\/?$/.test(href)) {
+                    window.luxoraTrack('check_dates_click', { lead_from: from });
                   }
                 }, true);
               })();
