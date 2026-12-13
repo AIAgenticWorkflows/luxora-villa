@@ -17,8 +17,10 @@ export interface GalleryImage {
   focus?: number;
 }
 
-// Same order as the Booking.com gallery (20 October 2026): the first ten tell the stay, then the practical rooms,
-// then second angles. The first ten also feed the home page's structured data.
+// Order (owner asked for the gallery to be polished, 13 December 2026): the first six are what phone visitors see
+// on the home page, so they cover the pool, the villa, the living room, a bedroom, the kitchen and a bathroom.
+// Then the outdoor spaces, the remaining rooms, second angles, evening shots and details.
+// The first ten also feed the home page's structured data.
 export const galleryImages: GalleryImage[] = [
   {
     id: 200,
@@ -40,18 +42,12 @@ export const galleryImages: GalleryImage[] = [
     focus: 0,
   },
   {
-    id: 3,
-    src: "/lovable-uploads/17d507de-ba3a-4058-abe3-c10f9cde1650.webp",
-    alt: "Sunset over the lagoon near Luxora Villa, Pereybere, North Mauritius",
-    altFr: "Coucher de soleil sur le lagon près de Luxora Villa, Pereybère, nord de l'île Maurice",
-    category: "exterior",
-  },
-  {
-    id: 201,
-    src: "/lovable-uploads/bedroom-balcony.webp",
-    alt: "Sunlit upstairs bedroom opening onto a private balcony at Luxora Villa",
-    altFr: "Chambre lumineuse à l'étage, ouverte sur un balcon privé, à Luxora Villa",
+    id: 203,
+    src: "/lovable-uploads/living-room-pool-view.webp",
+    alt: "Living room opening straight onto the private pool, Luxora Villa",
+    altFr: "Salon ouvrant directement sur la piscine privée, Luxora Villa",
     category: "interior",
+    pool: true,
   },
   {
     id: 202,
@@ -62,20 +58,19 @@ export const galleryImages: GalleryImage[] = [
     pool: true,
   },
   {
-    id: 205,
-    src: "/lovable-uploads/dining-palms.webp",
-    alt: "Outdoor dining table for six under the palms on the stone terrace at Luxora Villa",
-    altFr: "Table extérieure pour six sous les palmiers, sur la terrasse en pierre de Luxora Villa",
-    category: "exterior",
-    focus: 0.6,
+    id: 6,
+    src: "/lovable-uploads/dining-kitchen-open-plan.webp",
+    alt: "Glass dining table for six beside the fully equipped open plan kitchen at Luxora Villa",
+    altFr: "Table en verre pour six à côté de la cuisine ouverte entièrement équipée, Luxora Villa",
+    category: "interior",
   },
   {
-    id: 203,
-    src: "/lovable-uploads/living-room-pool-view.webp",
-    alt: "Living room opening straight onto the private pool, Luxora Villa",
-    altFr: "Salon ouvrant directement sur la piscine privée, Luxora Villa",
+    id: 7,
+    src: "/lovable-uploads/bathroom-jacuzzi.webp",
+    alt: "Bathroom with spa jacuzzi bath, twin basins and a handheld shower at Luxora Villa, Mauritius",
+    altFr:
+      "Salle de bain avec baignoire jacuzzi, double vasque et douchette, Luxora Villa, île Maurice",
     category: "interior",
-    pool: true,
   },
   {
     id: 100,
@@ -87,11 +82,26 @@ export const galleryImages: GalleryImage[] = [
     pool: true,
   },
   {
-    id: 215,
-    src: "/lovable-uploads/luxora-coaster.webp",
-    alt: "Wooden coasters printed with the Luxora name, on a glass table at Luxora Villa",
-    altFr: "Sous-verres en bois au nom de Luxora, sur une table en verre à Luxora Villa",
+    id: 205,
+    src: "/lovable-uploads/dining-palms.webp",
+    alt: "Outdoor dining table for six under the palms on the stone terrace at Luxora Villa",
+    altFr: "Table extérieure pour six sous les palmiers, sur la terrasse en pierre de Luxora Villa",
+    category: "exterior",
+    focus: 0.6,
+  },
+  {
+    id: 201,
+    src: "/lovable-uploads/bedroom-balcony.webp",
+    alt: "Sunlit upstairs bedroom opening onto a private balcony at Luxora Villa",
+    altFr: "Chambre lumineuse à l'étage, ouverte sur un balcon privé, à Luxora Villa",
     category: "interior",
+  },
+  {
+    id: 3,
+    src: "/lovable-uploads/17d507de-ba3a-4058-abe3-c10f9cde1650.webp",
+    alt: "Sunset over the lagoon near Luxora Villa, Pereybere, North Mauritius",
+    altFr: "Coucher de soleil sur le lagon près de Luxora Villa, Pereybère, nord de l'île Maurice",
+    category: "exterior",
   },
   {
     id: 12,
@@ -100,14 +110,6 @@ export const galleryImages: GalleryImage[] = [
     altFr: "Jardin tropical et espace piscine privée de Luxora Villa vus depuis le toit-terrasse",
     category: "exterior",
     pool: true,
-  },
-  // Practical rooms
-  {
-    id: 6,
-    src: "/lovable-uploads/dining-kitchen-open-plan.webp",
-    alt: "Glass dining table for six beside the fully equipped open plan kitchen at Luxora Villa",
-    altFr: "Table en verre pour six à côté de la cuisine ouverte entièrement équipée, Luxora Villa",
-    category: "interior",
   },
   {
     id: 207,
@@ -118,11 +120,10 @@ export const galleryImages: GalleryImage[] = [
     category: "interior",
   },
   {
-    id: 208,
-    src: "/lovable-uploads/kitchen-second.webp",
-    alt: "Second kitchen with kettle, air fryer, rice cooker and coffee machine, in addition to the main kitchen at Luxora Villa",
-    altFr:
-      "Seconde cuisine avec bouilloire, friteuse à air, cuiseur à riz et machine à café, en plus de la cuisine principale, Luxora Villa",
+    id: 206,
+    src: "/lovable-uploads/living-room-full.webp",
+    alt: "Living room with a corner sofa, Smart TV and dining table at Luxora Villa",
+    altFr: "Salon avec canapé d'angle, Smart TV et table à manger, Luxora Villa",
     category: "interior",
   },
   {
@@ -142,14 +143,6 @@ export const galleryImages: GalleryImage[] = [
     focus: 0.15,
   },
   {
-    id: 7,
-    src: "/lovable-uploads/bathroom-jacuzzi.webp",
-    alt: "Bathroom with spa jacuzzi bath, twin basins and a handheld shower at Luxora Villa, Mauritius",
-    altFr:
-      "Salle de bain avec baignoire jacuzzi, double vasque et douchette, Luxora Villa, île Maurice",
-    category: "interior",
-  },
-  {
     id: 209,
     src: "/lovable-uploads/bathroom-twin-vanity.webp",
     alt: "Bathroom with twin basins and a large mirror at Luxora Villa",
@@ -157,13 +150,13 @@ export const galleryImages: GalleryImage[] = [
     category: "interior",
   },
   {
-    id: 206,
-    src: "/lovable-uploads/living-room-full.webp",
-    alt: "Living room with a corner sofa, Smart TV and dining table at Luxora Villa",
-    altFr: "Salon avec canapé d'angle, Smart TV et table à manger, Luxora Villa",
+    id: 208,
+    src: "/lovable-uploads/kitchen-second.webp",
+    alt: "Second kitchen with kettle, air fryer, rice cooker and coffee machine, in addition to the main kitchen at Luxora Villa",
+    altFr:
+      "Seconde cuisine avec bouilloire, friteuse à air, cuiseur à riz et machine à café, en plus de la cuisine principale, Luxora Villa",
     category: "interior",
   },
-  // Second angles
   {
     id: 101,
     src: "/lovable-uploads/villa-pool-exterior.webp",
@@ -202,6 +195,13 @@ export const galleryImages: GalleryImage[] = [
     alt: "Mountain view close to Luxora Villa in the north of Mauritius",
     altFr: "Vue sur la montagne près de Luxora Villa, dans le nord de l'île Maurice",
     category: "exterior",
+  },
+  {
+    id: 215,
+    src: "/lovable-uploads/luxora-coaster.webp",
+    alt: "Wooden coasters printed with the Luxora name, on a glass table at Luxora Villa",
+    altFr: "Sous-verres en bois au nom de Luxora, sur une table en verre à Luxora Villa",
+    category: "interior",
   },
   {
     id: 213,
