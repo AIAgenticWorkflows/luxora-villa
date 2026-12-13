@@ -58,8 +58,8 @@ function Page() {
           <h3>{t("Cookies and analytics", "Cookies et statistiques")}</h3>
           <p>
             {t(
-              "This website uses cookies only with your consent. We use Google Analytics and Google Ads to understand which pages are useful and how visitors get in touch with us (for example a tap on WhatsApp or a quote request), without recording what you write. Our hosting also counts visits anonymously, without cookies. You can change your choice at any time from the cookie banner.",
-              "Ce site utilise des cookies uniquement avec votre accord. Nous utilisons Google Analytics et Google Ads pour comprendre quelles pages sont utiles et comment les visiteurs nous contactent (par exemple un clic sur WhatsApp ou une demande de devis), sans enregistrer ce que vous écrivez. Notre hébergeur compte aussi les visites de manière anonyme, sans cookies. Vous pouvez modifier votre choix à tout moment depuis la bannière de cookies.",
+              "This website uses cookies only with your consent. We use Google Analytics and Google Ads to understand which pages are useful and how visitors get in touch with us (for example a tap on WhatsApp or a quote request), without recording what you write. We also count visits and contact taps anonymously with Umami, which uses no cookies and stores no personal data. You can change your choice at any time from the cookie banner.",
+              "Ce site utilise des cookies uniquement avec votre accord. Nous utilisons Google Analytics et Google Ads pour comprendre quelles pages sont utiles et comment les visiteurs nous contactent (par exemple un clic sur WhatsApp ou une demande de devis), sans enregistrer ce que vous écrivez. Nous comptons aussi les visites et les prises de contact de manière anonyme avec Umami, qui n'utilise aucun cookie et ne conserve aucune donnée personnelle. Vous pouvez modifier votre choix à tout moment depuis la bannière de cookies.",
             )}
           </p>
           <h3>{t("Keeping and deleting your details", "Conservation et suppression")}</h3>

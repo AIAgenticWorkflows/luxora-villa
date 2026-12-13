@@ -197,6 +197,11 @@ export const Route = createRootRoute({
 // Google Analytics 4 property for www.luxoravilla.com (visitors, pages, sources, leads).
 // Set the "G-..." measurement ID here; the env variable only overrides it for testing.
 const GA4_ID = (import.meta.env.VITE_GA4_MEASUREMENT_ID as string | undefined) || "G-01WZDYQQM2";
+// Umami Cloud (cookieless, free Hobby plan): counts every visit and lead, including visitors
+// who ignore or decline the cookie strip. Website ID from cloud.umami.is; empty = off.
+const UMAMI_WEBSITE_ID =
+  (import.meta.env.VITE_UMAMI_WEBSITE_ID as string | undefined) ||
+  "9f383ba9-a99f-4c55-8114-e9cc6e065684";
 // Google Ads conversion action "WhatsApp click" (account Luxora Villa, created 7 Nov 2026)
 const ADS_WHATSAPP_CONVERSION = "AW-18356059301/kAipCNGq7bMdEKX57LBE";
 
@@ -274,13 +279,52 @@ function RootShell({ children }: { children: ReactNode }) {
                 var sent = {};
                 function onGuide() { return window.location.pathname.indexOf('/guide') !== -1; }
                 function lang() { return window.location.pathname.indexOf('/fr') === 0 ? 'fr' : 'en'; }
+                // Cookieless copy of each event for Umami, which counts every visitor
+                // (no cookies, no personal data, so it needs no consent).
+                var UMAMI_NAMES = {
+                  lead_whatsapp: 'Lead: WhatsApp',
+                  lead_quote_form: 'Lead: Quote form',
+                  lead_calendar_request: 'Lead: Calendar request',
+                  lead_free_dates: 'Lead: Free dates offer',
+                  lead_phone: 'Lead: Phone call',
+                  lead_email: 'Lead: Email',
+                  lead_booking_com: 'Lead: Booking.com',
+                  check_dates_click: 'Check dates tap',
+                  select_dates: 'Dates picked in calendar'
+                };
+                var umamiQueue = [];
+                function toUmami(name, data) {
+                  var label = UMAMI_NAMES[name];
+                  if (!label) return;
+                  if (window.umami && window.umami.track) {
+                    try { window.umami.track(label, data); } catch (e) {}
+                  } else if (umamiQueue.length < 20) {
+                    umamiQueue.push([label, data]);
+                  }
+                }
+                // Send anything tapped before the Umami script finished loading.
+                var tries = 0;
+                var flush = setInterval(function () {
+                  tries++;
+                  if (window.umami && window.umami.track) {
+                    while (umamiQueue.length) {
+                      var q = umamiQueue.shift();
+                      try { window.umami.track(q[0], q[1]); } catch (e) {}
+                    }
+                    clearInterval(flush);
+                  } else if (tries > 30) {
+                    clearInterval(flush);
+                  }
+                }, 1000);
                 window.luxoraTrack = function (name, params) {
                   if (onGuide()) return;
-                  try {
-                    var p = params || {};
-                    p.site_language = lang();
-                    gtag('event', name, p);
-                  } catch (e) {}
+                  var p = params || {};
+                  p.site_language = lang();
+                  try { gtag('event', name, p); } catch (e) {}
+                  var u = { language: p.site_language };
+                  if (p.lead_from) u.where = p.lead_from;
+                  if (p.nights) u.nights = p.nights;
+                  toUmami(name, u);
                 };
                 window.luxoraLead = function (method, from) {
                   if (onGuide()) return;
@@ -330,6 +374,14 @@ function RootShell({ children }: { children: ReactNode }) {
             `,
           }}
         />
+        {UMAMI_WEBSITE_ID && (
+          <script
+            defer
+            src="https://cloud.umami.is/script.js"
+            data-website-id={UMAMI_WEBSITE_ID}
+            data-domains="www.luxoravilla.com,luxoravilla.com"
+          />
+        )}
         <HeadContent />
       </head>
       <body>
