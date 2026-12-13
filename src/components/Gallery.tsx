@@ -135,8 +135,8 @@ export default function Gallery({ preview = false }: { preview?: boolean }) {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Photo viewer"
-          className="fixed inset-0 z-[100] bg-black/90 flex items-center justify-center p-4 animate-lightbox-fade"
+          aria-label={t("Photo viewer", "Visionneuse de photos")}
+          className="fixed inset-0 z-[100] bg-neutral-950 flex flex-col animate-lightbox-fade"
           onClick={() => setLightbox(null)}
           onTouchStart={(e) => {
             touchStartX.current = e.touches[0].clientX;
@@ -151,45 +151,72 @@ export default function Gallery({ preview = false }: { preview?: boolean }) {
             }
           }}
         >
-          <button
-            onClick={() => setLightbox(null)}
-            className="absolute top-4 right-4 z-10 text-white/80 hover:text-white text-3xl leading-none p-2 transition-colors"
-            aria-label="Close"
-          >
-            ×
-          </button>
-          <div className="absolute top-4 left-1/2 -translate-x-1/2 text-white/70 text-sm tracking-widest">
-            {lightbox + 1} / {images.length}
+          <div className="flex items-center justify-between px-4 sm:px-6 h-14 shrink-0">
+            <span className="text-white/70 text-sm tracking-widest tabular-nums">
+              {lightbox + 1} / {images.length}
+            </span>
+            <button
+              onClick={() => setLightbox(null)}
+              className="text-white/80 hover:text-white text-3xl leading-none p-2 -mr-2 transition-colors"
+              aria-label={t("Close", "Fermer")}
+            >
+              ×
+            </button>
           </div>
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              goPrev();
-            }}
-            className="absolute left-2 sm:left-6 z-10 text-white/80 hover:text-white text-4xl p-3 transition-all hover:scale-110"
-            aria-label="Previous image"
-          >
-            ‹
-          </button>
-          <img
-            key={images[lightbox].id}
-            src={images[lightbox].src}
-            alt={t(images[lightbox].alt, images[lightbox].altFr ?? images[lightbox].alt)}
-            className={`max-h-[85vh] max-w-full object-contain rounded ${
-              slideDir === "right" ? "animate-slide-from-right" : "animate-slide-from-left"
-            }`}
-            onClick={(e) => e.stopPropagation()}
-          />
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              goNext();
-            }}
-            className="absolute right-2 sm:right-6 z-10 text-white/80 hover:text-white text-4xl p-3 transition-all hover:scale-110"
-            aria-label="Next image"
-          >
-            ›
-          </button>
+
+          {/* Every photo opens in the same frame, whatever its shape: the photo is shown whole,
+              and a soft, blurred copy of it fills the rest of the frame. */}
+          <div className="relative flex-1 min-h-0 flex items-center justify-center sm:px-20">
+            <div
+              key={images[lightbox].id}
+              className={`relative w-full aspect-[4/5] max-h-full sm:aspect-auto sm:h-full max-w-6xl overflow-hidden sm:rounded-lg bg-neutral-900 ${
+                slideDir === "right" ? "animate-slide-from-right" : "animate-slide-from-left"
+              }`}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <img
+                src={thumb(images[lightbox].src, 400)}
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-50"
+              />
+              <img
+                src={images[lightbox].src}
+                alt={t(images[lightbox].alt, images[lightbox].altFr ?? images[lightbox].alt)}
+                className="relative w-full h-full object-contain"
+              />
+            </div>
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                goPrev();
+              }}
+              className="absolute left-2 sm:left-5 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-black/40 text-white/90 hover:bg-black/60 hover:text-white text-3xl leading-none pb-1 transition"
+              aria-label={t("Previous photo", "Photo précédente")}
+            >
+              ‹
+            </button>
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                goNext();
+              }}
+              className="absolute right-2 sm:right-5 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-black/40 text-white/90 hover:bg-black/60 hover:text-white text-3xl leading-none pb-1 transition"
+              aria-label={t("Next photo", "Photo suivante")}
+            >
+              ›
+            </button>
+          </div>
+
+          <p className="shrink-0 px-6 py-4 sm:py-5 min-h-[4.5rem] text-center text-sm text-white/75 max-w-3xl mx-auto">
+            {t(images[lightbox].alt, images[lightbox].altFr ?? images[lightbox].alt)}
+          </p>
+
+          {/* Load the next and previous photos ahead, so moving through the gallery is instant. */}
+          <div className="hidden" aria-hidden="true">
+            <img src={images[(lightbox + 1) % images.length].src} alt="" />
+            <img src={images[(lightbox - 1 + images.length) % images.length].src} alt="" />
+          </div>
         </div>
       )}
     </section>
