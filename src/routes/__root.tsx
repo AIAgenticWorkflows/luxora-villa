@@ -196,7 +196,7 @@ export const Route = createRootRoute({
 
 // Google Analytics 4 property for www.luxoravilla.com (visitors, pages, sources, leads).
 // Set the "G-..." measurement ID here; the env variable only overrides it for testing.
-const GA4_ID = (import.meta.env.VITE_GA4_MEASUREMENT_ID as string | undefined) || "";
+const GA4_ID = (import.meta.env.VITE_GA4_MEASUREMENT_ID as string | undefined) || "G-01WZDYQQM2";
 // Google Ads conversion action "WhatsApp click" (account Luxora Villa, created 7 Nov 2026)
 const ADS_WHATSAPP_CONVERSION = "AW-18356059301/kAipCNGq7bMdEKX57LBE";
 
