@@ -270,23 +270,7 @@ function Viewer({
               className="flex-none w-full h-full flex items-center justify-center sm:px-20"
               aria-hidden={img !== current}
             >
-              <div
-                className="relative w-full aspect-[4/5] max-h-full sm:aspect-auto sm:h-full max-w-6xl overflow-hidden sm:rounded-lg bg-neutral-900"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <img
-                  src={thumb(img.src, 400)}
-                  alt=""
-                  aria-hidden="true"
-                  className="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-50"
-                />
-                <img
-                  src={img.src}
-                  alt={caption(img)}
-                  draggable={false}
-                  className="relative w-full h-full object-contain select-none"
-                />
-              </div>
+              <Frame img={img} alt={caption(img)} />
             </div>
           ))}
         </div>
@@ -342,6 +326,67 @@ function Viewer({
           </button>
         ))}
       </div>
+    </div>
+  );
+}
+
+/**
+ * A photo may be trimmed by up to this share to fill the frame edge to edge; beyond that it is shown whole.
+ * The wide desktop frame allows more (so the two panoramic photos fill it); the square phone frame allows
+ * little, so photos stay whole on a small screen.
+ */
+const MAX_TRIM_WIDE = 0.39;
+const MAX_TRIM_SQUARE = 0.2;
+
+/**
+ * The viewer's frame: the same box for every photo (4:3 on desktop, square on phones). A photo close to the
+ * frame's shape fills it edge to edge, trimmed around its `focus`; a photo of a very different shape
+ * (a tall photo on desktop, a landscape one on a phone) is shown whole over a soft blurred copy of itself.
+ */
+function Frame({ img, alt }: { img: GalleryImage; alt: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [fill, setFill] = useState(false);
+  const [ratio, setRatio] = useState<number | null>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || ratio === null) return;
+    const update = () => {
+      const frame = el.clientWidth / el.clientHeight;
+      if (!frame) return;
+      const trim = 1 - Math.min(frame, ratio) / Math.max(frame, ratio);
+      setFill(trim <= (frame >= 1.2 ? MAX_TRIM_WIDE : MAX_TRIM_SQUARE));
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [ratio]);
+
+  const focus = `${(img.focus ?? 0.5) * 100}%`;
+  return (
+    <div
+      ref={ref}
+      className="relative w-full aspect-square max-h-full sm:w-auto sm:h-full sm:max-w-full sm:aspect-[4/3] overflow-hidden sm:rounded-lg bg-neutral-900"
+      onClick={(e) => e.stopPropagation()}
+    >
+      <img
+        src={thumb(img.src, 400)}
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-50"
+      />
+      <img
+        src={img.src}
+        alt={alt}
+        draggable={false}
+        ref={(el) => {
+          if (el?.complete && el.naturalHeight) setRatio(el.naturalWidth / el.naturalHeight);
+        }}
+        onLoad={(e) => setRatio(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight)}
+        style={fill ? { objectPosition: `${focus} ${focus}` } : undefined}
+        className={`relative w-full h-full select-none ${fill ? "object-cover" : "object-contain"} ${ratio === null ? "opacity-0" : "opacity-100"} transition-opacity duration-200`}
+      />
     </div>
   );
 }
