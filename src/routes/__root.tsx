@@ -199,7 +199,9 @@ export const Route = createRootRoute({
 const GA4_ID = (import.meta.env.VITE_GA4_MEASUREMENT_ID as string | undefined) || "G-01WZDYQQM2";
 // Umami Cloud (cookieless, free Hobby plan): counts every visit and lead, including visitors
 // who ignore or decline the cookie strip. Website ID from cloud.umami.is; empty = off.
-const UMAMI_WEBSITE_ID = (import.meta.env.VITE_UMAMI_WEBSITE_ID as string | undefined) || "";
+const UMAMI_WEBSITE_ID =
+  (import.meta.env.VITE_UMAMI_WEBSITE_ID as string | undefined) ||
+  "9f383ba9-a99f-4c55-8114-e9cc6e065684";
 // Google Ads conversion action "WhatsApp click" (account Luxora Villa, created 7 Nov 2026)
 const ADS_WHATSAPP_CONVERSION = "AW-18356059301/kAipCNGq7bMdEKX57LBE";
 
