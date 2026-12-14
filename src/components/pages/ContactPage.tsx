@@ -33,7 +33,7 @@ export default function ContactPage() {
               </p>
             </div>
             <div className="lg:col-span-3 lg:row-span-2">
-              <QuoteForm hideRates />
+              <QuoteForm />
             </div>
             <div className="lg:col-span-2">
               <dl className="space-y-4 text-sm">
