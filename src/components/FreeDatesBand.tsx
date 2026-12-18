@@ -23,15 +23,10 @@ type PromoWindow = {
 type BookedRange = { start: string; end: string };
 
 const WINDOWS: PromoWindow[] = [
-  { id: "dec1", start: "2026-12-01", end: "2026-12-11" },
-  {
-    id: "dec20",
-    start: "2026-12-20",
-    end: "2026-12-26",
-    en: "Christmas, 20 to 26 Dec",
-    fr: "Noël, du 20 au 26 déc.",
-  },
-  { id: "jan8", start: "2027-01-08", end: "2027-02-01", openEnd: true },
+  { id: "dec20", start: "2026-12-20", end: "2026-12-26" },
+  // Summer season through to April. Booked nights are cut out automatically, so this
+  // shows as separate cards (e.g. 11 Jan to 4 Feb, 9 Feb to 18 Mar, from 23 Mar).
+  { id: "summer", start: "2027-01-08", end: "2027-04-30", openEnd: true },
 ];
 
 /** Bookings to hide even before the live calendar loads. */
@@ -195,7 +190,7 @@ export default function FreeDatesBand() {
               {t("Still available this season", "Encore disponible cette saison")}
             </p>
             <h2 className="font-serif text-xl sm:text-2xl font-bold leading-snug">
-              {t("Available for Christmas and January", "Disponible pour Noël et janvier")}
+              {t("Next free dates at the villa", "Prochaines dates libres à la villa")}
             </h2>
             <p className="text-sm text-gray-300 mt-1">
               {t(
@@ -204,7 +199,7 @@ export default function FreeDatesBand() {
               )}
             </p>
           </div>
-          <ul className="lg:w-2/3 grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <ul className="lg:w-2/3 grid grid-cols-1 sm:grid-cols-2 gap-3">
             {periods.map((p) => {
               const msg =
                 lang === "fr"
