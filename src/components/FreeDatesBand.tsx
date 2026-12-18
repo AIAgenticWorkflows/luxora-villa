@@ -190,7 +190,7 @@ export default function FreeDatesBand() {
               {t("Still available this season", "Encore disponible cette saison")}
             </p>
             <h2 className="font-serif text-xl sm:text-2xl font-bold leading-snug">
-              {t("Next free dates at the villa", "Prochaines dates libres à la villa")}
+              {t("Next available dates at the villa", "Prochaines dates disponibles à la villa")}
             </h2>
             <p className="text-sm text-gray-300 mt-1">
               {t(
