@@ -82,6 +82,17 @@ export default function BlogPostPage({ post }: { post: BlogPostType }) {
                 return (
                   <p key={i} className="text-gray-700 leading-relaxed mb-5">
                     {blockText}
+                    {block.link && (
+                      <>
+                        {" "}
+                        <Link
+                          to={localize(block.link.to) as any}
+                          className="text-luxury-blue underline"
+                        >
+                          {lang === "fr" ? block.link.labelFr : block.link.label}
+                        </Link>
+                      </>
+                    )}
                   </p>
                 );
               if (block.type === "h2")

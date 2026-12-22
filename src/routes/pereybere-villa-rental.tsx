@@ -1,10 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import PereyberePage from "@/components/pages/PereyberePage";
 import { landingHead } from "@/components/LandingPage";
+import { villaPageJsonLd } from "@/data/villa-jsonld";
 
-const TITLE = "Villa Rental in Pereybere, Mauritius | Private Pool, Sleeps 6 | Luxora Villa";
+const TITLE = "Villa in Pereybere with Private Pool, Sleeps 6 | Luxora Villa";
 const DESCRIPTION =
-  "Rent a private villa in Pereybere, North Mauritius: 3 bedrooms, private pool, jacuzzi and rooftop terrace, 6 minutes from Pereybere Beach and 8 from Grand Baie. Book direct with the owner.";
+  "Rent a whole villa in Pereybere, North Mauritius: 3 bedrooms, private pool, jacuzzi and rooftop terrace, 7 minutes' drive from Pereybere Beach. Rated 9.2/10. Book direct with the owner.";
 
 export const Route = createFileRoute("/pereybere-villa-rental")({
   component: PereyberePage,
@@ -13,7 +14,16 @@ export const Route = createFileRoute("/pereybere-villa-rental")({
       path: "/pereybere-villa-rental",
       title: TITLE,
       description: DESCRIPTION,
-      breadcrumb: "Villa rental in Pereybere",
-      image: "https://www.luxoravilla.com/lovable-uploads/17d507de-ba3a-4058-abe3-c10f9cde1650.webp",
+      breadcrumb: "Villa in Pereybere",
+      image: "https://www.luxoravilla.com/lovable-uploads/villa-garden-balcony-og.jpg",
+      extraJsonLd: [
+        villaPageJsonLd({
+          path: "/pereybere-villa-rental",
+          name: TITLE,
+          description: DESCRIPTION,
+          lang: "en",
+          dateModified: "2026-12-22",
+        }),
+      ],
     }),
 });

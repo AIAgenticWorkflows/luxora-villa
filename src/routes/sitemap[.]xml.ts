@@ -10,7 +10,9 @@ export const Route = createFileRoute("/sitemap.xml")({
         const { blogPosts } = await import("@/data/blogData");
 
         // Each article exists in English (/blog/...) and French (/fr/blog/...).
-        const blogAlt = (path: string) => `    <xhtml:link rel="alternate" hreflang="en" href="${BASE_URL}${path}" />
+        const blogAlt = (
+          path: string,
+        ) => `    <xhtml:link rel="alternate" hreflang="en" href="${BASE_URL}${path}" />
     <xhtml:link rel="alternate" hreflang="fr" href="${BASE_URL}/fr${path}" />
     <xhtml:link rel="alternate" hreflang="x-default" href="${BASE_URL}${path}" />`;
         const blogUrls = blogPosts
@@ -27,6 +29,8 @@ ${blogAlt(path)}
             );
           })
           .join("\n");
+        // Pages whose content changed recently, so Google knows to come back.
+        const lastmod: Record<string, string> = { "/pereybere-villa-rental": "2026-12-22" };
         const staticPages = [
           ["/pereybere-villa-rental", "0.9"],
           ["/grand-baie-villa-with-private-pool", "0.9"],
@@ -45,7 +49,7 @@ ${blogAlt(path)}
     <xhtml:link rel="alternate" hreflang="x-default" href="${BASE_URL}${path}" />`;
             return [path, `/fr${path}`].map(
               (p) => `  <url>
-    <loc>${BASE_URL}${p}</loc>
+    <loc>${BASE_URL}${p}</loc>${lastmod[path] ? `\n    <lastmod>${lastmod[path]}</lastmod>` : ""}
     <changefreq>monthly</changefreq>
     <priority>${priority}</priority>
 ${alt}
