@@ -1,4 +1,5 @@
 import type { BlogPost } from "@/data/blogData";
+import { absoluteImage } from "@/lib/blog-image";
 
 export const SITE_URL = "https://www.luxoravilla.com";
 const LOGO = `${SITE_URL}/lovable-uploads/06ef031e-998e-41b5-a951-2c8ba14df591.webp`;
@@ -114,7 +115,7 @@ export function blogIndexHead(lang: Lang, posts: BlogIndexEntry[]) {
               datePublished: p.datePublished,
               dateModified: p.dateUpdated,
               url: `${SITE_URL}${blogPath(lang, p.slug)}`,
-              image: `${SITE_URL}${p.image}`,
+              image: absoluteImage(p.image),
               author: { "@type": "Organization", name: "Luxora Villa" },
             };
           }),
@@ -135,7 +136,7 @@ export function blogPostHead(post: BlogPost | undefined, lang: Lang) {
   }
   const { title, description } = postText(post, lang);
   const url = `${SITE_URL}${blogPath(lang, post.slug)}`;
-  const img = `${SITE_URL}${post.image}`;
+  const img = absoluteImage(post.image);
   const home = lang === "fr" ? `${SITE_URL}/fr` : `${SITE_URL}/`;
   const faq = (post.faq ?? []).map((f) => ({
     q: (lang === "fr" && f.qFr) || f.q,

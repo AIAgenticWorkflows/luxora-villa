@@ -106,6 +106,25 @@ export function villaJsonLd(lang: "en" | "fr") {
   };
 }
 
+/** The walkthrough video on the home page, one recording per language. */
+export function videoJsonLd(lang: "en" | "fr") {
+  const fr = lang === "fr";
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: fr ? "Visite vidéo de Luxora Villa, Pereybère" : "Video tour of Luxora Villa, Pereybere",
+    description: fr
+      ? "Visite guidée en 30 secondes de Luxora Villa, une villa de 3 chambres avec piscine privée à Pereybère, Île Maurice."
+      : "A 30-second guided tour of Luxora Villa, a 3-bedroom villa with a private pool in Pereybere, Mauritius.",
+    thumbnailUrl: `${SITE_URL}/videos/walkthrough-${lang}.webp`,
+    contentUrl: `${SITE_URL}/videos/walkthrough-${lang}.mp4`,
+    uploadDate: "2026-12-10T00:00:00+04:00",
+    duration: "PT28S",
+    inLanguage: lang,
+    about: { "@id": VILLA_ID },
+  };
+}
+
 /** A page about the villa, linked to the full description on the home page by its id. */
 export function villaPageJsonLd(opts: {
   path: string;

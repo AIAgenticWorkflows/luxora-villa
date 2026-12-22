@@ -101,7 +101,7 @@ export default function ExploreNorth() {
               "La chapelle au toit rouge de Notre-Dame Auxiliatrice, face au Coin de Mire. Magnifique au coucher du soleil.",
             ),
             dist: "3.1 km",
-            time: min(6),
+            time: min(8),
             q: "Notre-Dame Auxiliatrice de Cap Malheureux",
           },
           {
@@ -248,7 +248,7 @@ export default function ExploreNorth() {
                 rel="noopener noreferrer"
                 className="flex items-start gap-4 bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition h-full"
               >
-                <div className="shrink-0 bg-luxury-gold rounded-full p-2.5 text-white">
+                <div className="shrink-0 bg-luxury-gold rounded-full p-2.5 text-luxury-dark">
                   <tab.icon size={18} />
                 </div>
                 <div className="min-w-0 flex-1">

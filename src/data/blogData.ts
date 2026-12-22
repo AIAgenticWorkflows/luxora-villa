@@ -34,8 +34,8 @@ export type BlogPost = {
 export const blogPosts: BlogPost[] = [
   {
     slug: "renting-a-villa-in-mauritius-guide",
-    title: "Renting a Villa in Mauritius: What's Included, Costs and Tips (2026)",
-    titleFr: "Louer une villa à l'Île Maurice : ce qui est inclus, prix et conseils (2026)",
+    title: "Renting a Villa in Mauritius: What's Included, Costs and Tips",
+    titleFr: "Louer une villa à l'Île Maurice : ce qui est inclus, prix et conseils",
     description:
       "Renting a villa in Mauritius? What is included, whether housekeeping and a cook come with it, what a two-week stay costs, and how to choose the right area.",
     descriptionFr:
@@ -254,6 +254,41 @@ export const blogPosts: BlogPost[] = [
     ],
   },
   {
+    slug: "grand-baie-or-pereybere",
+    title: "Grand Baie or Pereybere: Where to Stay in North Mauritius",
+    titleFr: "Grand Baie ou Pereybère : où loger dans le nord de l'Île Maurice",
+    description: "Grand Baie or Pereybere? Beaches, restaurants, nightlife, families and getting around compared, to help you choose where to stay in the north of Mauritius.",
+    descriptionFr: "Grand Baie ou Pereybère ? Plages, restaurants, vie nocturne, familles et transports comparés pour choisir où loger dans le nord de l'Île Maurice.",
+    excerpt: "One is lively, the other has the better beach, and they are minutes apart. Here is how to choose your base in the north.",
+    excerptFr: "L'un est animé, l'autre a la plus belle plage pour nager, et quelques minutes les séparent. Voici comment choisir.",
+    category: "Travel planning",
+    categoryFr: "Planification",
+    readingMinutes: 3,
+    datePublished: "2026-12-22",
+    dateUpdated: "2026-12-22",
+    image: "/lovable-uploads/dining-pool-villa.webp",
+    imageAlt: "Private pool and palms at Luxora Villa in Pereybere, near Grand Baie",
+    imageAltFr: "Piscine privée et palmiers à Luxora Villa, à Pereybère, près de Grand Baie",
+    body: [
+      { type: "p", text: "Choose Grand Baie if you want restaurants, shops and nightlife on foot. Choose Pereybere if you want a better beach for swimming and quieter evenings. The two are next to each other on the north coast of Mauritius, so whichever you pick, the other is a few minutes away by car.", textFr: "Choisissez Grand Baie pour avoir restaurants, boutiques et vie nocturne à pied. Choisissez Pereybère pour une plage plus agréable pour nager et des soirées plus calmes. Les deux sont voisins sur la côte nord de l'Île Maurice : quel que soit votre choix, l'autre est à quelques minutes en voiture." },
+      { type: "h2", text: "Grand Baie: the lively choice", textFr: "Grand Baie : le choix animé" },
+      { type: "p", text: "Grand Baie was a fishing village and is now the busiest resort town in the north. It has the widest choice of restaurants, the shops of Sunset Boulevard, La Croisette mall, a large supermarket, and the island's best-known nightlife. Catamaran, diving and fishing trips leave from the bay.", textFr: "Ancien village de pêcheurs, Grand Baie est aujourd'hui la station la plus fréquentée du nord. On y trouve le plus grand choix de restaurants, les boutiques de Sunset Boulevard, le centre commercial La Croisette, un grand supermarché et la vie nocturne la plus connue de l'île. Les sorties en catamaran, la plongée et la pêche partent de la baie." },
+      { type: "p", text: "The drawback is the beach in the bay itself: many boats are moored there, so it is better for the view than for a long swim. La Cuvette, a small cove at the edge of town, is the better place to get in the water.", textFr: "Son point faible est la plage de la baie : de nombreux bateaux y sont amarrés, elle vaut donc plus pour la vue que pour nager longtemps. La Cuvette, une petite crique à la sortie de la ville, est préférable pour se baigner." },
+      { type: "h2", text: "Pereybere: the beach choice", textFr: "Pereybère : le choix de la plage" },
+      { type: "p", text: "Pereybere is the smaller village just north of Grand Baie. Its beach is a cove of white sand with a protected swimming area, popular with Mauritian families. There are restaurants along the coast road and snack stalls by the beach, and evenings are calmer than in Grand Baie. Weekends and public holidays are busy, so go early on those days.", textFr: "Pereybère est le village plus petit situé juste au nord de Grand Baie. Sa plage est une crique de sable blanc avec une zone de baignade protégée, appréciée des familles mauriciennes. Il y a des restaurants le long de la route côtière et des stands près de la plage, et les soirées sont plus calmes qu'à Grand Baie. Les week-ends et jours fériés sont animés : ces jours-là, venez tôt.", link: { to: "/blog/pereybere-beach-guide", label: "Read our Pereybere Beach guide", labelFr: "Lire notre guide de la plage de Pereybère" } },
+      { type: "h2", text: "Which one suits you?", textFr: "Lequel vous convient ?" },
+      { type: "ul", items: ["First visit, and you want to walk to dinner and shops: Grand Baie.", "Young children who want calm water: Pereybere.", "Friends who want to go out at night: Grand Baie.", "A quiet week with beach mornings: Pereybere.", "Boat trips every other day: either one, as the boats leave from Grand Baie and Pereybere is close by."], itemsFr: ["Premier séjour, avec restaurants et boutiques à pied : Grand Baie.", "Jeunes enfants et eau calme : Pereybère.", "Entre amis, pour sortir le soir : Grand Baie.", "Une semaine au calme avec la plage le matin : Pereybère.", "Des sorties en mer régulières : l'un ou l'autre, car les bateaux partent de Grand Baie et Pereybère est tout proche."] },
+      { type: "h2", text: "Do you need a car?", textFr: "Faut-il une voiture ?" },
+      { type: "p", text: "In the centre of either place you can manage on foot, with taxis for the rest. If you stay inland, or want to see the rest of the island, a car makes life much easier. Driving is on the left.", textFr: "Au centre de l'un ou de l'autre, on se débrouille à pied, avec des taxis pour le reste. Si vous logez dans les terres ou voulez découvrir le reste de l'île, une voiture simplifie beaucoup la vie. On roule à gauche.", link: { to: "/blog/getting-around-mauritius", label: "How to get around Mauritius", labelFr: "Comment se déplacer à l'Île Maurice" } },
+      { type: "h2", text: "Staying between the two", textFr: "Loger entre les deux" },
+      { type: "p", text: "Luxora Villa, our own 3-bedroom villa with a private pool, is in a quiet lane in Pereybere, inland from the coast. Pereybere Beach is about 7 minutes away by car and Grand Baie's public beach about 9 minutes. You need a car or taxi for the beach, and in exchange you get your own pool, garden and rooftop, with nobody else on site.", textFr: "Luxora Villa, notre villa de 3 chambres avec piscine privée, se trouve dans une rue calme de Pereybère, en retrait de la côte. La plage de Pereybère est à environ 7 minutes en voiture et la plage publique de Grand Baie à environ 9 minutes. Il faut une voiture ou un taxi pour aller à la plage ; en échange, vous avez votre piscine, votre jardin et votre toit-terrasse, sans personne d'autre sur place.", link: { to: "/pereybere-villa-rental", label: "See our villa in Pereybere", labelFr: "Voir notre villa à Pereybère" } },
+    ],
+    faq: [
+      { q: "Is Pereybere quieter than Grand Baie?", a: "Yes. Pereybere is a smaller village with calmer evenings. Its beach gets busy at weekends and on public holidays.", qFr: "Pereybère est-il plus calme que Grand Baie ?", aFr: "Oui. Pereybère est un village plus petit, avec des soirées plus calmes. Sa plage est animée le week-end et les jours fériés." },
+      { q: "Which has the better beach, Grand Baie or Pereybere?", a: "Pereybere is better for swimming, with a protected swimming area. Grand Baie's main beach looks onto a bay full of moored boats; La Cuvette is the town's better swimming spot.", qFr: "Quelle plage choisir, Grand Baie ou Pereybère ?", aFr: "Pereybère est préférable pour nager, avec une zone de baignade protégée. La plage principale de Grand Baie donne sur une baie remplie de bateaux ; La Cuvette y est le meilleur endroit pour se baigner." },
+    ],
+  },
+  {
     slug: "villa-or-hotel-in-mauritius",
     title: "Villa or Hotel in Mauritius? An Honest Comparison",
     titleFr: "Villa ou hôtel à l'Île Maurice ? Le comparatif honnête",
@@ -329,8 +364,8 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "things-to-do-in-grand-baie-mauritius",
-    title: "25 Best Things to Do in Grand Baie, Mauritius (2026 Guide)",
-    titleFr: "25 meilleures choses à faire à Grand Baie, Île Maurice (Guide 2026)",
+    title: "25 Best Things to Do in Grand Baie, Mauritius",
+    titleFr: "25 meilleures choses à faire à Grand Baie, Île Maurice",
     description:
       "The complete local guide to Grand Baie: beaches, snorkelling, boat trips, restaurants, nightlife and family days out in the north of Mauritius.",
     descriptionFr:
@@ -362,7 +397,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "The bay itself is calm and shallow, which is why families come back year after year. La Cuvette is the prettiest public beach in Grand Baie, tucked between two headlands with soft sand and shady casuarina trees. Pereybere Public Beach, six minutes by car from Luxora Villa, has better swimming and snorkelling right off the sand. Mont Choisy, ten minutes south, is the longest beach in the north and perfect for a sunset walk.",
+        text: "The bay itself is calm and shallow, which is why families come back year after year. La Cuvette is the prettiest public beach in Grand Baie, tucked between two headlands with soft sand and shady casuarina trees. Pereybere Public Beach, seven minutes by car from Luxora Villa, has better swimming and snorkelling right off the sand. Mont Choisy, ten minutes south, is the longest beach in the north and perfect for a sunset walk.",
         textFr:
           "La baie elle-même est calme et peu profonde, c'est pourquoi les familles y reviennent année après année. La Cuvette est la plus jolie plage publique de Grand Baie, nichée entre deux falaises de sable fin sous les filaos. La plage publique de Pereybère, à 6 minutes en voiture de Luxora Villa, offre une baignade et un snorkeling d'exception. Mont Choisy, à 10 minutes au sud, est la plus longue plage du nord et se prête magnifiquement à une promenade au coucher du soleil.",
       },

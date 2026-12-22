@@ -1,8 +1,10 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useLang } from "@/i18n/LanguageContext";
 import { WHATSAPP_NUMBER, WHATSAPP_DISPLAY } from "./WhatsAppButton";
 import { MIN_NIGHTS, addDaysIso } from "@/data/stay";
 import { trackLead } from "@/lib/track";
+import type { BookedRange } from "@/lib/booked-ranges";
+import { Link } from "@tanstack/react-router";
 
 /**
  * Request-a-quote form. No backend: on submit it opens WhatsApp with a
@@ -10,13 +12,32 @@ import { trackLead } from "@/lib/track";
  * personalised quote for the chosen dates.
  */
 export default function QuoteForm({ compact = false }: { compact?: boolean }) {
-  const { t, lang } = useLang();
+  const { t, lang, localize } = useLang();
   const [name, setName] = useState("");
   const [checkIn, setCheckIn] = useState("");
   const [checkOut, setCheckOut] = useState("");
   const [guests, setGuests] = useState("2");
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const [booked, setBooked] = useState<BookedRange[]>([]);
+
+  // Load the live calendar once the visitor starts choosing dates, to warn about booked nights.
+  const wantsDates = !!checkIn;
+  useEffect(() => {
+    if (!wantsDates) return;
+    let alive = true;
+    fetch("/api/public/availability")
+      .then((r) => r.json())
+      .then((j) => {
+        if (alive && j.status === "ok") setBooked(j.ranges ?? []);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [wantsDates]);
+  const clash =
+    !!checkIn && !!checkOut && booked.some((r) => r.start < checkOut && r.end > checkIn);
 
   const today = new Date().toISOString().slice(0, 10);
   // Earliest check-out allowed by the minimum stay.
@@ -64,9 +85,9 @@ export default function QuoteForm({ compact = false }: { compact?: boolean }) {
     >
       {!compact && (
         <div className="mb-5">
-          <h3 className="font-serif text-2xl font-bold text-luxury-dark">
+          <h2 className="font-serif text-2xl font-bold text-luxury-dark">
             {t("Request a personalised quote", "Demandez un devis personnalisé")}
-          </h3>
+          </h2>
           <p className="text-sm text-gray-600 mt-1">
             {t(
               "The minimum stay is 2 nights. Send us your details and the host replies on WhatsApp, usually within the hour.",
@@ -159,6 +180,21 @@ export default function QuoteForm({ compact = false }: { compact?: boolean }) {
           />
         </div>
       </div>
+      {clash && (
+        <p
+          className="mt-4 rounded-md bg-luxury-beige px-3 py-2.5 text-sm text-luxury-dark"
+          role="status"
+        >
+          {t(
+            "Some of these nights are already booked. You can still ask the host, or",
+            "Certaines de ces nuits sont déjà réservées. Vous pouvez quand même écrire à l'hôte, ou",
+          )}{" "}
+          <Link to={localize("/availability") as any} className="font-semibold underline">
+            {t("see the available dates", "voir les dates disponibles")}
+          </Link>
+          .
+        </p>
+      )}
       {error && (
         <p className="mt-3 text-sm text-red-600" role="alert">
           {error}
@@ -166,13 +202,13 @@ export default function QuoteForm({ compact = false }: { compact?: boolean }) {
       )}
       <button
         type="submit"
-        className="mt-5 w-full inline-flex items-center justify-center gap-2 rounded-md bg-luxury-gold px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-luxury-gold/90 transition"
+        className="mt-5 w-full inline-flex items-center justify-center gap-2 rounded-md bg-luxury-gold px-5 py-3 text-sm font-semibold text-luxury-dark shadow-sm hover:bg-luxury-gold/90 transition"
       >
         {t("Get my quote on WhatsApp", "Recevoir mon devis sur WhatsApp")}
       </button>
       <p className="mt-3 text-xs text-gray-500 text-center">
         {t("Prefer to call?", "Vous préférez appeler ?")}{" "}
-        <a href="tel:+23059226558" className="text-luxury-blue hover:underline">
+        <a href="tel:+23059226558" className="text-luxury-blue underline">
           {WHATSAPP_DISPLAY}
         </a>
       </p>

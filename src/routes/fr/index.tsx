@@ -1,4 +1,4 @@
-import { villaJsonLd } from "@/data/villa-jsonld";
+import { videoJsonLd, villaJsonLd } from "@/data/villa-jsonld";
 import { createFileRoute } from "@tanstack/react-router";
 import HomePage from "@/components/HomePage";
 import { heroPreloadLinks } from "@/lib/hero-image";
@@ -55,6 +55,10 @@ export const Route = createFileRoute("/fr/")({
       {
         type: "application/ld+json",
         children: JSON.stringify(villaJsonLd("fr")),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(videoJsonLd("fr")),
       },
       {
         type: "application/ld+json",

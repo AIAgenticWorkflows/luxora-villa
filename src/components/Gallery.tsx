@@ -9,8 +9,10 @@ function thumb(src: string, width: 400 | 800) {
     .replace(/\.\w+$/, `-${width}.webp`);
 }
 
-/** On phones the home page shows the first PHONE_PREVIEW photos and a button for the rest. */
+/** The home page shows the first photos and a button for the rest; phones show PHONE_PREVIEW. */
 const PHONE_PREVIEW = 6;
+/** Larger screens show this many there: one big photo and eight small ones fill three rows. */
+const PREVIEW = 9;
 
 export default function Gallery({ preview = false }: { preview?: boolean }) {
   const { t } = useLang();
@@ -31,11 +33,14 @@ export default function Gallery({ preview = false }: { preview?: boolean }) {
         ? galleryImages.filter((i) => i.pool)
         : galleryImages.filter((i) => i.category === tab);
 
+  const short = preview && !showAll;
+  const mosaic = short && tab === "all";
+
   return (
     <section id="gallery" className="py-12 sm:py-20 bg-white scroll-mt-16">
       <div className="container mx-auto px-4 max-w-7xl">
         <div className="text-center mb-8 sm:mb-10">
-          <p className="text-luxury-gold text-sm font-semibold tracking-widest uppercase mb-2">
+          <p className="text-luxury-bronze text-sm font-semibold tracking-widest uppercase mb-2">
             {t("Gallery", "Galerie")}
           </p>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-luxury-dark mb-4">
@@ -73,12 +78,12 @@ export default function Gallery({ preview = false }: { preview?: boolean }) {
             <button
               key={img.id}
               onClick={() => setLightbox(idx)}
-              className={`${preview && !showAll && idx >= PHONE_PREVIEW ? "max-sm:hidden" : ""} group relative overflow-hidden rounded-lg shadow-md hover:shadow-2xl transition-all aspect-[4/3] bg-luxury-beige`}
+              className={`${short && idx >= PREVIEW ? "hidden" : short && idx >= PHONE_PREVIEW ? "max-sm:hidden" : ""} ${mosaic && idx === 0 ? "lg:col-span-2 lg:row-span-2 lg:aspect-auto" : ""} group relative overflow-hidden rounded-lg shadow-md hover:shadow-2xl transition-all aspect-[4/3] bg-luxury-beige`}
             >
               <img
                 src={thumb(img.src, 800)}
                 srcSet={`${thumb(img.src, 400)} 400w, ${thumb(img.src, 800)} 800w`}
-                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+                sizes={`(min-width: 1024px) ${mosaic && idx === 0 ? "50vw" : "25vw"}, (min-width: 640px) 33vw, 50vw`}
                 alt={t(img.alt, img.altFr ?? img.alt)}
                 loading="lazy"
                 decoding="async"
@@ -90,8 +95,8 @@ export default function Gallery({ preview = false }: { preview?: boolean }) {
           ))}
         </div>
 
-        {preview && !showAll && images.length > PHONE_PREVIEW && (
-          <div className="mt-5 text-center sm:hidden">
+        {short && images.length > PHONE_PREVIEW && (
+          <div className={`mt-5 sm:mt-8 text-center ${images.length > PREVIEW ? "" : "sm:hidden"}`}>
             <button
               type="button"
               onClick={() => setShowAll(true)}

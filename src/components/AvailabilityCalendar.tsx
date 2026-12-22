@@ -127,16 +127,16 @@ function MonthGrid({
 
           let cls = "";
           if (past) cls = "text-gray-300 cursor-not-allowed";
-          else if (isCheckIn || isCheckOut) cls = "bg-luxury-gold text-white font-bold";
+          else if (isCheckIn || isCheckOut) cls = "bg-luxury-gold text-luxury-dark font-bold";
           else if (checkOutOnly)
             cls =
-              "bg-red-50 text-red-700 font-semibold ring-1 ring-inset ring-luxury-gold hover:bg-luxury-gold hover:text-white cursor-pointer";
+              "bg-red-50 text-red-700 font-semibold ring-1 ring-inset ring-luxury-gold hover:bg-luxury-gold hover:text-luxury-dark cursor-pointer";
           else if (booked) cls = "bg-red-100 text-red-700 line-through cursor-not-allowed";
           else if (tooShort || shortGap) cls = "bg-gray-100 text-gray-400 cursor-not-allowed";
           else if (inRange) cls = "bg-luxury-gold/30 text-luxury-dark font-semibold";
           else
             cls =
-              "bg-green-50 text-green-800 font-semibold hover:bg-luxury-gold hover:text-white cursor-pointer";
+              "bg-green-50 text-green-800 font-semibold hover:bg-luxury-gold hover:text-luxury-dark cursor-pointer";
 
           return (
             <button
@@ -160,6 +160,18 @@ function MonthGrid({
 const MONTHS_TO_SHOW = 3;
 const MAX_OFFSET = 21; // ~22 months into the future
 
+/** Months from now to the first month where a stay can start, so a full month isn't shown first. */
+function firstOpenMonth(ranges: Range[]) {
+  const now = new Date();
+  for (let i = 0; i <= MAX_OFFSET - MONTHS_TO_SHOW; i++) {
+    const days = new Date(now.getFullYear(), now.getMonth() + i + 1, 0).getDate();
+    for (let d = i === 0 ? now.getDate() : 1; d <= days; d++) {
+      if (canCheckIn(ymd(new Date(now.getFullYear(), now.getMonth() + i, d)), ranges)) return i;
+    }
+  }
+  return 0;
+}
+
 export default function AvailabilityCalendar({ compact = false }: { compact?: boolean }) {
   const { t, lang } = useLang();
   const [ranges, setRanges] = useState<Range[]>([]);
@@ -178,6 +190,7 @@ export default function AvailabilityCalendar({ compact = false }: { compact?: bo
         if (!alive) return;
         if (j.status === "ok") {
           setRanges(j.ranges || []);
+          setOffset(firstOpenMonth(j.ranges || []));
           setUpdatedAt(j.updatedAt || null);
           setStatus("ok");
         } else if (j.status === "unconfigured") {
@@ -306,6 +319,7 @@ export default function AvailabilityCalendar({ compact = false }: { compact?: bo
     >
       <div className="container mx-auto px-4 max-w-6xl">
         <div className={`text-center ${compact ? "mb-5" : "mb-6"}`}>
+          {compact && <h2 className="sr-only">{t("Calendar", "Calendrier")}</h2>}
           {!compact && (
             <>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-luxury-dark mb-3">
@@ -348,8 +362,8 @@ export default function AvailabilityCalendar({ compact = false }: { compact?: bo
         {status === "error" && (
           <p className="text-center text-red-600 text-sm">
             {t(
-              "Could not load availability right now.",
-              "Impossible de charger les disponibilités pour l'instant.",
+              "The calendar can't be loaded right now. Send your dates to the host, who will tell you if they are available.",
+              "Le calendrier ne peut pas être chargé pour l'instant. Envoyez vos dates à l'hôte, qui vous dira si elles sont disponibles.",
             )}
           </p>
         )}
@@ -472,7 +486,7 @@ export default function AvailabilityCalendar({ compact = false }: { compact?: bo
             data-lead={checkIn && checkOut ? "calendar_request" : "whatsapp"}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center rounded-md bg-luxury-gold px-6 py-3 text-sm font-semibold text-white hover:bg-luxury-gold/90 transition"
+            className="inline-flex items-center justify-center rounded-md bg-luxury-gold px-6 py-3 text-sm font-semibold text-luxury-dark hover:bg-luxury-gold/90 transition"
           >
             {checkIn && checkOut
               ? t("Request these dates on WhatsApp", "Demander ces dates sur WhatsApp")

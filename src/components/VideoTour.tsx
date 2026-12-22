@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/i18n/LanguageContext";
 
 /**
@@ -7,14 +8,39 @@ import { useLang } from "@/i18n/LanguageContext";
 export default function VideoTour() {
   const { t, lang } = useLang();
   const src = lang === "fr" ? "/videos/walkthrough-fr.mp4" : "/videos/walkthrough-en.mp4";
-  const poster = lang === "fr" ? "/videos/walkthrough-fr.webp" : "/videos/walkthrough-en.webp";
+  // Browsers fetch a poster at once, wherever it is on the page, which delays the photo at the
+  // top. So it is only set when the visitor scrolls near the video.
+  const section = useRef<HTMLElement>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const el = section.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setNear(true);
+      return;
+    }
+    const o = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        setNear(true);
+        o.disconnect();
+      },
+      { rootMargin: "800px 0px" },
+    );
+    o.observe(el);
+    return () => o.disconnect();
+  }, []);
+  const poster = `/videos/walkthrough-${lang}.webp`;
 
   return (
-    <section id="video-tour" className="py-12 sm:py-20 bg-luxury-beige/40 scroll-mt-16">
+    <section
+      ref={section}
+      id="video-tour"
+      className="py-12 sm:py-20 bg-luxury-beige/40 scroll-mt-16"
+    >
       <div className="container mx-auto px-4 max-w-5xl">
         <div className="flex flex-col md:flex-row items-center gap-6 sm:gap-10 md:gap-16">
           <div className="md:w-1/2 text-center md:text-left">
-            <p className="text-luxury-gold text-sm font-semibold tracking-widest uppercase mb-2">
+            <p className="text-luxury-bronze text-sm font-semibold tracking-widest uppercase mb-2">
               {t("Video tour", "Visite en vidéo")}
             </p>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-luxury-dark mb-4">
@@ -35,7 +61,7 @@ export default function VideoTour() {
                 controls
                 playsInline
                 preload="none"
-                poster={poster}
+                poster={near ? poster : undefined}
                 width={1080}
                 height={1920}
                 aria-label={t("Video tour of Luxora Villa", "Visite vidéo de Luxora Villa")}

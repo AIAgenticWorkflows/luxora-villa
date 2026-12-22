@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useLang } from "@/i18n/LanguageContext";
 import { WHATSAPP_NUMBER } from "./WhatsAppButton";
 import { MIN_NIGHTS } from "@/data/stay";
+import type { BookedRange } from "@/lib/booked-ranges";
 
 /**
  * Short band under the hero listing the periods still available this season, each with a
@@ -20,7 +21,6 @@ type PromoWindow = {
   en?: string;
   fr?: string;
 };
-type BookedRange = { start: string; end: string };
 
 const WINDOWS: PromoWindow[] = [
   { id: "dec20", start: "2026-12-20", end: "2026-12-26" },
@@ -29,7 +29,7 @@ const WINDOWS: PromoWindow[] = [
   { id: "summer", start: "2027-01-08", end: "2027-04-30", openEnd: true },
 ];
 
-/** Bookings to hide even before the live calendar loads. */
+/** Bookings to hide on top of the live calendar. */
 const MANUAL_BLOCKS: BookedRange[] = [{ start: "2026-12-04", end: "2026-12-07" }];
 
 const MONTHS_EN = [
@@ -164,19 +164,23 @@ function waLink(message: string) {
 
 export default function FreeDatesBand() {
   const { t, lang } = useLang();
-  const [booked, setBooked] = useState<BookedRange[]>(MANUAL_BLOCKS);
+  const [booked, setBooked] = useState<BookedRange[] | null>(null);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     fetch(`/api/public/availability?t=${Date.now()}`)
       .then((r) => r.json())
-      .then((data: { ranges?: BookedRange[] }) => {
-        if (Array.isArray(data.ranges)) setBooked([...MANUAL_BLOCKS, ...data.ranges]);
+      .then((data: { status?: string; ranges?: BookedRange[] }) => {
+        if (data.status === "ok" && Array.isArray(data.ranges))
+          setBooked([...MANUAL_BLOCKS, ...data.ranges]);
+        else setFailed(true);
       })
-      .catch(() => {});
+      .catch(() => setFailed(true));
   }, []);
 
-  const periods = useMemo(() => computePeriods(booked), [booked]);
-  if (periods.length === 0) return null;
+  const periods = useMemo(() => (booked ? computePeriods(booked) : []), [booked]);
+  // No dates are shown until the live calendar has loaded, so a booked period never appears.
+  if (failed || (booked && periods.length === 0)) return null;
   return (
     <section
       id="free-dates"
@@ -200,6 +204,14 @@ export default function FreeDatesBand() {
             </p>
           </div>
           <ul className="lg:w-2/3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {!booked &&
+              [0, 1, 2, 3].map((i) => (
+                <li
+                  key={i}
+                  aria-hidden
+                  className={`h-[50px] rounded-lg border border-white/10 bg-white/5 motion-safe:animate-pulse ${i > 1 ? "max-sm:hidden" : ""}`}
+                />
+              ))}
             {periods.map((p) => {
               const msg =
                 lang === "fr"
@@ -212,10 +224,10 @@ export default function FreeDatesBand() {
                     data-lead="free_dates"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between gap-3 rounded-lg border border-white/15 bg-white/5 px-4 py-3 hover:bg-luxury-gold hover:border-luxury-gold transition group"
+                    className="flex items-center justify-between gap-3 rounded-lg border border-white/15 bg-white/5 px-4 py-3 hover:bg-luxury-gold hover:border-luxury-gold hover:text-luxury-dark transition group"
                   >
                     <span className="font-semibold">{lang === "fr" ? p.fr : p.en}</span>
-                    <span className="text-xs font-semibold uppercase tracking-wide text-luxury-gold group-hover:text-white whitespace-nowrap">
+                    <span className="text-xs font-semibold uppercase tracking-wide text-luxury-gold group-hover:text-luxury-dark whitespace-nowrap">
                       {t("Ask", "Demander")} →
                     </span>
                   </a>

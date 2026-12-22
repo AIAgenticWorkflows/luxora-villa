@@ -59,7 +59,7 @@ export default function HeroSection() {
                   e.preventDefault();
                   calendar.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="inline-flex items-center justify-center rounded-md bg-luxury-gold px-8 py-4 text-base sm:text-lg font-semibold text-white shadow-lg hover:bg-luxury-gold/90 hover:-translate-y-0.5 transition"
+                className="inline-flex items-center justify-center rounded-md bg-luxury-gold px-8 py-4 text-base sm:text-lg font-semibold text-luxury-dark shadow-lg hover:bg-luxury-gold/90 hover:-translate-y-0.5 transition"
               >
                 {t("Check availability", "Voir les disponibilités")}
               </a>
@@ -78,8 +78,8 @@ export default function HeroSection() {
       <button
         type="button"
         onClick={() => document.getElementById("gallery")?.scrollIntoView({ behavior: "smooth" })}
-        aria-label="Scroll to gallery"
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/90 animate-bounce"
+        aria-label={t("Scroll to gallery", "Aller à la galerie")}
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/90 motion-safe:animate-bounce"
       >
         <svg
           className="h-8 w-8"

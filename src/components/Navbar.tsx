@@ -44,7 +44,7 @@ export default function Navbar() {
   const linkCls = `text-sm font-medium transition-colors hover:text-luxury-gold ${
     isSolid ? "text-luxury-dark" : "text-white"
   }`;
-  const mobileLinkCls = "text-luxury-dark hover:text-luxury-gold font-medium";
+  const mobileLinkCls = "text-luxury-dark hover:text-luxury-bronze font-medium";
 
   const renderItem = (item: NavItem, cls: string) =>
     item.kind === "section" ? (
@@ -69,11 +69,12 @@ export default function Navbar() {
             setLang(l);
             setOpen(false);
           }}
-          aria-label={l === "en" ? "English" : "Français"}
+          aria-label={l === "en" ? "EN, English" : "FR, Français"}
+          lang={l}
           aria-pressed={lang === l}
           className={`px-2.5 py-1 uppercase transition ${
             lang === l
-              ? "bg-luxury-gold text-white"
+              ? "bg-luxury-gold text-luxury-dark"
               : isSolid || mobile
                 ? "text-luxury-dark hover:bg-luxury-beige"
                 : "text-white hover:bg-white/10"
@@ -93,7 +94,7 @@ export default function Navbar() {
   );
 
   return (
-    <nav className={barCls} aria-label="Main navigation">
+    <nav className={barCls} aria-label={t("Main navigation", "Navigation principale")}>
       <div className="container mx-auto px-4 flex items-center justify-between">
         {isHome ? (
           <a
@@ -113,12 +114,12 @@ export default function Navbar() {
           </Link>
         )}
 
-        <div className="hidden md:flex items-center gap-6">
+        <div className="hidden lg:flex items-center gap-6">
           {items.map((i) => renderItem(i, linkCls))}
           <LangSwitcher />
           <Link
             to={localize("/contact") as any}
-            className="inline-flex items-center rounded-md bg-luxury-gold px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-luxury-gold/90 transition"
+            className="inline-flex items-center rounded-md bg-luxury-gold px-4 py-2 text-sm font-semibold text-luxury-dark shadow-sm hover:bg-luxury-gold/90 transition"
           >
             {t("Get a Quote", "Demander un devis")}
           </Link>
@@ -127,8 +128,8 @@ export default function Navbar() {
         <button
           type="button"
           onClick={() => setOpen((o) => !o)}
-          className={`md:hidden p-2 rounded-md ${isSolid ? "text-luxury-dark" : "text-white"}`}
-          aria-label={open ? "Close menu" : "Open menu"}
+          className={`lg:hidden p-2 rounded-md ${isSolid ? "text-luxury-dark" : "text-white"}`}
+          aria-label={open ? t("Close menu", "Fermer le menu") : t("Open menu", "Ouvrir le menu")}
           aria-expanded={open}
         >
           <svg
@@ -149,7 +150,7 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <div className="md:hidden bg-white rounded-lg mt-2 shadow-xl mx-4 p-4 animate-fade-in">
+        <div className="lg:hidden bg-white rounded-lg mt-2 shadow-xl mx-4 p-4 animate-fade-in">
           <div className="flex flex-col gap-3">
             {items.map((i) => renderItem(i, mobileLinkCls))}
             <div className="pt-2">
@@ -158,7 +159,7 @@ export default function Navbar() {
             <Link
               to={localize("/contact") as any}
               onClick={() => setOpen(false)}
-              className="mt-2 inline-flex items-center justify-center rounded-md bg-luxury-gold px-4 py-2.5 text-sm font-semibold text-white"
+              className="mt-2 inline-flex items-center justify-center rounded-md bg-luxury-gold px-4 py-2.5 text-sm font-semibold text-luxury-dark"
             >
               {t("Get a Quote", "Demander un devis")}
             </Link>

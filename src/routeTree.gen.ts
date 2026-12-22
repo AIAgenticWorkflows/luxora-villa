@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AmenitiesRouteImport } from './routes/amenities'
 import { Route as AvailabilityRouteImport } from './routes/availability'
+import { Route as AvailabilityDottxtRouteImport } from './routes/availability[.]txt'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as GalleryRouteImport } from './routes/gallery'
@@ -52,6 +53,11 @@ const AmenitiesRoute = AmenitiesRouteImport.update({
 const AvailabilityRoute = AvailabilityRouteImport.update({
   id: '/availability',
   path: '/availability',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AvailabilityDottxtRoute = AvailabilityDottxtRouteImport.update({
+  id: '/availability.txt',
+  path: '/availability.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -191,6 +197,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/amenities': typeof AmenitiesRoute
   '/availability': typeof AvailabilityRoute
+  '/availability.txt': typeof AvailabilityDottxtRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
@@ -222,6 +229,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/amenities': typeof AmenitiesRoute
   '/availability': typeof AvailabilityRoute
+  '/availability.txt': typeof AvailabilityDottxtRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
@@ -254,6 +262,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/amenities': typeof AmenitiesRoute
   '/availability': typeof AvailabilityRoute
+  '/availability.txt': typeof AvailabilityDottxtRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
@@ -287,6 +296,7 @@ export interface FileRouteTypes {
     | '/'
     | '/amenities'
     | '/availability'
+    | '/availability.txt'
     | '/contact'
     | '/faq'
     | '/gallery'
@@ -318,6 +328,7 @@ export interface FileRouteTypes {
     | '/'
     | '/amenities'
     | '/availability'
+    | '/availability.txt'
     | '/contact'
     | '/faq'
     | '/gallery'
@@ -349,6 +360,7 @@ export interface FileRouteTypes {
     | '/'
     | '/amenities'
     | '/availability'
+    | '/availability.txt'
     | '/contact'
     | '/faq'
     | '/gallery'
@@ -381,6 +393,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AmenitiesRoute: typeof AmenitiesRoute
   AvailabilityRoute: typeof AvailabilityRoute
+  AvailabilityDottxtRoute: typeof AvailabilityDottxtRoute
   ContactRoute: typeof ContactRoute
   FaqRoute: typeof FaqRoute
   GalleryRoute: typeof GalleryRoute
@@ -430,6 +443,13 @@ declare module '@tanstack/react-router' {
       path: '/availability'
       fullPath: '/availability'
       preLoaderRoute: typeof AvailabilityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/availability.txt': {
+      id: '/availability.txt'
+      path: '/availability.txt'
+      fullPath: '/availability.txt'
+      preLoaderRoute: typeof AvailabilityDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -621,6 +641,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AmenitiesRoute: AmenitiesRoute,
   AvailabilityRoute: AvailabilityRoute,
+  AvailabilityDottxtRoute: AvailabilityDottxtRoute,
   ContactRoute: ContactRoute,
   FaqRoute: FaqRoute,
   GalleryRoute: GalleryRoute,

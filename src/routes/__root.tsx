@@ -11,30 +11,78 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import playfairFont from "../assets/fonts/playfair-display-latin-wght-normal.woff2?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { LanguageProvider, isFrPath } from "@/i18n/LanguageContext";
+import { LanguageProvider, isFrPath, useLang } from "@/i18n/LanguageContext";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import CookieConsent from "@/components/CookieConsent";
 import StickyBookingBar from "@/components/StickyBookingBar";
 
 function NotFoundComponent() {
+  const { t, home, localize } = useLang();
+  const title = t("Page not found", "Page introuvable");
+  useEffect(() => {
+    document.title = `${title} | Luxora Villa`;
+  }, [title]);
+  const links = [
+    { to: "/gallery", label: t("Photos of the villa", "Photos de la villa") },
+    { to: "/availability", label: t("Availability", "Disponibilités") },
+    { to: "/blog", label: t("Mauritius guides", "Guides de l'Île Maurice") },
+    { to: "/contact", label: t("Contact", "Contact") },
+  ];
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+    <div className="min-h-screen bg-white">
+      <Navbar />
+      <main id="main" className="container mx-auto max-w-2xl px-4 pb-20 pt-36 text-center">
+        <h1 className="text-4xl font-bold text-luxury-dark sm:text-5xl">{title}</h1>
+        <p className="mt-4 text-lg text-gray-600">
+          {t(
+            "This address doesn't exist or has moved. Here is where you can go from here.",
+            "Cette adresse n'existe pas ou a changé. Voici où aller maintenant.",
+          )}
         </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
-          </Link>
-        </div>
-      </div>
+        <Link
+          to={home as any}
+          className="mt-8 inline-flex items-center justify-center rounded-md bg-luxury-gold px-6 py-3 text-base font-semibold text-luxury-dark transition hover:bg-luxury-gold/90"
+        >
+          {t("Go to the home page", "Aller à l'accueil")}
+        </Link>
+        <ul className="mt-8 flex flex-wrap justify-center gap-3">
+          {links.map((l) => (
+            <li key={l.to}>
+              <Link
+                to={localize(l.to) as any}
+                className="inline-block rounded-full bg-luxury-beige px-4 py-2 text-sm font-medium text-luxury-dark hover:text-luxury-bronze"
+              >
+                {l.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </main>
+      <Footer />
     </div>
+  );
+}
+
+/** First stop for keyboard and screen-reader visitors: jump past the menu. */
+function SkipLink() {
+  const { t } = useLang();
+  return (
+    <a
+      href="#main"
+      onClick={(e) => {
+        const main = document.querySelector("main");
+        if (!main) return;
+        e.preventDefault();
+        main.tabIndex = -1;
+        main.focus();
+      }}
+      className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[110] focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-luxury-dark focus:shadow-lg"
+    >
+      {t("Skip to content", "Aller au contenu")}
+    </a>
   );
 }
 
@@ -116,18 +164,13 @@ export const Route = createRootRoute({
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
       { rel: "alternate", type: "text/plain", href: "/llms.txt", title: "LLM summary" },
       { rel: "alternate", type: "text/plain", href: "/llms-full.txt", title: "LLM full reference" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      // The heading font, fetched early so headings don't change shape on load.
       {
         rel: "preload",
-        as: "style",
-        href: "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap",
-      },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap",
-        media: "print",
-        onLoad: "this.media='all'",
+        as: "font",
+        type: "font/woff2",
+        href: playfairFont,
+        crossOrigin: "anonymous",
       },
     ],
     scripts: [
@@ -395,6 +438,7 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   return (
     <LanguageProvider>
+      <SkipLink />
       <Outlet />
       <StickyBookingBar />
       <CookieConsent />

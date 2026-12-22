@@ -67,6 +67,11 @@ export function localizePath(path: string, lang: Lang) {
   return isBilingualPath(p) ? toFr(path) : path;
 }
 
+/** French puts a space before : ; ? ! and ». Make it non-breaking so the sign never starts a line. */
+export function frSpacing(text: string) {
+  return text.replace(/ ([:;?!»])/g, "\u00a0$1").replace(/« /g, "«\u00a0");
+}
+
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const location = useLocation();
   const router = useRouter();
@@ -124,11 +129,13 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     }
   };
 
-  const t = (en: string, fr: string) => (lang === "fr" ? fr : en);
+  const t = (en: string, fr: string) => (lang === "fr" ? frSpacing(fr) : en);
   const localize = (path: string) => localizePath(path, lang);
 
   return (
-    <LanguageContext.Provider value={{ lang, setLang, t, home: lang === "fr" ? "/fr" : "/", localize }}>
+    <LanguageContext.Provider
+      value={{ lang, setLang, t, home: lang === "fr" ? "/fr" : "/", localize }}
+    >
       {children}
     </LanguageContext.Provider>
   );
