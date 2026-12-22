@@ -1,10 +1,11 @@
+import { Link } from "@tanstack/react-router";
 import { MapPin, Utensils, ShoppingCart, Dumbbell, Footprints, Car } from "lucide-react";
 import { useLang } from "@/i18n/LanguageContext";
 import ExploreNorth from "@/components/ExploreNorth";
 import { GOOGLE_URL } from "@/data/reviews";
 
 export default function Location() {
-  const { t } = useLang();
+  const { t, localize } = useLang();
   const pois = [
     {
       icon: MapPin,
@@ -100,7 +101,13 @@ export default function Location() {
             {t(
               "The villa sits in a peaceful residential lane in Pereybere, minutes from Grand Baie village, the finest beaches of North Mauritius and the northern islets.",
               "La villa se trouve dans une rue résidentielle paisible à Pereybère, à quelques minutes du village de Grand Baie, des plus belles plages du nord de l'Île Maurice et des îlots du nord.",
-            )}
+            )}{" "}
+            <Link
+              to={localize("/pereybere-villa-rental") as any}
+              className="text-luxury-blue underline"
+            >
+              {t("About our villa in Pereybere", "Notre villa à Pereybère")}
+            </Link>
           </p>
         </div>
 

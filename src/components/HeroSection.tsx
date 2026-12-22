@@ -14,7 +14,10 @@ export default function HeroSection() {
           <source srcSet={HERO_IMAGE.desktopAvif} type="image/avif" />
           <img
             src={HERO_IMAGE.desktopWebp}
-            alt="Luxora Villa, a luxury private pool villa in Grand Baie, North Mauritius"
+            alt={t(
+              "Luxora Villa, a private pool villa in Pereybere, Grand Baie, North Mauritius",
+              "Luxora Villa, villa avec piscine privée à Pereybère, Grand Baie, nord de l'Île Maurice",
+            )}
             className="w-full h-full object-cover"
             width={1920}
             height={1280}
@@ -35,8 +38,8 @@ export default function HeroSection() {
             </p>
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white font-serif font-bold leading-tight mb-4">
               {t(
-                "Luxury Private Pool Villa in Grand Baie, Mauritius",
-                "Location villa avec piscine privée à Grand Baie, Île Maurice",
+                "Luxury Private Pool Villa in Pereybere, Grand Baie",
+                "Location villa avec piscine privée à Pereybère, Grand Baie",
               )}
             </h1>
             <p className="text-xl md:text-2xl text-white/95 font-serif mb-8">

@@ -15,7 +15,7 @@ export default function PereyberePage() {
   const { t, localize } = useLang();
   return (
     <LandingLayout
-      breadcrumb={t("Villa rental in Pereybere", "Location de villa à Pereybère")}
+      breadcrumb={t("Villa in Pereybere", "Villa à Pereybère")}
       related={[
         {
           to: "/grand-baie-villa-with-private-pool",
@@ -35,63 +35,121 @@ export default function PereyberePage() {
         <PageHero
           eyebrow={t("Pereybere, North Mauritius", "Pereybère, Nord de l'Île Maurice")}
           title={t(
-            "Villa rental in Pereybere with private pool",
-            "Location de villa à Pereybère avec piscine privée",
+            "Villa in Pereybere with private pool",
+            "Location villa à Pereybère avec piscine privée",
           )}
           intro={t(
-            "Stay in a quiet residential lane a seven-minute drive from Pereybere's turquoise lagoon, in a new 3-bedroom villa with its own pool, jacuzzi and rooftop.",
-            "Séjournez dans une rue résidentielle calme à sept minutes en voiture du lagon turquoise de Pereybère, dans une villa neuve de 3 chambres avec piscine, jacuzzi et toit-terrasse.",
+            "Luxora Villa is a new 3-bedroom villa for up to six, with its own pool, jacuzzi and rooftop, in a quiet residential lane seven minutes' drive from Pereybere Beach.",
+            "Luxora Villa est une villa neuve de 3 chambres pour six personnes, avec piscine, jacuzzi et toit-terrasse, dans une rue résidentielle calme à sept minutes en voiture de la plage de Pereybère.",
           )}
-          image="/lovable-uploads/17d507de-ba3a-4058-abe3-c10f9cde1650.webp"
-          imageAlt="Sunset over the lagoon near Pereybere Beach, North Mauritius"
+          image="/lovable-uploads/villa-pool-exterior.webp"
+          imageAlt={t(
+            "Private pool and sun terrace in front of Luxora Villa, Pereybere, Mauritius",
+            "Piscine privée et terrasse devant Luxora Villa, Pereybère, Île Maurice",
+          )}
         />
       }
     >
       <Prose>
-        <h2>{t("Why rent a villa in Pereybere?", "Pourquoi louer une villa à Pereybère ?")}</h2>
+        <h2>{t("The villa at a glance", "La villa en bref")}</h2>
+        <ul>
+          <li>
+            {t(
+              "3 air-conditioned bedrooms (two king beds, one queen), sleeps 6",
+              "3 chambres climatisées (deux lits king-size, un lit queen-size), 6 personnes",
+            )}
+          </li>
+          <li>
+            {t(
+              "Private pool with loungers and an outdoor dining table, not shared with anyone",
+              "Piscine privée avec transats et table extérieure, rien n'est partagé",
+            )}
+          </li>
+          <li>
+            {t(
+              "2 bathrooms, one with a jacuzzi bath",
+              "2 salles de bain, dont une avec baignoire jacuzzi",
+            )}
+          </li>
+          <li>
+            {t(
+              "Rooftop terrace for the sunset, and a balcony over the pool",
+              "Toit-terrasse pour le coucher du soleil, et un balcon qui donne sur la piscine",
+            )}
+          </li>
+          <li>
+            {t(
+              "Fully equipped kitchen plus a second kitchen, WiFi and Smart TV",
+              "Cuisine entièrement équipée et une seconde cuisine, WiFi et Smart TV",
+            )}
+          </li>
+          <li>
+            {t(
+              "Two secure parking spaces behind the gate",
+              "Deux places de parking sécurisées derrière le portail",
+            )}
+          </li>
+          <li>{t("Minimum stay of 2 nights", "Séjour minimum de 2 nuits")}</li>
+        </ul>
         <p>
           {t(
-            "Pereybere is the small village just north of Grand Baie, and for many visitors it is the best base on the island. Its public beach is one of the most sheltered in Mauritius, with calm, deep water that is good for swimming and snorkelling straight from the sand. The village has its own restaurants, bars, a supermarket and a bus stop, yet it stays quieter than Grand Baie in the evenings.",
-            "Pereybère est le petit village juste au nord de Grand Baie, et pour beaucoup de visiteurs c'est le meilleur point de chute de l'île. Sa plage publique est l'une des plus abritées de Maurice, avec une eau calme et profonde idéale pour la baignade et le snorkeling depuis le sable. Le village a ses propres restaurants, bars, un supermarché et un arrêt de bus, tout en restant plus calme que Grand Baie le soir.",
-          )}
-        </p>
-        <p>
-          {t(
-            `Renting a villa rather than a hotel room gives you a private pool, your own kitchen, space for a family or two couples, and a far lower cost per person for a week or more. Luxora Villa was built recently and is rated ${ratingsSentence("en")}.`,
-            `Louer une villa plutôt qu'une chambre d'hôtel vous offre une piscine privée, votre propre cuisine, de la place pour une famille ou deux couples, et un coût par personne bien plus bas pour une semaine ou plus. Luxora Villa a été construite récemment et est notée ${ratingsSentence("fr")}.`,
-          )}
+            `You rent the whole house directly from the owner. Guests rate it ${ratingsSentence("en")}.`,
+            `Vous louez toute la maison, directement auprès du propriétaire. Les voyageurs la notent ${ratingsSentence("fr")}.`,
+          )}{" "}
+          <Link to={localize("/amenities") as any}>
+            {t("See the full list of amenities", "Voir la liste complète des équipements")}
+          </Link>
+          .
         </p>
 
         <PhotoStrip
           photos={[
             {
               src: "/lovable-uploads/dining-pool-villa.webp",
-              alt: "Outdoor dining table under the palms in front of the private pool at Luxora Villa, Pereybere",
+              alt: t(
+                "Outdoor dining table under the palms in front of the private pool at Luxora Villa, Pereybere",
+                "Table extérieure sous les palmiers devant la piscine privée de Luxora Villa, Pereybère",
+              ),
               caption: t("Lunch by your own pool", "Déjeuner au bord de votre piscine"),
             },
             {
               src: "/lovable-uploads/bedroom-balcony.webp",
-              alt: "Upstairs bedroom opening onto a private balcony at Luxora Villa",
+              alt: t(
+                "Upstairs bedroom opening onto a private balcony at Luxora Villa",
+                "Chambre à l'étage ouverte sur un balcon privé, Luxora Villa",
+              ),
               caption: t("Master bedroom with balcony", "Chambre principale avec balcon"),
             },
             {
               src: "/lovable-uploads/e3a75e0b-1d08-435c-a198-a5bb92cd996e.webp",
-              alt: "Tropical garden and private pool seen from the rooftop of Luxora Villa",
+              alt: t(
+                "Tropical garden and private pool seen from the rooftop of Luxora Villa",
+                "Jardin tropical et piscine privée vus depuis le toit-terrasse de Luxora Villa",
+              ),
               caption: t("The garden from the rooftop", "Le jardin vu du toit-terrasse"),
             },
             {
               src: "/lovable-uploads/kitchen-main.webp",
-              alt: "Main kitchen with hob, oven and granite worktops at Luxora Villa",
+              alt: t(
+                "Main kitchen with hob, oven and granite worktops at Luxora Villa",
+                "Cuisine principale avec plaques, four et plans de travail en granit, Luxora Villa",
+              ),
               caption: t("Fully equipped main kitchen", "Cuisine principale tout équipée"),
             },
             {
               src: "/lovable-uploads/bathroom-jacuzzi.webp",
-              alt: "Bathroom with jacuzzi bath and twin basins at Luxora Villa",
+              alt: t(
+                "Bathroom with jacuzzi bath and twin basins at Luxora Villa",
+                "Salle de bain avec baignoire jacuzzi et double vasque, Luxora Villa",
+              ),
               caption: t("Jacuzzi bath", "Baignoire jacuzzi"),
             },
             {
               src: "/lovable-uploads/pool-night-lights.webp",
-              alt: "Private pool lit up at night under the palms at Luxora Villa",
+              alt: t(
+                "Private pool lit up at night under the palms at Luxora Villa",
+                "Piscine privée éclairée la nuit sous les palmiers, Luxora Villa",
+              ),
               caption: t("The pool after dark", "La piscine à la nuit tombée"),
             },
           ]}
@@ -124,15 +182,22 @@ export default function PereyberePage() {
           <Link to={localize("/location") as any}>{t("See the map", "Voir la carte")}</Link>.
         </p>
 
-        <h2>{t("The villa", "La villa")}</h2>
+        <h2>{t("Why stay in Pereybere?", "Pourquoi séjourner à Pereybère ?")}</h2>
         <p>
           {t(
-            "Three air-conditioned bedrooms sleeping six, two bathrooms with a spa jacuzzi, a fully equipped kitchen plus a second utility kitchen, WiFi, Smart TV, a private pool with loungers, a rooftop terrace and two secure parking spaces.",
-            "Trois chambres climatisées pour six personnes, deux salles de bain avec jacuzzi, une cuisine entièrement équipée et une seconde cuisine, WiFi, Smart TV, une piscine privée avec transats, un toit-terrasse et deux places de parking sécurisées.",
+            "Pereybere is the small village just north of Grand Baie. Its public beach is one of the most sheltered in the north, with a calm lagoon that is good for swimming, and snorkelling around the rocks at either end. The village has its own restaurants, bars, a supermarket and a bus stop, yet it stays quieter than Grand Baie in the evenings.",
+            "Pereybère est le petit village juste au nord de Grand Baie. Sa plage publique est l'une des plus abritées du nord, avec un lagon calme idéal pour la baignade et du snorkeling autour des rochers à chaque extrémité. Le village a ses propres restaurants, bars, un supermarché et un arrêt de bus, tout en restant plus calme que Grand Baie le soir.",
           )}{" "}
-          <Link to={localize("/amenities") as any}>
-            {t("See the full list of amenities.", "Voir la liste complète des équipements.")}
+          <Link to={localize("/blog/pereybere-beach-guide") as any}>
+            {t("Read our Pereybere Beach guide", "Lire notre guide de la plage de Pereybère")}
           </Link>
+          .
+        </p>
+        <p>
+          {t(
+            "Holiday homes here are advertised as villas, bungalows or campements, and the words are used loosely, so check what is private and what is shared before you book. Luxora Villa is a two-storey house with its own gate, garden and pool, and there are no other guests on site.",
+            "Ici, les locations de vacances s'appellent villas, bungalows ou campements, et ces mots sont employés assez librement : vérifiez ce qui est privé et ce qui est partagé avant de réserver. Luxora Villa est une maison à étage avec son propre portail, son jardin et sa piscine, sans aucun autre client sur place.",
+          )}
         </p>
 
         <GuestQuotes

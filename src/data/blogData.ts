@@ -15,7 +15,13 @@ export type BlogPost = {
   imageAlt: string;
   imageAltFr?: string;
   body: Array<
-    | { type: "p"; text: string; textFr?: string }
+    | {
+        type: "p";
+        text: string;
+        textFr?: string;
+        /** Optional link to another page of the site, shown at the end of the paragraph. */
+        link?: { to: string; label: string; labelFr: string };
+      }
     | { type: "h2"; text: string; textFr?: string }
     | { type: "h3"; text: string; textFr?: string }
     | { type: "ul"; items: string[]; itemsFr?: string[] }
@@ -295,7 +301,7 @@ export const blogPosts: BlogPost[] = [
     categoryFr: "Plages",
     readingMinutes: 5,
     datePublished: "2026-10-15",
-    dateUpdated: "2026-10-15",
+    dateUpdated: "2026-12-22",
     image: "/lovable-uploads/17d507de-ba3a-4058-abe3-c10f9cde1650.webp",
     imageAlt: "Sunset over the lagoon near Pereybere Beach, North Mauritius",
     imageAltFr: "Coucher de soleil sur le lagon près de la plage de Pereybère, nord de l'Île Maurice",
@@ -314,7 +320,7 @@ export const blogPosts: BlogPost[] = [
       { type: "h2", text: "Nearby beaches and sights", textFr: "Plages et sites à proximité" },
       { type: "p", text: "If Pereybere is busy, Bain Boeuf beach is a short drive north and usually quieter. Further on, Cap Malheureux has its famous red-roofed church and views of Coin de Mire island. Grand Baie, with its shops, restaurants and boat trips to the northern islands, is just to the south.", textFr: "Si Pereybère est bondée, la plage de Bain Boeuf, un peu plus au nord, est généralement plus calme. Plus loin, Cap Malheureux et sa célèbre église au toit rouge offrent une vue sur l'île du Coin de Mire. Grand Baie, avec ses boutiques, ses restaurants et ses excursions en bateau vers les îles du nord, se trouve juste au sud." },
       { type: "h2", text: "Staying near Pereybere Beach", textFr: "Séjourner près de la plage de Pereybère" },
-      { type: "p", text: "Luxora Villa is a 3-bedroom villa with a private pool, about a 6-minute drive from Pereybere Beach. It is a quiet base for spending mornings on the beach and afternoons by your own pool, with Grand Baie's restaurants close by.", textFr: "Luxora Villa est une villa de 3 chambres avec piscine privée, à environ 6 minutes en voiture de la plage de Pereybère. Un point de chute au calme pour passer la matinée à la plage et l'après-midi au bord de votre propre piscine, avec les restaurants de Grand Baie tout proches." },
+      { type: "p", text: "Luxora Villa is a 3-bedroom villa with a private pool, about a 7-minute drive from Pereybere Beach. It is a quiet base for spending mornings on the beach and afternoons by your own pool, with Grand Baie's restaurants close by.", textFr: "Luxora Villa est une villa de 3 chambres avec piscine privée, à environ 7 minutes en voiture de la plage de Pereybère. Un point de chute au calme pour passer la matinée à la plage et l'après-midi au bord de votre propre piscine, avec les restaurants de Grand Baie tout proches.", link: { to: "/pereybere-villa-rental", label: "See our villa in Pereybere", labelFr: "Voir notre villa à Pereybère" } },
     ],
     faq: [
       { q: "Is Pereybere Beach good for children?", a: "Yes. The lagoon is usually calm and shallow near the shore. Stay inside the swimming area away from the boat channel, and watch children closely as a lifeguard is not guaranteed.", qFr: "La plage de Pereybère convient-elle aux enfants ?", aFr: "Oui. Le lagon est généralement calme et peu profond près du bord. Restez dans la zone de baignade, loin du chenal des bateaux, et surveillez bien les enfants, la présence d'un maître-nageur n'étant pas garantie." },
