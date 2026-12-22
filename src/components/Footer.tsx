@@ -11,9 +11,9 @@ export default function Footer() {
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-10">
           <div>
-            <h3 className="font-serif text-xl sm:text-2xl font-bold mb-2 sm:mb-3">
+            <h2 className="font-serif text-xl sm:text-2xl font-bold mb-2 sm:mb-3">
               Luxora <span className="text-luxury-gold">Villa</span>
-            </h3>
+            </h2>
             <p className="text-gray-300 leading-relaxed text-sm">
               {t(
                 "Luxury 3 bedroom private pool villa in Pereybere, Grand Baie, one of the finest villa rentals in the north of Mauritius.",
@@ -25,9 +25,9 @@ export default function Footer() {
             </p>
           </div>
           <div>
-            <h4 className="font-serif text-lg font-bold mb-2 sm:mb-3">
+            <h3 className="font-serif text-lg font-bold mb-2 sm:mb-3">
               {t("Explore", "Explorer")}
-            </h4>
+            </h3>
             {/* Phones: two columns of links to keep the footer short. */}
             <ul className="grid grid-cols-2 gap-x-4 gap-y-2 md:block md:space-y-2 text-sm text-gray-300">
               <li>
@@ -99,9 +99,9 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h4 className="font-serif text-lg font-bold mb-2 sm:mb-3">
+            <h3 className="font-serif text-lg font-bold mb-2 sm:mb-3">
               {t("Book Direct", "Réserver en direct")}
-            </h4>
+            </h3>
             <p className="text-gray-300 text-sm mb-3">
               {t(
                 "Send your dates for a personalised quote. The host replies on WhatsApp, usually within the hour.",
@@ -110,7 +110,7 @@ export default function Footer() {
             </p>
             <Link
               to={localize("/contact") as any}
-              className="inline-flex items-center rounded-md bg-luxury-gold px-4 py-2 text-sm font-semibold text-white hover:bg-luxury-gold/90 transition"
+              className="inline-flex items-center rounded-md bg-luxury-gold px-4 py-2 text-sm font-semibold text-luxury-dark hover:bg-luxury-gold/90 transition"
             >
               {t("Request a Quote", "Demander un devis")}
             </Link>

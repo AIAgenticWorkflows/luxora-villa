@@ -8,6 +8,11 @@ export const Route = createFileRoute("/sitemap.xml")({
     handlers: {
       GET: async () => {
         const { blogPosts } = await import("@/data/blogData");
+        const { galleryImages } = await import("@/data/galleryData");
+        // The villa's photos, listed on the gallery page so Google Images can find them all.
+        const galleryPhotos = galleryImages
+          .map((g) => `\n    <image:image><image:loc>${BASE_URL}${g.src}</image:loc></image:image>`)
+          .join("");
 
         // Each article exists in English (/blog/...) and French (/fr/blog/...).
         const blogAlt = (
@@ -52,13 +57,13 @@ ${blogAlt(path)}
     <loc>${BASE_URL}${p}</loc>${lastmod[path] ? `\n    <lastmod>${lastmod[path]}</lastmod>` : ""}
     <changefreq>monthly</changefreq>
     <priority>${priority}</priority>
-${alt}
+${alt}${path === "/gallery" ? galleryPhotos : ""}
   </url>`,
             );
           })
           .join("\n");
         const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>${BASE_URL}/</loc>
     <changefreq>weekly</changefreq>

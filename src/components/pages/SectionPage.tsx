@@ -24,7 +24,7 @@ export default function SectionPage({
   return (
     <div className="min-h-screen bg-white">
       <Navbar />
-      <main>
+      <main id="main">
         <header className="pt-28 pb-2 bg-luxury-beige/40">
           <div className="container mx-auto px-4">
             <Breadcrumbs current={breadcrumb} />
@@ -51,7 +51,7 @@ export default function SectionPage({
               </Link>
               <Link
                 to={localize("/contact") as any}
-                className="inline-flex items-center rounded-md bg-luxury-gold px-5 py-3 text-sm font-semibold text-white hover:bg-luxury-gold/90 transition"
+                className="inline-flex items-center rounded-md bg-luxury-gold px-5 py-3 text-sm font-semibold text-luxury-dark hover:bg-luxury-gold/90 transition"
               >
                 {t("Request a quote", "Demander un devis")}
               </Link>

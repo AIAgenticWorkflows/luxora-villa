@@ -97,7 +97,7 @@ function ScoreLine({ review }: { review: GuestReview }) {
           href={platformUrl(review.source)}
           target="_blank"
           rel="noopener noreferrer"
-          className="underline decoration-luxury-gold/60 underline-offset-2 hover:text-luxury-gold"
+          className="underline decoration-luxury-gold/60 underline-offset-2 hover:text-luxury-bronze"
         >
           {platformName(review.source)}
         </a>
@@ -137,7 +137,7 @@ export function ReviewCard({
         <button
           type="button"
           onClick={() => setExpanded(true)}
-          className="mt-1 self-start text-sm font-semibold text-luxury-gold sm:hidden"
+          className="mt-1 self-start text-sm font-semibold text-luxury-bronze sm:hidden"
         >
           {t("Read more", "Lire la suite")}
         </button>
@@ -174,7 +174,7 @@ export function GuestQuotes({ ids, title }: { ids: string[]; title?: string }) {
         {title ?? t("What guests say", "Ce que disent les voyageurs")}
       </h2>
       <p className="text-gray-600 mb-5">
-        <RatingLinks linkClassName="text-luxury-dark font-semibold hover:text-luxury-gold" />
+        <RatingLinks linkClassName="text-luxury-dark font-semibold hover:text-luxury-bronze" />
       </p>
       <div className="grid auto-rows-fr grid-cols-1 md:grid-cols-2 gap-4">
         {picked.map((r) => (
@@ -196,12 +196,12 @@ export default function Reviews({ all = false }: { all?: boolean }) {
   const booking = formatScore(RATINGS.booking.value, RATINGS.booking.best, lang);
   const google = formatScore(RATINGS.google.value, RATINGS.google.best, lang);
   const link =
-    "text-luxury-dark font-semibold underline decoration-luxury-gold underline-offset-4 hover:text-luxury-gold transition";
+    "text-luxury-dark font-semibold underline decoration-luxury-gold underline-offset-4 hover:text-luxury-bronze transition";
   return (
     <section id="reviews" className="py-12 sm:py-20 bg-white scroll-mt-16">
       <div className="container mx-auto px-4">
         <div className="text-center mb-8 sm:mb-12">
-          <p className="text-luxury-gold text-sm font-semibold tracking-widest uppercase mb-2">
+          <p className="text-luxury-bronze text-sm font-semibold tracking-widest uppercase mb-2">
             {t("Guest Reviews", "Avis des voyageurs")}
           </p>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-luxury-dark mb-4">
@@ -266,7 +266,7 @@ export default function Reviews({ all = false }: { all?: boolean }) {
             href={RATINGS.booking.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-luxury-gold font-semibold hover:underline"
+            className="text-luxury-bronze font-semibold hover:underline"
           >
             {t("Read all reviews on Booking.com →", "Voir tous les avis sur Booking.com →")}
           </a>

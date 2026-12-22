@@ -3,8 +3,8 @@ import { useLang } from "@/i18n/LanguageContext";
 import SectionLink from "./SectionLink";
 
 /**
- * compact: on phones, two columns of icon and title only, with a link to the
- * amenities page for the descriptions. Larger screens are unchanged.
+ * compact (home page): icon and title only, two columns on phones and five on desktop,
+ * with a link to the amenities page for the descriptions.
  */
 export default function Features({ compact = false }: { compact?: boolean }) {
   const { t } = useLang();
@@ -95,7 +95,7 @@ export default function Features({ compact = false }: { compact?: boolean }) {
     <section id="features" className="py-12 sm:py-20 bg-luxury-beige scroll-mt-16">
       <div className="container mx-auto px-4">
         <div className="text-center mb-8 sm:mb-12">
-          <p className="text-luxury-gold text-sm font-semibold tracking-widest uppercase mb-2">
+          <p className="text-luxury-bronze text-sm font-semibold tracking-widest uppercase mb-2">
             {t("Amenities", "Équipements")}
           </p>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-luxury-dark mb-4">
@@ -113,37 +113,38 @@ export default function Features({ compact = false }: { compact?: boolean }) {
         </div>
 
         <div
-          className={`grid auto-rows-fr sm:grid-cols-2 lg:grid-cols-3 sm:gap-6 ${compact ? "grid-cols-2 gap-3" : "grid-cols-1 gap-3"}`}
+          className={`grid auto-rows-fr ${compact ? "grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4" : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6"}`}
         >
           {features.map((f) => (
             <div
               key={f.title}
-              className={`bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow sm:p-6 ${compact ? "flex items-center gap-2.5 p-3 sm:block" : "flex items-start gap-4 p-4 sm:block"}`}
+              className={`bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow ${compact ? "flex items-center gap-2.5 p-3 sm:gap-4 sm:p-5 lg:flex-col lg:text-center" : "flex items-start gap-4 p-4 sm:block sm:p-6"}`}
             >
               <div
-                className={`shrink-0 inline-flex rounded-full bg-luxury-blue/10 text-luxury-blue sm:p-3 sm:mb-4 ${compact ? "p-2" : "p-2.5"}`}
+                className={`shrink-0 inline-flex rounded-full bg-luxury-blue/10 text-luxury-blue sm:p-3 ${compact ? "p-2" : "p-2.5 sm:mb-4"}`}
               >
                 <f.icon size={22} />
               </div>
               <div className="min-w-0">
                 <h3
-                  className={`font-serif font-bold text-luxury-dark sm:text-lg sm:mb-2 ${compact ? "text-sm leading-tight" : "text-base mb-1"}`}
+                  className={`font-serif font-bold text-luxury-dark ${compact ? "text-sm sm:text-base leading-tight" : "text-base mb-1 sm:text-lg sm:mb-2"}`}
                 >
                   {f.title}
                 </h3>
-                <p
-                  className={`text-gray-600 text-sm leading-snug sm:leading-relaxed ${compact ? "hidden sm:block" : ""}`}
-                >
-                  {f.desc}
-                </p>
+                {!compact && (
+                  <p className="text-gray-600 text-sm leading-snug sm:leading-relaxed">{f.desc}</p>
+                )}
               </div>
             </div>
           ))}
         </div>
 
         {compact && (
-          <div className="text-center mt-6 sm:hidden">
-            <SectionLink id="amenities" className="text-luxury-gold font-semibold hover:underline">
+          <div className="text-center mt-6 sm:mt-8">
+            <SectionLink
+              id="amenities"
+              className="text-luxury-bronze font-semibold hover:underline"
+            >
               {t("See all amenities in detail →", "Voir tous les équipements en détail →")}
             </SectionLink>
           </div>

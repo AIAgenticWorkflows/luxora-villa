@@ -13,13 +13,13 @@ export default function ContactPage() {
   return (
     <div className="min-h-screen bg-luxury-beige/40">
       <Navbar />
-      <main className="pt-28 pb-16">
+      <main id="main" className="pt-28 pb-16">
         <div className="container mx-auto px-4 max-w-6xl">
           <Breadcrumbs current={t("Contact", "Contact")} />
           {/* Phones: intro, form, then contact details. Desktop: intro and details on the left, form on the right. */}
           <div className="grid grid-cols-1 lg:grid-cols-5 lg:grid-rows-[auto_1fr] gap-x-10 gap-y-8 lg:gap-y-0">
             <div className="lg:col-span-2">
-              <p className="text-luxury-gold text-sm font-semibold tracking-widest uppercase mb-2">
+              <p className="text-luxury-bronze text-sm font-semibold tracking-widest uppercase mb-2">
                 {t("Contact", "Contact")}
               </p>
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-luxury-dark mb-4">
@@ -44,7 +44,7 @@ export default function ContactPage() {
                       href={whatsappUrl(lang)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-luxury-blue hover:underline"
+                      className="text-luxury-blue underline"
                     >
                       {WHATSAPP_DISPLAY}
                     </a>
@@ -53,7 +53,7 @@ export default function ContactPage() {
                 <div>
                   <dt className="font-semibold text-luxury-dark">{t("Phone", "Téléphone")}</dt>
                   <dd>
-                    <a href="tel:+23059226558" className="text-luxury-blue hover:underline">
+                    <a href="tel:+23059226558" className="text-luxury-blue underline">
                       {WHATSAPP_DISPLAY}
                     </a>
                   </dd>
@@ -67,7 +67,7 @@ export default function ContactPage() {
                       href={GOOGLE_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-luxury-blue hover:underline"
+                      className="text-luxury-blue underline"
                     >
                       {t("Open in Google Maps", "Ouvrir dans Google Maps")}
                     </a>
@@ -100,7 +100,7 @@ export default function ContactPage() {
                       href="https://www.booking.com/hotel/mu/3-bedrooms-villa-in-pereybere.en-gb.html"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-luxury-blue hover:underline"
+                      className="text-luxury-blue underline"
                     >
                       {t("Luxora Villa on Booking.com", "Luxora Villa sur Booking.com")}
                     </a>
@@ -110,14 +110,11 @@ export default function ContactPage() {
 
               <p className="mt-8 text-sm text-gray-600">
                 {t("Before you write, you can", "Avant d'écrire, vous pouvez")}{" "}
-                <Link
-                  to={localize("/availability") as any}
-                  className="text-luxury-blue hover:underline"
-                >
+                <Link to={localize("/availability") as any} className="text-luxury-blue underline">
                   {t("check live availability", "vérifier les disponibilités")}
                 </Link>{" "}
                 {t("or read the", "ou lire la")}{" "}
-                <SectionLink id="faq" className="text-luxury-blue hover:underline">
+                <SectionLink id="faq" className="text-luxury-blue underline">
                   FAQ
                 </SectionLink>
                 .

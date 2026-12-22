@@ -82,10 +82,10 @@ export default function GuestGuide() {
   return (
     <div className="min-h-screen bg-white">
       <Navbar />
-      <main className="pt-24">
+      <main id="main" className="pt-24">
         <header className="bg-luxury-beige/40 py-10">
           <div className="container mx-auto max-w-3xl px-4">
-            <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-luxury-gold">
+            <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-luxury-bronze">
               {t("Guest guide", "Guide des voyageurs")}
             </p>
             <h1 className="font-serif text-3xl font-bold text-luxury-dark sm:text-4xl">
@@ -105,7 +105,7 @@ export default function GuestGuide() {
                 <a
                   key={id}
                   href={`#${id}`}
-                  className="rounded-full border border-luxury-gold/40 bg-white px-3 py-1 text-sm text-luxury-dark hover:bg-luxury-gold hover:text-white"
+                  className="rounded-full border border-luxury-gold/40 bg-white px-3 py-1 text-sm text-luxury-dark hover:bg-luxury-gold hover:text-luxury-dark"
                 >
                   {label}
                 </a>
@@ -127,7 +127,7 @@ export default function GuestGuide() {
                 href={wa}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#25D366] px-4 py-2 font-semibold text-white hover:opacity-90"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#25D366] px-4 py-2 font-semibold text-luxury-dark hover:opacity-90"
               >
                 <MessageCircle className="h-5 w-5" aria-hidden />
                 WhatsApp +230 5922 6558
@@ -557,7 +557,7 @@ export default function GuestGuide() {
             </p>
           </Section>
 
-          <p className="pt-4 text-xs text-gray-400">
+          <p className="pt-4 text-xs text-gray-600">
             {t(
               "Details checked in October 2026. Opening times change; please confirm before you go.",
               "Informations vérifiées en octobre 2026. Les horaires changent ; vérifiez avant de vous déplacer.",

@@ -13,7 +13,7 @@ export default function AvailabilityPage() {
   return (
     <div className="min-h-screen bg-white">
       <Navbar />
-      <main>
+      <main id="main">
         <header className="pt-28 pb-4 bg-luxury-beige/40">
           <div className="container mx-auto px-4">
             <Breadcrumbs current={t("Availability", "Disponibilités")} />

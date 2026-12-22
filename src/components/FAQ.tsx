@@ -16,7 +16,7 @@ export const faqs = [
   },
   {
     q: "What is the distance between Grand Baie beaches and Luxora Villa?",
-    a: "Pereybere Beach is a 6-minute drive from Luxora Villa and Grand Baie's public beach is about 8 minutes away. Cap Malheureux and its red-roofed church are only 5 minutes away and Bain Boeuf beach is about 8 minutes.",
+    a: "Pereybere Beach is about a 7-minute drive (3.3 km) from Luxora Villa and Grand Baie's public beach about 9 minutes (4.8 km). Cap Malheureux and its red-roofed church are about 8 minutes away, and so is Bain Boeuf beach.",
   },
   {
     q: "Can I book Luxora Villa directly to get the best rates?",
@@ -67,7 +67,7 @@ export const faqsFr: { q: string; a: string }[] = [
   },
   {
     q: "Quelle est la distance entre les plages de Grand Baie et Luxora Villa ?",
-    a: "La plage de Pereybère est à 6 minutes de route de la villa et la plage principale de Grand Baie à environ 8 minutes. Cap Malheureux et son église au toit rouge sont à seulement 5 minutes et la plage de Bain Bœuf à environ 8 minutes.",
+    a: "La plage de Pereybère est à environ 7 minutes de route de la villa (3,3 km) et la plage publique de Grand Baie à environ 9 minutes (4,8 km). Cap Malheureux et son église au toit rouge sont à environ 8 minutes, tout comme la plage de Bain Bœuf.",
   },
   {
     q: "Est-il possible de réserver Luxora Villa en direct pour obtenir de meilleurs tarifs ?",
@@ -117,7 +117,7 @@ export default function FAQ() {
     <section id="faq" className="py-12 sm:py-20 bg-white scroll-mt-16">
       <div className="container mx-auto px-4 max-w-4xl">
         <div className="text-center mb-8 sm:mb-12">
-          <p className="text-luxury-gold text-sm font-semibold tracking-widest uppercase mb-2">
+          <p className="text-luxury-bronze text-sm font-semibold tracking-widest uppercase mb-2">
             FAQ
           </p>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-luxury-dark mb-4">
@@ -173,7 +173,7 @@ export default function FAQ() {
             <button
               type="button"
               onClick={() => setShowAll(true)}
-              className="inline-flex items-center gap-1 rounded-full border border-luxury-gold px-5 py-2.5 text-sm font-semibold text-luxury-gold"
+              className="inline-flex items-center gap-1 rounded-full border border-luxury-gold px-5 py-2.5 text-sm font-semibold text-luxury-bronze"
             >
               {t(`Show all ${items.length} questions`, `Voir les ${items.length} questions`)}
             </button>

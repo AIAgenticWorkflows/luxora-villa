@@ -157,7 +157,7 @@ export default function CookieConsent() {
             <button
               type="button"
               onClick={handleAcceptAll}
-              className="shrink-0 rounded-md bg-luxury-gold px-3 py-1.5 text-xs font-semibold text-white hover:bg-luxury-gold/90 transition"
+              className="shrink-0 rounded-md bg-luxury-gold px-3 py-1.5 text-xs font-semibold text-luxury-dark hover:bg-luxury-gold/90 transition"
             >
               {t("Accept", "Accepter")}
             </button>
@@ -303,7 +303,7 @@ export default function CookieConsent() {
                   </button>
                   <button
                     onClick={handleAcceptAll}
-                    className="order-1 inline-flex items-center justify-center rounded-md bg-luxury-gold px-3 py-1.5 text-xs font-semibold text-white hover:bg-luxury-gold/90 transition sm:order-3"
+                    className="order-1 inline-flex items-center justify-center rounded-md bg-luxury-gold px-3 py-1.5 text-xs font-semibold text-luxury-dark hover:bg-luxury-gold/90 transition sm:order-3"
                   >
                     {t("Accept All", "Tout accepter")}
                   </button>
@@ -318,7 +318,7 @@ export default function CookieConsent() {
                   </button>
                   <button
                     onClick={handleSaveCustom}
-                    className="order-1 inline-flex items-center justify-center rounded-md bg-luxury-gold px-3 py-1.5 text-xs font-semibold text-white hover:bg-luxury-gold/90 transition sm:order-2"
+                    className="order-1 inline-flex items-center justify-center rounded-md bg-luxury-gold px-3 py-1.5 text-xs font-semibold text-luxury-dark hover:bg-luxury-gold/90 transition sm:order-2"
                   >
                     {t("Save Choices", "Enregistrer")}
                   </button>

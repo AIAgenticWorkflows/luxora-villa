@@ -17,13 +17,13 @@ export function whatsappUrl(lang: string) {
 export const WHATSAPP_DISPLAY = "+230 5922 6558";
 
 export default function WhatsAppButton() {
-  const { lang } = useLang();
+  const { lang, t } = useLang();
   return (
     <a
       href={whatsappUrl(lang)}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat with Luxora Villa on WhatsApp"
+      aria-label={t("Chat with Luxora Villa on WhatsApp", "Écrire à Luxora Villa sur WhatsApp")}
       data-track-area="floating_button"
       className="float-above-bar fixed bottom-5 right-5 z-50 inline-flex items-center rounded-full bg-[#25D366] p-3 text-white shadow-lg hover:bg-[#1ebe57] transition hover:-translate-y-0.5"
     >

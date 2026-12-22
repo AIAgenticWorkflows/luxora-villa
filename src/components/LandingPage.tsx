@@ -121,10 +121,10 @@ export function Prose({ children }: { children: ReactNode }) {
 export function Breadcrumbs({ current }: { current: string }) {
   const { t, home } = useLang();
   return (
-    <nav aria-label="Breadcrumb" className="text-sm text-gray-500 mb-6">
+    <nav aria-label="Breadcrumb" className="text-sm text-gray-600 mb-6">
       <ol className="flex flex-wrap items-center gap-2">
         <li>
-          <Link to={home as any} className="hover:text-luxury-gold">
+          <Link to={home as any} className="hover:text-luxury-bronze">
             {t("Home", "Accueil")}
           </Link>
         </li>
@@ -153,7 +153,7 @@ export function LandingLayout({
   return (
     <div className="min-h-screen bg-white">
       <Navbar />
-      <main>
+      <main id="main">
         {hero}
         <section className="py-12 sm:py-16">
           <div className="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-3 gap-10">
@@ -170,7 +170,7 @@ export function LandingLayout({
                       <li key={r.to}>
                         <Link
                           to={localize(r.to) as any}
-                          className="inline-block rounded-full bg-white px-4 py-2 text-sm font-medium text-luxury-dark shadow-sm hover:text-luxury-gold"
+                          className="inline-block rounded-full bg-white px-4 py-2 text-sm font-medium text-luxury-dark shadow-sm hover:text-luxury-bronze"
                         >
                           {r.label}
                         </Link>

@@ -85,7 +85,7 @@ export default function StickyBookingBar() {
             e.preventDefault();
             calendar.scrollIntoView({ behavior: "smooth" });
           }}
-          className="flex w-full items-center justify-center rounded-md bg-luxury-gold px-6 py-3 text-base font-semibold text-white shadow hover:bg-luxury-gold/90 transition"
+          className="flex w-full items-center justify-center rounded-md bg-luxury-gold px-6 py-3 text-base font-semibold text-luxury-dark shadow hover:bg-luxury-gold/90 transition"
         >
           {t("Check dates", "Voir les dates")}
         </a>

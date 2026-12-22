@@ -11,16 +11,16 @@ export default function Location() {
       icon: MapPin,
       title: t("Pereybere Beach", "Plage de Pereybère"),
       desc: t(
-        "A short 6 minute drive to Pereybere's turquoise lagoon and family friendly beach.",
-        "À 6 minutes en voiture du lagon turquoise de Pereybère et de sa plage familiale.",
+        "A short 7 minute drive to Pereybere's turquoise lagoon and family friendly beach.",
+        "À 7 minutes en voiture du lagon turquoise de Pereybère et de sa plage familiale.",
       ),
     },
     {
       icon: MapPin,
       title: t("Grand Baie Beach", "Plage de Grand Baie"),
       desc: t(
-        "About 8 minutes by car to Grand Baie village, the north's most popular beach and marina.",
-        "Environ 8 minutes en voiture jusqu'au village de Grand Baie, la plage et la marina les plus populaires du nord.",
+        "About 9 minutes by car to Grand Baie village, the north's most popular beach and marina.",
+        "Environ 9 minutes en voiture jusqu'au village de Grand Baie, la plage et la marina les plus populaires du nord.",
       ),
     },
     {
@@ -88,7 +88,7 @@ export default function Location() {
     <section id="location" className="py-12 sm:py-20 bg-luxury-beige scroll-mt-16">
       <div className="container mx-auto px-4">
         <div className="text-center mb-8 sm:mb-12">
-          <p className="text-luxury-gold text-sm font-semibold tracking-widest uppercase mb-2">
+          <p className="text-luxury-bronze text-sm font-semibold tracking-widest uppercase mb-2">
             {t("Location", "Emplacement")}
           </p>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-luxury-dark mb-4">
@@ -133,13 +133,18 @@ export default function Location() {
             </div>
           </div>
 
-          <div className="phone-rail sm:space-y-5">
+          <div
+            className="phone-rail sm:space-y-5"
+            tabIndex={0}
+            role="group"
+            aria-label={t("Nearby highlights", "À proximité")}
+          >
             {pois.map((p) => (
               <div
                 key={p.title}
                 className="flex items-start gap-4 bg-white p-5 rounded-xl shadow-sm"
               >
-                <div className="shrink-0 bg-luxury-gold rounded-full p-2.5 text-white">
+                <div className="shrink-0 bg-luxury-gold rounded-full p-2.5 text-luxury-dark">
                   <p.icon size={20} />
                 </div>
                 <div className="min-w-0">
@@ -170,7 +175,7 @@ export default function Location() {
                   rel="noopener noreferrer"
                   className="flex items-center gap-4 bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition h-full"
                 >
-                  <div className="shrink-0 bg-luxury-gold rounded-full p-2.5 text-white">
+                  <div className="shrink-0 bg-luxury-gold rounded-full p-2.5 text-luxury-dark">
                     <n.icon size={18} />
                   </div>
                   <div className="min-w-0 flex-1">

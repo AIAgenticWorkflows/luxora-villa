@@ -18,7 +18,7 @@ export default function HomePage({ guides }: { guides: BlogCard[] }) {
   return (
     <div className="min-h-screen">
       <Navbar />
-      <main>
+      <main id="main">
         <HeroSection />
         <FreeDatesBand />
         <Gallery preview />

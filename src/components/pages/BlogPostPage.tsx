@@ -3,14 +3,15 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppButton, { whatsappUrl } from "@/components/WhatsAppButton";
 import { blogPosts, type BlogPost as BlogPostType } from "@/data/blogData";
-import { useLang } from "@/i18n/LanguageContext";
+import { cardImage } from "@/lib/blog-image";
+import { frSpacing, useLang } from "@/i18n/LanguageContext";
 
 /** Article page, shared by /blog/$slug (English) and /fr/blog/$slug (French). */
 export default function BlogPostPage({ post }: { post: BlogPostType }) {
   const { lang, t, home, localize } = useLang();
   const related = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
 
-  const title = lang === "fr" && post.titleFr ? post.titleFr : post.title;
+  const title = lang === "fr" && post.titleFr ? frSpacing(post.titleFr) : post.title;
   const excerpt = lang === "fr" && post.excerptFr ? post.excerptFr : post.excerpt;
   const category = lang === "fr" && post.categoryFr ? post.categoryFr : post.category;
   const imageAlt = lang === "fr" && post.imageAltFr ? post.imageAltFr : post.imageAlt;
@@ -18,21 +19,21 @@ export default function BlogPostPage({ post }: { post: BlogPostType }) {
   return (
     <div className="min-h-screen bg-white">
       <Navbar />
-      <main className="pt-24 pb-16">
+      <main id="main" className="pt-24 pb-16">
         <article className="container mx-auto px-4 max-w-3xl">
           <nav className="text-sm text-gray-600 mb-4" aria-label="Breadcrumb">
-            <Link to={home as any} className="hover:text-luxury-gold">
+            <Link to={home as any} className="hover:text-luxury-bronze">
               {t("Home", "Accueil")}
             </Link>{" "}
             /{" "}
-            <Link to={localize("/blog") as any} className="hover:text-luxury-gold">
+            <Link to={localize("/blog") as any} className="hover:text-luxury-bronze">
               {t("Blog", "Blog")}
             </Link>{" "}
             / <span className="text-luxury-dark">{category}</span>
           </nav>
 
           <header className="mb-8">
-            <p className="text-luxury-gold text-xs font-semibold uppercase tracking-widest mb-2">
+            <p className="text-luxury-bronze text-xs font-semibold uppercase tracking-widest mb-2">
               {category} · {post.readingMinutes} {t("min read", "min de lecture")}
             </p>
             <h1 className="font-serif text-3xl md:text-5xl font-bold text-luxury-dark leading-tight mb-4">
@@ -172,7 +173,7 @@ export default function BlogPostPage({ post }: { post: BlogPostType }) {
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <Link
                 to={home as any}
-                className="inline-flex items-center rounded-md border border-luxury-gold text-luxury-gold px-6 py-3 text-sm font-semibold hover:bg-luxury-gold hover:text-white transition"
+                className="inline-flex items-center rounded-md border border-luxury-gold text-luxury-bronze px-6 py-3 text-sm font-semibold hover:bg-luxury-gold hover:text-luxury-dark transition"
               >
                 {t("Visit our Luxury Villa", "Découvrir notre villa de luxe")}
               </Link>
@@ -180,7 +181,7 @@ export default function BlogPostPage({ post }: { post: BlogPostType }) {
                 href={whatsappUrl(lang)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center rounded-md bg-luxury-gold px-6 py-3 text-sm font-semibold text-white hover:bg-luxury-gold/90 transition"
+                className="inline-flex items-center rounded-md bg-luxury-gold px-6 py-3 text-sm font-semibold text-luxury-dark hover:bg-luxury-gold/90 transition"
               >
                 {t("Check availability", "Vérifier la disponibilité")}
               </a>
@@ -193,7 +194,7 @@ export default function BlogPostPage({ post }: { post: BlogPostType }) {
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {related.map((p) => {
-                const rTitle = lang === "fr" && p.titleFr ? p.titleFr : p.title;
+                const rTitle = lang === "fr" && p.titleFr ? frSpacing(p.titleFr) : p.title;
                 const rCategory = lang === "fr" && p.categoryFr ? p.categoryFr : p.category;
                 return (
                   <Link
@@ -203,7 +204,7 @@ export default function BlogPostPage({ post }: { post: BlogPostType }) {
                   >
                     <div className="aspect-[4/3] bg-luxury-beige overflow-hidden">
                       <img
-                        src={p.image}
+                        {...cardImage(p.image)}
                         alt={lang === "fr" && p.imageAltFr ? p.imageAltFr : p.imageAlt}
                         loading="lazy"
                         width={400}
@@ -212,10 +213,10 @@ export default function BlogPostPage({ post }: { post: BlogPostType }) {
                       />
                     </div>
                     <div className="p-4">
-                      <p className="text-xs text-luxury-gold font-semibold uppercase tracking-wider mb-1">
+                      <p className="text-xs text-luxury-bronze font-semibold uppercase tracking-wider mb-1">
                         {rCategory}
                       </p>
-                      <h3 className="font-serif font-bold text-luxury-dark group-hover:text-luxury-gold transition">
+                      <h3 className="font-serif font-bold text-luxury-dark group-hover:text-luxury-bronze transition">
                         {rTitle}
                       </h3>
                     </div>
