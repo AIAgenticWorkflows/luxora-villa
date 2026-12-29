@@ -158,8 +158,8 @@ export default function PereyberePage() {
         <h2>{t("How far is everything?", "À quelle distance se trouve tout ?")}</h2>
         <p>
           {t(
-            "The villa is inland from Pereybere Beach, in a residential lane between Pereybere, Grand Baie and Cap Malheureux. A car is the easiest way around: everything below is ten minutes or less away, except Mont Choisy and the airport. Pereybere Beach is also 2.6 km on foot, about 35 minutes.",
-            "La villa se trouve dans les terres, dans une rue résidentielle entre Pereybère, Grand Baie et Cap Malheureux. La voiture est le moyen le plus simple de se déplacer : tout ce qui suit est à dix minutes ou moins, sauf Mont Choisy et l'aéroport. La plage de Pereybère est aussi à 2,6 km à pied, environ 35 minutes.",
+            "The villa is inland from Pereybere Beach, in a residential lane between Pereybere, Grand Baie and Cap Malheureux. A car is the easiest way around: everything below is ten minutes or less away, except Mont Choisy and the airport.",
+            "La villa se trouve dans les terres, dans une rue résidentielle entre Pereybère, Grand Baie et Cap Malheureux. La voiture est le moyen le plus simple de se déplacer : tout ce qui suit est à dix minutes ou moins, sauf Mont Choisy et l'aéroport.",
           )}
         </p>
         <DistanceTable
