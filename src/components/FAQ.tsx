@@ -16,7 +16,7 @@ export const faqs = [
   },
   {
     q: "What is the distance between Grand Baie beaches and Luxora Villa?",
-    a: "Pereybere Beach is about a 7-minute drive (3.3 km) from Luxora Villa and Grand Baie's public beach about 9 minutes (4.8 km). Cap Malheureux and its red-roofed church are about 8 minutes away, and so is Bain Boeuf beach.",
+    a: "Pereybere Beach is about a 6-minute drive (3.3 km) from Luxora Villa and Grand Baie's public beach about 9 minutes (4.8 km). Cap Malheureux and its red-roofed church are about 8 minutes away, and so is Bain Boeuf beach.",
   },
   {
     q: "Can I book Luxora Villa directly to get the best rates?",
@@ -67,7 +67,7 @@ export const faqsFr: { q: string; a: string }[] = [
   },
   {
     q: "Quelle est la distance entre les plages de Grand Baie et Luxora Villa ?",
-    a: "La plage de Pereybère est à environ 7 minutes de route de la villa (3,3 km) et la plage publique de Grand Baie à environ 9 minutes (4,8 km). Cap Malheureux et son église au toit rouge sont à environ 8 minutes, tout comme la plage de Bain Bœuf.",
+    a: "La plage de Pereybère est à environ 6 minutes de route de la villa (3,3 km) et la plage publique de Grand Baie à environ 9 minutes (4,8 km). Cap Malheureux et son église au toit rouge sont à environ 8 minutes, tout comme la plage de Bain Bœuf.",
   },
   {
     q: "Est-il possible de réserver Luxora Villa en direct pour obtenir de meilleurs tarifs ?",

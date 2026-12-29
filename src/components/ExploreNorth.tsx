@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { Waves, Landmark, Sailboat, Car } from "lucide-react";
 import { useLang } from "@/i18n/LanguageContext";
+import { distancesFor } from "@/data/distances";
 
-// Driving distances measured on Google Maps from the villa pin on 10 Nov 2026.
-// Times are typical and change with traffic.
+// Places also listed in src/data/distances.ts take their figures from there, so every page gives
+// the same distance. The others were measured on Google Maps from the villa pin on 10 Nov 2026.
 const ORIGIN = "-20.003798,57.607427";
 const directions = (q: string) =>
   `https://www.google.com/maps/dir/?api=1&origin=${ORIGIN}&destination=${encodeURIComponent(q)}`;
@@ -17,8 +18,15 @@ type Place = {
 };
 
 export default function ExploreNorth() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const min = (n: number) => t(`${n} min drive`, `${n} min en voiture`);
+  const drive = (id: string) => {
+    const [d] = distancesFor([id]);
+    return {
+      dist: `${d.km} km`,
+      time: min(d.min),
+    };
+  };
 
   const tabs: { id: string; label: string; icon: typeof Waves; intro?: string; places: Place[] }[] =
     [
@@ -33,8 +41,7 @@ export default function ExploreNorth() {
               "A small, calm lagoon that is good for swimming and snorkelling, with snack stalls by the road.",
               "Un petit lagon calme, idéal pour nager et faire du snorkeling, avec des marchands au bord de la route.",
             ),
-            dist: "3.3 km",
-            time: min(7),
+            ...drive("pereybere-beach"),
             q: "Pereybere Public Beach, Grand Baie",
           },
           {
@@ -53,8 +60,7 @@ export default function ExploreNorth() {
               "The beach in the bay itself, next to the restaurants, bars and boat departures.",
               "La plage dans la baie, à côté des restaurants, des bars et des départs en bateau.",
             ),
-            dist: "3.5 km",
-            time: min(9),
+            ...drive("grand-baie-beach"),
             q: "Grand Baie Public Beach, Grand Baie",
           },
           {
@@ -73,8 +79,7 @@ export default function ExploreNorth() {
               "A small, quiet beach with a calm lagoon, away from the crowds.",
               "Une petite plage tranquille au lagon calme, loin de la foule.",
             ),
-            dist: "4.5 km",
-            time: min(8),
+            ...drive("bain-boeuf"),
             q: "Bain Boeuf Public Beach",
           },
           {
@@ -83,8 +88,7 @@ export default function ExploreNorth() {
               "The prettiest beach in Grand Baie, a small cove with soft sand and shady casuarina trees.",
               "La plus jolie plage de Grand Baie, une petite crique au sable fin ombragée par les filaos.",
             ),
-            dist: "4.9 km",
-            time: min(10),
+            ...drive("la-cuvette"),
             q: "La Cuvette Public Beach, Grand Baie",
           },
         ],
@@ -100,8 +104,7 @@ export default function ExploreNorth() {
               "The red roofed chapel of Notre-Dame Auxiliatrice, facing Coin de Mire. Beautiful at sunset.",
               "La chapelle au toit rouge de Notre-Dame Auxiliatrice, face au Coin de Mire. Magnifique au coucher du soleil.",
             ),
-            dist: "3.1 km",
-            time: min(8),
+            ...drive("cap-malheureux"),
             q: "Notre-Dame Auxiliatrice de Cap Malheureux",
           },
           {
@@ -141,8 +144,8 @@ export default function ExploreNorth() {
         label: t("Boat trips", "Sorties en mer"),
         icon: Sailboat,
         intro: t(
-          "Most trips leave from Grand Baie, 3.5 km from the villa (about 9 minutes by car). Book a day or two ahead in December and January.",
-          "La plupart des sorties partent de Grand Baie, à 3,5 km de la villa (environ 9 minutes en voiture). Réservez un ou deux jours à l'avance en décembre et janvier.",
+          "Most trips leave from Grand Baie, about 9 minutes from the villa by car. Book a day or two ahead in December and January.",
+          "La plupart des sorties partent de Grand Baie, à environ 9 minutes de la villa en voiture. Réservez un ou deux jours à l'avance en décembre et janvier.",
         ),
         places: [
           {
@@ -151,8 +154,7 @@ export default function ExploreNorth() {
               "Full day cruises past Coin de Mire to Flat Island and Ilot Gabriel, usually with a barbecue lunch.",
               "Croisières à la journée le long du Coin de Mire jusqu'à l'île Plate et l'îlot Gabriel, souvent avec déjeuner barbecue.",
             ),
-            dist: "3.5 km",
-            time: min(9),
+            ...drive("grand-baie-beach"),
             q: "Grand Baie Public Beach, Grand Baie",
           },
           {
@@ -161,8 +163,7 @@ export default function ExploreNorth() {
               "Dive centres in Grand Baie run boat trips to the reefs and wrecks off the north coast.",
               "Les centres de plongée de Grand Baie proposent des sorties vers les récifs et épaves au large du nord.",
             ),
-            dist: "3.5 km",
-            time: min(9),
+            ...drive("grand-baie-beach"),
             q: "Grand Baie Public Beach, Grand Baie",
           },
           {
@@ -174,8 +175,7 @@ export default function ExploreNorth() {
               "An easy way to see the reef without swimming, good for children and non swimmers.",
               "Une façon simple de voir le récif sans nager, idéale pour les enfants et les non nageurs.",
             ),
-            dist: "3.5 km",
-            time: min(9),
+            ...drive("grand-baie-beach"),
             q: "Grand Baie Public Beach, Grand Baie",
           },
           {
@@ -184,8 +184,7 @@ export default function ExploreNorth() {
               "Half and full day fishing charters leave from the Grand Baie area.",
               "Des sorties de pêche à la demi-journée ou à la journée partent de Grand Baie.",
             ),
-            dist: "3.5 km",
-            time: min(9),
+            ...drive("grand-baie-beach"),
             q: "Grand Baie Public Beach, Grand Baie",
           },
         ],
@@ -255,7 +254,7 @@ export default function ExploreNorth() {
                   <div className="flex items-baseline justify-between gap-3">
                     <h4 className="font-semibold text-luxury-dark leading-tight">{p.name}</h4>
                     <span className="shrink-0 font-semibold text-luxury-dark text-sm">
-                      {p.dist}
+                      {lang === "fr" ? p.dist.replace(".", ",") : p.dist}
                     </span>
                   </div>
                   <p className="text-gray-600 text-sm mt-1">{p.desc}</p>

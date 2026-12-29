@@ -39,8 +39,8 @@ export default function PereyberePage() {
             "Location villa à Pereybère avec piscine privée",
           )}
           intro={t(
-            "Luxora Villa is a new 3-bedroom villa for up to six, with its own pool, jacuzzi and rooftop, in a quiet residential lane seven minutes' drive from Pereybere Beach.",
-            "Luxora Villa est une villa neuve de 3 chambres pour six personnes, avec piscine, jacuzzi et toit-terrasse, dans une rue résidentielle calme à sept minutes en voiture de la plage de Pereybère.",
+            "Luxora Villa is a new 3-bedroom villa for up to six, with its own pool, jacuzzi and rooftop, in a quiet residential lane six minutes' drive from Pereybere Beach.",
+            "Luxora Villa est une villa neuve de 3 chambres pour six personnes, avec piscine, jacuzzi et toit-terrasse, dans une rue résidentielle calme à six minutes en voiture de la plage de Pereybère.",
           )}
           image="/lovable-uploads/villa-pool-exterior.webp"
           imageAlt={t(
@@ -118,7 +118,7 @@ export default function PereyberePage() {
                 "Upstairs bedroom opening onto a private balcony at Luxora Villa",
                 "Chambre à l'étage ouverte sur un balcon privé, Luxora Villa",
               ),
-              caption: t("Master bedroom with balcony", "Chambre principale avec balcon"),
+              caption: t("Upstairs bedroom with balcony", "Chambre à l'étage avec balcon"),
             },
             {
               src: "/lovable-uploads/e3a75e0b-1d08-435c-a198-a5bb92cd996e.webp",
@@ -158,8 +158,8 @@ export default function PereyberePage() {
         <h2>{t("How far is everything?", "À quelle distance se trouve tout ?")}</h2>
         <p>
           {t(
-            "The villa is inland from Pereybere Beach, in a residential lane between Pereybere, Grand Baie and Cap Malheureux. A car is the easiest way around: everything below is ten minutes or less away, except Mont Choisy and the airport. Pereybere Beach is also 2.6 km on foot, about 35 minutes.",
-            "La villa se trouve dans les terres, dans une rue résidentielle entre Pereybère, Grand Baie et Cap Malheureux. La voiture est le moyen le plus simple de se déplacer : tout ce qui suit est à dix minutes ou moins, sauf Mont Choisy et l'aéroport. La plage de Pereybère est aussi à 2,6 km à pied, environ 35 minutes.",
+            "The villa is inland from Pereybere Beach, in a residential lane between Pereybere, Grand Baie and Cap Malheureux. A car is the easiest way around: everything below is ten minutes or less away, except Mont Choisy and the airport.",
+            "La villa se trouve dans les terres, dans une rue résidentielle entre Pereybère, Grand Baie et Cap Malheureux. La voiture est le moyen le plus simple de se déplacer : tout ce qui suit est à dix minutes ou moins, sauf Mont Choisy et l'aéroport.",
           )}
         </p>
         <DistanceTable

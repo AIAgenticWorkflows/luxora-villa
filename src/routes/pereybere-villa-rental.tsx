@@ -5,7 +5,7 @@ import { villaPageJsonLd } from "@/data/villa-jsonld";
 
 const TITLE = "Villa in Pereybere with Private Pool, Sleeps 6 | Luxora Villa";
 const DESCRIPTION =
-  "Rent a whole villa in Pereybere, North Mauritius: 3 bedrooms, private pool, jacuzzi and rooftop terrace, 7 minutes' drive from Pereybere Beach. Rated 9.2/10. Book direct with the owner.";
+  "Rent a whole villa in Pereybere, North Mauritius: 3 bedrooms, private pool, jacuzzi and rooftop terrace, 6 minutes' drive from Pereybere Beach. Rated 9.2/10. Book direct with the owner.";
 
 export const Route = createFileRoute("/pereybere-villa-rental")({
   component: PereyberePage,

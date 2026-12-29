@@ -5,7 +5,7 @@ import { villaPageJsonLd } from "@/data/villa-jsonld";
 
 const TITLE = "Location villa à Pereybère avec piscine privée | Luxora Villa";
 const DESCRIPTION =
-  "Louez une villa entière à Pereybère, nord de l'Île Maurice : 3 chambres, piscine privée, jacuzzi et toit-terrasse, à 7 minutes en voiture de la plage. Notée 9,2/10. Réservez en direct.";
+  "Louez une villa entière à Pereybère, nord de l'Île Maurice : 3 chambres, piscine privée, jacuzzi et toit-terrasse, à 6 minutes en voiture de la plage. Notée 9,2/10. Réservez en direct.";
 
 export const Route = createFileRoute("/fr/pereybere-villa-rental")({
   component: PereyberePage,

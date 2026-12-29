@@ -9,6 +9,7 @@ import {
 import { GuestQuotes } from "@/components/Reviews";
 import { useLang } from "@/i18n/LanguageContext";
 import { distancesFor } from "@/data/distances";
+import { ratingsSentence } from "@/data/reviews";
 
 export default function GrandBaiePage() {
   const { t, localize } = useLang();
@@ -71,11 +72,16 @@ export default function GrandBaiePage() {
           </li>
           <li>
             {t(
-              "3 air-conditioned bedrooms, sleeps 6",
-              "3 chambres climatisées, jusqu'à 6 personnes",
+              "3 air-conditioned bedrooms (two king beds, one queen), sleeps 6",
+              "3 chambres climatisées (deux lits king-size, un lit queen-size), jusqu'à 6 personnes",
             )}
           </li>
-          <li>{t("2 bathrooms including a spa jacuzzi", "2 salles de bain dont un jacuzzi")}</li>
+          <li>
+            {t(
+              "2 bathrooms, one with a jacuzzi bath",
+              "2 salles de bain, dont une avec baignoire jacuzzi",
+            )}
+          </li>
           <li>
             {t(
               "Rooftop terrace with sunset views",
@@ -90,7 +96,19 @@ export default function GrandBaiePage() {
             )}
           </li>
           <li>{t("A host who lives nearby", "Un hôte qui habite à proximité")}</li>
+          <li>
+            {t(
+              "Check-in from 15:00, check-out by 11:00, minimum stay of 2 nights",
+              "Arrivée à partir de 15h00, départ avant 11h00, séjour minimum de 2 nuits",
+            )}
+          </li>
         </ul>
+        <p>
+          {t(
+            `You rent the whole house directly from the owner. Guests rate it ${ratingsSentence("en")}.`,
+            `Vous louez toute la maison, directement auprès du propriétaire. Les voyageurs la notent ${ratingsSentence("fr")}.`,
+          )}
+        </p>
 
         <PhotoStrip
           photos={[
@@ -158,6 +176,20 @@ export default function GrandBaiePage() {
             "airport",
           ])}
         />
+
+        <h2>{t("Is this villa right for your trip?", "Cette villa vous convient-elle ?")}</h2>
+        <p>
+          {t(
+            "Luxora Villa suits a family or a group of friends of up to six who want a pool to themselves, a quiet street at night and a kitchen to cook in, with a car to reach the beaches and Grand Baie's restaurants in under ten minutes.",
+            "Luxora Villa convient à une famille ou à un groupe d'amis, jusqu'à six personnes, qui veulent une piscine rien que pour eux, une rue calme la nuit et une cuisine pour préparer leurs repas, avec une voiture pour rejoindre les plages et les restaurants de Grand Baie en moins de dix minutes.",
+          )}
+        </p>
+        <p>
+          {t(
+            "Pereybere Beach is 6 minutes away by car. There is no daily housekeeping or chef, and pets are not allowed. A cot is available on request.",
+            "La plage de Pereybère est à 6 minutes en voiture. Il n'y a ni ménage quotidien ni chef, et les animaux ne sont pas acceptés. Un lit bébé est disponible sur demande.",
+          )}
+        </p>
 
         <h2>{t("Things to do in Grand Baie", "Que faire à Grand Baie")}</h2>
         <p>

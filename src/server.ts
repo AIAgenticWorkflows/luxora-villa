@@ -61,8 +61,9 @@ const CANONICAL_ORIGIN = "https://www.luxoravilla.com";
 // when the project is published from Lovable, so it drifts out of date, and search engines and
 // AI assistants index it as a second Luxora Villa site with old facts. A permanent redirect
 // passes each of its pages to the same page on the real domain.
-// Exact names only: Lovable's editor previews use other hostnames and must keep working.
-const RETIRED_HOSTS = new Set(["luxora-villa.lovable.app"]);
+// The Vercel address is where www.luxoravilla.com is hosted, and answers with a second copy too.
+// Exact names only: Lovable's and Vercel's previews use other hostnames and must keep working.
+const RETIRED_HOSTS = new Set(["luxora-villa.lovable.app", "luxora-villa.vercel.app"]);
 
 function isRetiredHost(request: Request, url: URL): boolean {
   const names = [url.hostname];
