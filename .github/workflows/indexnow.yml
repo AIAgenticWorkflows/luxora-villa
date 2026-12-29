@@ -1,0 +1,61 @@
+# Tells Bing (which Copilot and other assistants search) and the other IndexNow search engines
+# about pages that changed. Each Monday it sends the pages whose <lastmod> in the live sitemap is
+# from the last 8 days. "Run workflow" with all = true sends every page.
+name: Tell search engines about changed pages
+
+on:
+  schedule:
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+    inputs:
+      all:
+        description: Send every page, not just the recent ones
+        type: boolean
+        default: false
+
+permissions: {}
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Send pages
+        env:
+          HOST: www.luxoravilla.com
+          # Public by design: the same value is served at /<key>.txt to prove the site is ours.
+          KEY: b6bb9ba5841b57a57578f16b0c8ef8bc
+          SEND_ALL: ${{ inputs.all }}
+        run: |
+          python3 - <<'PY'
+          import datetime, json, os, urllib.request
+          import xml.etree.ElementTree as ET
+
+          host, key = os.environ["HOST"], os.environ["KEY"]
+          agent = {"User-Agent": "luxora-villa-indexnow"}
+
+          def get(url):
+              req = urllib.request.Request(url, headers=agent)
+              return urllib.request.urlopen(req, timeout=30).read()
+
+          if get(f"https://{host}/{key}.txt").decode().strip() != key:
+              raise SystemExit("The key file is not live on the site yet.")
+
+          ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+          since = (datetime.date.today() - datetime.timedelta(days=8)).isoformat()
+          send_all = os.environ.get("SEND_ALL") == "true"
+          urls = [
+              u.findtext("s:loc", namespaces=ns)
+              for u in ET.fromstring(get(f"https://{host}/sitemap.xml")).findall("s:url", ns)
+              if send_all or (u.findtext("s:lastmod", "", ns) >= since)
+          ]
+          if not urls:
+              raise SystemExit(0)
+          body = json.dumps({"host": host, "key": key, "urlList": urls}).encode()
+          req = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=body,
+              headers={**agent, "Content-Type": "application/json; charset=utf-8"},
+          )
+          print(len(urls), "pages sent, answer", urllib.request.urlopen(req, timeout=30).status)
+          PY

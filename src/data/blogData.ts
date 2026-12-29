@@ -399,7 +399,7 @@ export const blogPosts: BlogPost[] = [
         type: "p",
         text: "The bay itself is calm and shallow, which is why families come back year after year. La Cuvette is the prettiest public beach in Grand Baie, tucked between two headlands with soft sand and shady casuarina trees. Pereybere Public Beach, seven minutes by car from Luxora Villa, has better swimming and snorkelling right off the sand. Mont Choisy, ten minutes south, is the longest beach in the north and perfect for a sunset walk.",
         textFr:
-          "La baie elle-même est calme et peu profonde, c'est pourquoi les familles y reviennent année après année. La Cuvette est la plus jolie plage publique de Grand Baie, nichée entre deux falaises de sable fin sous les filaos. La plage publique de Pereybère, à 6 minutes en voiture de Luxora Villa, offre une baignade et un snorkeling d'exception. Mont Choisy, à 10 minutes au sud, est la plus longue plage du nord et se prête magnifiquement à une promenade au coucher du soleil.",
+          "La baie elle-même est calme et peu profonde, c'est pourquoi les familles y reviennent année après année. La Cuvette est la plus jolie plage publique de Grand Baie, nichée entre deux falaises de sable fin sous les filaos. La plage publique de Pereybère, à 7 minutes en voiture de Luxora Villa, offre une baignade et un snorkeling d'exception. Mont Choisy, à 10 minutes au sud, est la plus longue plage du nord et se prête magnifiquement à une promenade au coucher du soleil.",
       },
       {
         type: "h2",
@@ -507,9 +507,9 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "Small, sheltered cove six minutes from Luxora Villa. Good snorkelling on the left side, casual restaurants across the road and lifeguards at weekends.",
+        text: "Small, sheltered cove seven minutes' drive from Luxora Villa. Good snorkelling on the left side, casual restaurants across the road and lifeguards at weekends.",
         textFr:
-          "Une petite crique abritée à six minutes de Luxora Villa. Idéal pour le snorkeling sur le côté gauche, avec des restaurants sympathiques de l'autre côté de la route et des sauveteurs le week-end.",
+          "Une petite crique abritée à sept minutes en voiture de Luxora Villa. Idéal pour le snorkeling sur le côté gauche, avec des restaurants sympathiques de l'autre côté de la route et des sauveteurs le week-end.",
       },
       {
         type: "h3",
@@ -824,9 +824,9 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "Only fifteen minutes from Luxora Villa. Home to the giant water lilies and a spice garden.",
+        text: "About twenty minutes by car from Luxora Villa. Home to the giant water lilies and a spice garden.",
         textFr:
-          "À seulement quinze minutes de la villa. Admirez les nénuphars géants et découvrez le jardin des épices.",
+          "À environ vingt minutes en voiture de la villa. Admirez les nénuphars géants et découvrez le jardin des épices.",
       },
       {
         type: "h3",

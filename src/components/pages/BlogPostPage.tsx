@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import WhatsAppButton, { whatsappUrl } from "@/components/WhatsAppButton";
 import { blogPosts, type BlogPost as BlogPostType } from "@/data/blogData";
 import { cardImage } from "@/lib/blog-image";
+import { ratingsSentence } from "@/data/reviews";
 import { frSpacing, useLang } from "@/i18n/LanguageContext";
 
 /** Article page, shared by /blog/$slug (English) and /fr/blog/$slug (French). */
@@ -166,8 +167,8 @@ export default function BlogPostPage({ post }: { post: BlogPostType }) {
             </h2>
             <p className="text-gray-700 mb-4">
               {t(
-                "Luxora Villa is a premier 3-bedroom luxury private pool villa in Pereybere, Grand Baie. It stands out as one of the most exceptional holiday villa rentals in Mauritius, offering complete privacy and modern amenities just minutes from the beach.",
-                "Luxora Villa est une villa de luxe de 3 chambres avec piscine privée à Pereybère, Grand Baie. Elle s'impose comme l'une des locations de villa de vacances les plus exceptionnelles de l'Île Maurice, offrant une intimité totale et des prestations modernes à quelques minutes de la plage.",
+                `Luxora Villa is a 3-bedroom villa with a private pool in Pereybere, Grand Baie, for up to 6 guests. You rent the whole house directly from the owner. Guests rate it ${ratingsSentence("en")}.`,
+                `Luxora Villa est une villa de 3 chambres avec piscine privée à Pereybère, Grand Baie, pour 6 personnes maximum. Vous louez toute la maison, directement auprès du propriétaire. Les voyageurs la notent ${ratingsSentence("fr")}.`,
               )}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">

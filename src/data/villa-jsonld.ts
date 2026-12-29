@@ -30,9 +30,12 @@ export function villaJsonLd(lang: "en" | "fr") {
     additionalType: "Villa",
     identifier: "luxora-villa-pereybere",
     name: "Luxora Villa",
-    alternateName: fr
-      ? ["Luxora Villa Pereybère", "Luxora Villa Grand Baie"]
-      : ["Luxora Villa Pereybere", "Luxora Villa Grand Baie"],
+    // The last one is the villa's name on Booking.com and the sites that copy it (Agoda and others).
+    alternateName: [
+      fr ? "Luxora Villa Pereybère" : "Luxora Villa Pereybere",
+      "Luxora Villa Grand Baie",
+      "Luxora Villa with Private Pool near Pereybere Beach",
+    ],
     description: fr
       ? "Luxora Villa est une villa de 3 chambres avec piscine privée à Pereybère, Grand Baie, dans le nord de l'Île Maurice. Toit-terrasse, baignoire jacuzzi dans une salle de bain, WiFi et climatisation, à quelques minutes en voiture de la plage de Pereybère et des restaurants de Grand Baie. Louée en entier, jusqu'à 6 personnes."
       : "Luxora Villa is a 3-bedroom villa with a private pool in Pereybere, Grand Baie, in the north of Mauritius. It has a rooftop terrace, a jacuzzi bath in one bathroom, Wi-Fi and air conditioning, a few minutes' drive from Pereybere Beach and the restaurants of Grand Baie. Rented as a whole, sleeps up to 6.",

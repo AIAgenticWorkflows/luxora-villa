@@ -118,7 +118,7 @@ export default function PereyberePage() {
                 "Upstairs bedroom opening onto a private balcony at Luxora Villa",
                 "Chambre à l'étage ouverte sur un balcon privé, Luxora Villa",
               ),
-              caption: t("Master bedroom with balcony", "Chambre principale avec balcon"),
+              caption: t("Upstairs bedroom with balcony", "Chambre à l'étage avec balcon"),
             },
             {
               src: "/lovable-uploads/e3a75e0b-1d08-435c-a198-a5bb92cd996e.webp",

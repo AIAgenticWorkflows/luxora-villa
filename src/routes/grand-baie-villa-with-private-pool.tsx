@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import GrandBaiePage from "@/components/pages/GrandBaiePage";
 import { landingHead } from "@/components/LandingPage";
+import { villaPageJsonLd } from "@/data/villa-jsonld";
 
 const TITLE = "Grand Baie Villa with Private Pool | 3 Bedrooms, Sleeps 6 | Luxora Villa";
 const DESCRIPTION =
@@ -14,6 +15,16 @@ export const Route = createFileRoute("/grand-baie-villa-with-private-pool")({
       title: TITLE,
       description: DESCRIPTION,
       breadcrumb: "Grand Baie villa with private pool",
-      image: "https://www.luxoravilla.com/lovable-uploads/abb57903-7d11-459c-9ffe-7005a3f030b6.webp",
+      image:
+        "https://www.luxoravilla.com/lovable-uploads/abb57903-7d11-459c-9ffe-7005a3f030b6.webp",
+      extraJsonLd: [
+        villaPageJsonLd({
+          path: "/grand-baie-villa-with-private-pool",
+          name: TITLE,
+          description: DESCRIPTION,
+          lang: "en",
+          dateModified: "2026-12-29",
+        }),
+      ],
     }),
 });

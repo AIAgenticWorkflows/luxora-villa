@@ -34,8 +34,25 @@ ${blogAlt(path)}
             );
           })
           .join("\n");
-        // Pages whose content changed recently, so Google knows to come back.
-        const lastmod: Record<string, string> = { "/pereybere-villa-rental": "2026-12-22" };
+        // When each page's text last changed. Update a date only when its content changes: search
+        // engines ignore the dates if they aren't true, and .github/workflows/indexnow.yml sends
+        // Bing the pages dated in the last few days.
+        const lastmod: Record<string, string> = {
+          "/": "2026-12-29",
+          "/pereybere-villa-rental": "2026-12-29",
+          "/grand-baie-villa-with-private-pool": "2026-12-29",
+          "/location": "2026-12-29",
+          "/contact": "2026-12-22",
+          "/availability": "2026-12-22",
+          "/gallery": "2026-12-22",
+          "/amenities": "2026-12-22",
+          "/reviews": "2026-12-22",
+          "/faq": "2026-12-22",
+        };
+        const newestPost = blogPosts
+          .map((p) => p.dateUpdated)
+          .sort()
+          .at(-1);
         const staticPages = [
           ["/pereybere-villa-rental", "0.9"],
           ["/grand-baie-villa-with-private-pool", "0.9"],
@@ -66,6 +83,7 @@ ${alt}${path === "/gallery" ? galleryPhotos : ""}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>${BASE_URL}/</loc>
+    <lastmod>${lastmod["/"]}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="${BASE_URL}/" />
@@ -74,6 +92,7 @@ ${alt}${path === "/gallery" ? galleryPhotos : ""}
   </url>
   <url>
     <loc>${BASE_URL}/fr</loc>
+    <lastmod>${lastmod["/"]}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="${BASE_URL}/" />
@@ -83,12 +102,14 @@ ${alt}${path === "/gallery" ? galleryPhotos : ""}
 ${staticPages}
   <url>
     <loc>${BASE_URL}/blog</loc>
+    <lastmod>${newestPost}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
 ${blogAlt("/blog")}
   </url>
   <url>
     <loc>${BASE_URL}/fr/blog</loc>
+    <lastmod>${newestPost}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
 ${blogAlt("/blog")}
