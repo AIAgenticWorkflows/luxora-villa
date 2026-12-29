@@ -47,7 +47,7 @@ ${blogAlt(path)}
           "/gallery": "2026-12-22",
           "/amenities": "2026-12-22",
           "/reviews": "2026-12-22",
-          "/faq": "2026-12-22",
+          "/faq": "2026-12-29",
         };
         const newestPost = blogPosts
           .map((p) => p.dateUpdated)

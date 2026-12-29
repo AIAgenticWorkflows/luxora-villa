@@ -39,8 +39,8 @@ export default function PereyberePage() {
             "Location villa à Pereybère avec piscine privée",
           )}
           intro={t(
-            "Luxora Villa is a new 3-bedroom villa for up to six, with its own pool, jacuzzi and rooftop, in a quiet residential lane seven minutes' drive from Pereybere Beach.",
-            "Luxora Villa est une villa neuve de 3 chambres pour six personnes, avec piscine, jacuzzi et toit-terrasse, dans une rue résidentielle calme à sept minutes en voiture de la plage de Pereybère.",
+            "Luxora Villa is a new 3-bedroom villa for up to six, with its own pool, jacuzzi and rooftop, in a quiet residential lane six minutes' drive from Pereybere Beach.",
+            "Luxora Villa est une villa neuve de 3 chambres pour six personnes, avec piscine, jacuzzi et toit-terrasse, dans une rue résidentielle calme à six minutes en voiture de la plage de Pereybère.",
           )}
           image="/lovable-uploads/villa-pool-exterior.webp"
           imageAlt={t(

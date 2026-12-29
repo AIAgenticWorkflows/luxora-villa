@@ -1,6 +1,7 @@
 /**
  * Driving distances from the villa pin (-20.003798, 57.607427), measured on Google Maps on
- * 10 December 2026 around midday. Times are typical and vary with traffic.
+ * 10 December 2026 around midday. Times are typical and vary with traffic. Pereybere Beach is
+ * 6 minutes, the figure the owner uses (29 December 2026).
  */
 export interface Distance {
   id: string;
@@ -16,7 +17,7 @@ export const DISTANCES: Distance[] = [
     id: "pereybere-beach",
     name: { en: "Pereybere Public Beach", fr: "Plage publique de Pereybère" },
     km: 3.3,
-    min: 7,
+    min: 6,
     kind: "beach",
   },
   {

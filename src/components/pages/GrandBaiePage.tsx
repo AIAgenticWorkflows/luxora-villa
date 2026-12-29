@@ -186,8 +186,8 @@ export default function GrandBaiePage() {
         </p>
         <p>
           {t(
-            "It is not on the beachfront: Pereybere Beach is 2.6 km on foot, about 35 minutes. There is no daily housekeeping or chef, and pets are not allowed. A cot is available on request.",
-            "Elle n'est pas en bord de mer : la plage de Pereybère est à 2,6 km à pied, environ 35 minutes. Il n'y a ni ménage quotidien ni chef, et les animaux ne sont pas acceptés. Un lit bébé est disponible sur demande.",
+            "Pereybere Beach is 6 minutes away by car. There is no daily housekeeping or chef, and pets are not allowed. A cot is available on request.",
+            "La plage de Pereybère est à 6 minutes en voiture. Il n'y a ni ménage quotidien ni chef, et les animaux ne sont pas acceptés. Un lit bébé est disponible sur demande.",
           )}
         </p>
 

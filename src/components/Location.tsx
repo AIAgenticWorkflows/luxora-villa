@@ -11,8 +11,8 @@ export default function Location() {
       icon: MapPin,
       title: t("Pereybere Beach", "Plage de Pereybère"),
       desc: t(
-        "A short 7 minute drive to Pereybere's turquoise lagoon and family friendly beach.",
-        "À 7 minutes en voiture du lagon turquoise de Pereybère et de sa plage familiale.",
+        "A short 6 minute drive to Pereybere's turquoise lagoon and family friendly beach.",
+        "À 6 minutes en voiture du lagon turquoise de Pereybère et de sa plage familiale.",
       ),
     },
     {
