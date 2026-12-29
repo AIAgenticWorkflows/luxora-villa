@@ -10,7 +10,9 @@ import { frSpacing, useLang } from "@/i18n/LanguageContext";
 /** Article page, shared by /blog/$slug (English) and /fr/blog/$slug (French). */
 export default function BlogPostPage({ post }: { post: BlogPostType }) {
   const { lang, t, home, localize } = useLang();
-  const related = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
+  // The three guides that follow this one in the list, so every guide is linked from others.
+  const at = blogPosts.findIndex((p) => p.slug === post.slug);
+  const related = [...blogPosts.slice(at + 1), ...blogPosts.slice(0, at)].slice(0, 3);
 
   const title = lang === "fr" && post.titleFr ? frSpacing(post.titleFr) : post.title;
   const excerpt = lang === "fr" && post.excerptFr ? post.excerptFr : post.excerpt;
