@@ -35,6 +35,7 @@ Facebook page: https://www.facebook.com/profile.php?id=61587986774616
 - [Villa rental in Pereybere](https://www.luxoravilla.com/pereybere-villa-rental)
 - [Grand Baie villa with private pool](https://www.luxoravilla.com/grand-baie-villa-with-private-pool)
 - [Grand Baie or Pereybere: where to stay](https://www.luxoravilla.com/blog/grand-baie-or-pereybere)
+- [North Mauritius with kids](https://www.luxoravilla.com/blog/north-mauritius-with-kids)
 - [Pereybere Beach guide](https://www.luxoravilla.com/blog/pereybere-beach-guide)
 - [Blog](https://www.luxoravilla.com/blog): local guides to beaches, Grand Baie, day trips, food, transport and when to visit
 - French versions of every page above live under /fr/ (for example https://www.luxoravilla.com/fr/availability)

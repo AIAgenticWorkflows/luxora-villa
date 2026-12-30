@@ -49,6 +49,13 @@ Allow: /
 User-agent: meta-externalagent
 Allow: /
 
+# Meta AI search (Facebook, Instagram, WhatsApp)
+User-agent: meta-webindexer
+Allow: /
+
+User-agent: meta-externalfetcher
+Allow: /
+
 User-agent: Amazonbot
 Allow: /
 

@@ -26,6 +26,10 @@ export default function GrandBaiePage() {
           label: t("Things to do in Grand Baie", "Que faire à Grand Baie"),
         },
         {
+          to: "/blog/north-mauritius-with-kids",
+          label: t("North Mauritius with kids", "Le nord avec des enfants"),
+        },
+        {
           to: "/blog/villa-or-hotel-in-mauritius",
           label: t("Villa or hotel in Mauritius?", "Villa ou hôtel à l'Île Maurice ?"),
         },
