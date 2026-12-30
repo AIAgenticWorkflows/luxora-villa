@@ -301,9 +301,9 @@ export const blogPosts: BlogPost[] = [
     readingMinutes: 4,
     datePublished: "2026-12-30",
     dateUpdated: "2026-12-30",
-    image: "/lovable-uploads/abb57903-7d11-459c-9ffe-7005a3f030b6.webp",
-    imageAlt: "The private swimming pool at Luxora Villa with sun loungers under the palms",
-    imageAltFr: "La piscine privée de Luxora Villa et ses transats sous les palmiers",
+    image: "/lovable-uploads/living-room-pool-view.webp",
+    imageAlt: "Living room opening straight onto the private pool, Luxora Villa",
+    imageAltFr: "Salon ouvrant directement sur la piscine privée, Luxora Villa",
     body: [
       { type: "p", text: "The north is the easiest part of Mauritius for a holiday with children. The lagoons are calm, the beaches, shops and boat trips are close together, and many families stay in a villa with its own pool so the day can follow the children's rhythm. Pereybere is the best base with young children, and Grand Baie suits teenagers who want more going on.", textFr: "Le nord est la région la plus simple de l'Île Maurice pour des vacances avec des enfants. Les lagons sont calmes, les plages, les commerces et les sorties en mer sont proches les uns des autres, et beaucoup de familles choisissent une villa avec piscine pour suivre le rythme des enfants. Pereybère est la meilleure base avec de jeunes enfants, et Grand Baie convient aux adolescents qui veulent plus d'animation." },
       { type: "h2", text: "The best beaches for children", textFr: "Les meilleures plages pour les enfants" },
