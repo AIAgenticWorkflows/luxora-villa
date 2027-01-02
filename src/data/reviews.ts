@@ -27,7 +27,7 @@ export const RATINGS = {
     url: GOOGLE_URL,
     value: 5.0,
     best: 5,
-    count: 2,
+    count: 3,
   },
   facebook: {
     platform: "Facebook",

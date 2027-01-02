@@ -46,7 +46,7 @@ ${blogAlt(path)}
           "/availability": "2026-12-22",
           "/gallery": "2026-12-22",
           "/amenities": "2026-12-22",
-          "/reviews": "2026-12-22",
+          "/reviews": "2027-01-02",
           "/faq": "2026-12-29",
         };
         const newestPost = blogPosts
