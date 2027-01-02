@@ -1,7 +1,7 @@
 /**
  * One source of truth for the villa's ratings and guest reviews.
  *
- * Checked on the live listings on 10 December 2026. Quotes are the guests' own words
+ * Checked on the live listings on 10 December 2026 (Google count updated 2 January 2027). Quotes are the guests' own words
  * (spelling and apostrophes tidied, nothing added). Where a guest wrote in the other
  * language, `translation` holds our translation and the page says it is translated.
  * When a platform's score or count changes, update it here and every page follows.
@@ -27,7 +27,7 @@ export const RATINGS = {
     url: GOOGLE_URL,
     value: 5.0,
     best: 5,
-    count: 2,
+    count: 3,
   },
   facebook: {
     platform: "Facebook",
@@ -78,6 +78,21 @@ export interface GuestReview {
 }
 
 export const REVIEWS: GuestReview[] = [
+  {
+    id: "fernand-2027-01",
+    author: "Fernand",
+    source: "google",
+    rating: 5,
+    date: "2027-01-01",
+    lang: "fr",
+    // The last line, which thanks the owner by name, is left out.
+    excerpt:
+      "Nous avons énormément apprécié cette villa, tout d'abord pour sa proximité avec les commerces, ensuite pour son calme, pour la propreté, pour la présence d'un équipement très complet en cuisine, en buanderie, en équipement jeux, et surtout pour le service de la propriétaire toujours accessible, de très bon conseil et vraiment adorable…",
+    body: "Nous avons énormément apprécié cette villa, tout d'abord pour sa proximité avec les commerces, ensuite pour son calme, pour la propreté, pour la présence d'un équipement très complet en cuisine, en buanderie, en équipement jeux, et surtout pour le service de la propriétaire toujours accessible, de très bon conseil et vraiment adorable…",
+    translation:
+      "We enjoyed this villa enormously, first of all because it is close to the shops, then for its calm, its cleanliness, the very complete equipment in the kitchen, the laundry and for games, and above all for the service of the owner, who is always reachable, gives very good advice and is truly lovely…",
+    tags: ["location", "calm", "clean", "amenities", "host"],
+  },
   {
     id: "akshay-2024-12",
     author: "Akshay",
